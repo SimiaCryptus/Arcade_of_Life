@@ -6,6 +6,8 @@ out/
 .kotlin
 *.iml
 *.log
+*.mp*
+
 
 
 ### Eclipse ###
@@ -43,4 +45,6 @@ terraform.tfstate
 #demo/
 android-twa/
 src/version.js
+e2e/.tts-cache/
+e2e/test-results/
 
