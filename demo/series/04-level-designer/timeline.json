@@ -1,0 +1,671 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-level-designer",
+  "title": "Episode 4 — Level Designer & Custom Scenarios",
+  "projectName": "The Arcade of Life",
+  "generatedAt": "2026-12-08T15:10:51.343Z",
+  "clockOriginEpochMs": 1796742600826,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 46400,
+    "rawVideoDurationMs": 45880
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 4,
+      "endMs": 2494,
+      "durationMs": 2490,
+      "label": "Level Designer & Custom Scenarios"
+    },
+    "gameplay": {
+      "startMs": 2494,
+      "endMs": 42040,
+      "durationMs": 39546,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 42040,
+      "endMs": 45926,
+      "durationMs": 3886,
+      "label": "Explore The Arcade of Life · Cellular Automaton Arcade"
+    },
+    "sections": [
+      {
+        "title": "Episode 4: Build a custom scenario in Level Designer and launch it",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 45927,
+        "durationMs": 45995
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Level Designer & Custom Scenarios",
+      "startMs": 4,
+      "endMs": 2494,
+      "box": {
+        "x": 168.4,
+        "y": 313.7,
+        "width": 1103.2,
+        "height": 408.5,
+        "normX": 0.1169,
+        "normY": 0.3137,
+        "normWidth": 0.7661,
+        "normHeight": 0.4085
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Level Designer & Custom Scenarios",
+        "subtitle": "Paint barriers, fire lines, and cities, tune themes and rulesets, then launch your level in one click.",
+        "commands": [
+          "Level Designer",
+          "Map & Theme",
+          "Save & Play"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2490
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3152,
+      "endMs": 9792,
+      "durationMs": 6640,
+      "data": {
+        "cueIndex": 1,
+        "text": "Open the Library tab and launch the Level Designer to craft your own cellular automaton scenarios from scratch.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "click",
+      "label": "📚 Library",
+      "startMs": 4765,
+      "endMs": 5182,
+      "point": {
+        "x": 715.5,
+        "y": 411.8,
+        "normX": 0.4969,
+        "normY": 0.4118
+      },
+      "box": {
+        "x": 645.6,
+        "y": 394.3,
+        "width": 139.7,
+        "height": 35,
+        "normX": 0.4484,
+        "normY": 0.3943,
+        "normWidth": 0.097,
+        "normHeight": 0.035
+      },
+      "target": {
+        "tag": "button",
+        "className": "menu-tab",
+        "text": "📚 Library"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 3152
+      },
+      "id": 3,
+      "durationMs": 417
+    },
+    {
+      "kind": "click",
+      "label": "level-designer-button",
+      "startMs": 6056,
+      "endMs": 6718,
+      "point": {
+        "x": 612.2,
+        "y": 432.2,
+        "normX": 0.4251,
+        "normY": 0.4322
+      },
+      "box": {
+        "x": 502.3,
+        "y": 406.9,
+        "width": 219.8,
+        "height": 51,
+        "normX": 0.3488,
+        "normY": 0.4069,
+        "normWidth": 0.1526,
+        "normHeight": 0.051
+      },
+      "target": {
+        "tag": "button",
+        "id": "level-designer-button",
+        "className": "menu-secondary-btn",
+        "text": "🛠 Level Designer"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 5183
+      },
+      "id": 4,
+      "durationMs": 662
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 10263,
+      "endMs": 17783,
+      "durationMs": 7520,
+      "data": {
+        "cueIndex": 2,
+        "text": "Name your scenario, pick a ruleset, and paint static barriers, persistent fire tiles, and cities directly onto the grid.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
+    },
+    {
+      "kind": "click",
+      "label": "ld-name",
+      "startMs": 11160,
+      "endMs": 11400,
+      "point": {
+        "x": 1229.4,
+        "y": 388.1,
+        "normX": 0.8537,
+        "normY": 0.3881
+      },
+      "box": {
+        "x": 1085.4,
+        "y": 376.1,
+        "width": 288,
+        "height": 24,
+        "normX": 0.7537,
+        "normY": 0.3761,
+        "normWidth": 0.2,
+        "normHeight": 0.024
+      },
+      "target": {
+        "tag": "input",
+        "id": "ld-name"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 10317
+      },
+      "id": 6,
+      "durationMs": 240
+    },
+    {
+      "kind": "type",
+      "label": "ld-name",
+      "startMs": 11400,
+      "endMs": 12201,
+      "point": {
+        "x": 1229.4,
+        "y": 388.1,
+        "normX": 0.8537,
+        "normY": 0.3881
+      },
+      "box": {
+        "x": 1085.4,
+        "y": 376.1,
+        "width": 288,
+        "height": 24,
+        "normX": 0.7537,
+        "normY": 0.3761,
+        "normWidth": 0.2,
+        "normHeight": 0.024
+      },
+      "target": {
+        "tag": "input",
+        "id": "ld-name"
+      },
+      "data": {
+        "text": "Citadel Demo"
+      },
+      "id": 7,
+      "durationMs": 801
+    },
+    {
+      "kind": "select",
+      "label": "ld-ruleset",
+      "startMs": 12201,
+      "endMs": 13402,
+      "point": {
+        "x": 1229.4,
+        "y": 506.1,
+        "normX": 0.8537,
+        "normY": 0.5061
+      },
+      "box": {
+        "x": 1085.4,
+        "y": 493.1,
+        "width": 288,
+        "height": 26,
+        "normX": 0.7537,
+        "normY": 0.4931,
+        "normWidth": 0.2,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "select",
+        "id": "ld-ruleset",
+        "text": "Conway's Game of Life (B3/S23) HighLife (B36/S23) Day & Night (B3678/S34678) See"
+      },
+      "data": {
+        "value": "highlife"
+      },
+      "id": 8,
+      "durationMs": 1201
+    },
+    {
+      "kind": "click",
+      "label": "📏 Line",
+      "startMs": 14239,
+      "endMs": 14614,
+      "point": {
+        "x": 203.6,
+        "y": 230,
+        "normX": 0.1414,
+        "normY": 0.23
+      },
+      "box": {
+        "x": 169.3,
+        "y": 218.5,
+        "width": 68.7,
+        "height": 23,
+        "normX": 0.1175,
+        "normY": 0.2185,
+        "normWidth": 0.0477,
+        "normHeight": 0.023
+      },
+      "target": {
+        "tag": "button",
+        "className": "ld-mode-btn",
+        "text": "📏 Line"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13402
+      },
+      "id": 9,
+      "durationMs": 375
+    },
+    {
+      "kind": "click",
+      "label": "🧱 Barrier STATIC WALLS",
+      "startMs": 15465,
+      "endMs": 15839,
+      "point": {
+        "x": 1011.9,
+        "y": 230,
+        "normX": 0.7027,
+        "normY": 0.23
+      },
+      "box": {
+        "x": 949.2,
+        "y": 212,
+        "width": 125.3,
+        "height": 36.1,
+        "normX": 0.6592,
+        "normY": 0.212,
+        "normWidth": 0.087,
+        "normHeight": 0.0361
+      },
+      "target": {
+        "tag": "button",
+        "className": "ld-target-btn",
+        "text": "🧱 Barrier STATIC WALLS"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 14614
+      },
+      "id": 10,
+      "durationMs": 374
+    },
+    {
+      "kind": "click",
+      "label": "🔥 Fire ACTIVE STATIC",
+      "startMs": 21326,
+      "endMs": 21683,
+      "point": {
+        "x": 1144.1,
+        "y": 230,
+        "normX": 0.7945,
+        "normY": 0.23
+      },
+      "box": {
+        "x": 1078.5,
+        "y": 212,
+        "width": 131.2,
+        "height": 36.1,
+        "normX": 0.749,
+        "normY": 0.212,
+        "normWidth": 0.0911,
+        "normHeight": 0.0361
+      },
+      "target": {
+        "tag": "button",
+        "className": "ld-target-btn",
+        "text": "🔥 Fire ACTIVE STATIC"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 20465
+      },
+      "id": 11,
+      "durationMs": 357
+    },
+    {
+      "kind": "click",
+      "label": "🏙 City",
+      "startMs": 24857,
+      "endMs": 25223,
+      "point": {
+        "x": 447,
+        "y": 230,
+        "normX": 0.3104,
+        "normY": 0.23
+      },
+      "box": {
+        "x": 413.3,
+        "y": 215.5,
+        "width": 67.5,
+        "height": 29,
+        "normX": 0.287,
+        "normY": 0.2155,
+        "normWidth": 0.0469,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "className": "ld-mode-btn",
+        "text": "🏙 City"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23995
+      },
+      "id": 12,
+      "durationMs": 366
+    },
+    {
+      "kind": "screenshot",
+      "label": "designer-map",
+      "startMs": 26985,
+      "endMs": 27167,
+      "data": {
+        "slug": "designer-map",
+        "narrative": "Custom Citadel Demo level with barriers, fire line, and cities.",
+        "imageRelPath": "screenshots/01-designer-map.png",
+        "index": 1
+      },
+      "id": 13,
+      "durationMs": 182
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 27167,
+      "endMs": 35007,
+      "durationMs": 7840,
+      "data": {
+        "cueIndex": 3,
+        "text": "Customize allowed tools and patterns, override the visual color theme, or bake full engine settings right into the level file.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "🛠 Tools & Patterns",
+      "startMs": 28018,
+      "endMs": 28625,
+      "point": {
+        "x": 216,
+        "y": 154.5,
+        "normX": 0.15,
+        "normY": 0.1545
+      },
+      "box": {
+        "x": 129.4,
+        "y": 137,
+        "width": 173.2,
+        "height": 35,
+        "normX": 0.0898,
+        "normY": 0.137,
+        "normWidth": 0.1203,
+        "normHeight": 0.035
+      },
+      "target": {
+        "tag": "button",
+        "className": "ld-tab",
+        "text": "🛠 Tools & Patterns"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 27167
+      },
+      "id": 15,
+      "durationMs": 607
+    },
+    {
+      "kind": "click",
+      "label": "🎨 Color Theme",
+      "startMs": 29528,
+      "endMs": 30149,
+      "point": {
+        "x": 375.5,
+        "y": 154.5,
+        "normX": 0.2608,
+        "normY": 0.1545
+      },
+      "box": {
+        "x": 306.6,
+        "y": 137,
+        "width": 137.9,
+        "height": 35,
+        "normX": 0.2129,
+        "normY": 0.137,
+        "normWidth": 0.0958,
+        "normHeight": 0.035
+      },
+      "target": {
+        "tag": "button",
+        "className": "ld-tab",
+        "text": "🎨 Color Theme"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 28626
+      },
+      "id": 16,
+      "durationMs": 621
+    },
+    {
+      "kind": "screenshot",
+      "label": "designer-theme",
+      "startMs": 30186,
+      "endMs": 30403,
+      "data": {
+        "slug": "designer-theme",
+        "narrative": "Level Designer Color Theme tab for per-level visual overrides.",
+        "imageRelPath": "screenshots/02-designer-theme.png",
+        "index": 2
+      },
+      "id": 17,
+      "durationMs": 217
+    },
+    {
+      "kind": "click",
+      "label": "⚙ Settings",
+      "startMs": 31310,
+      "endMs": 31920,
+      "point": {
+        "x": 502,
+        "y": 154.5,
+        "normX": 0.3486,
+        "normY": 0.1545
+      },
+      "box": {
+        "x": 448.5,
+        "y": 137,
+        "width": 107,
+        "height": 35,
+        "normX": 0.3114,
+        "normY": 0.137,
+        "normWidth": 0.0743,
+        "normHeight": 0.035
+      },
+      "target": {
+        "tag": "button",
+        "className": "ld-tab",
+        "text": "⚙ Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 30403
+      },
+      "id": 18,
+      "durationMs": 610
+    },
+    {
+      "kind": "click",
+      "label": "🗺 Map",
+      "startMs": 32825,
+      "endMs": 33328,
+      "point": {
+        "x": 86.5,
+        "y": 154.5,
+        "normX": 0.0601,
+        "normY": 0.1545
+      },
+      "box": {
+        "x": 47.6,
+        "y": 137,
+        "width": 77.8,
+        "height": 35,
+        "normX": 0.0331,
+        "normY": 0.137,
+        "normWidth": 0.054,
+        "normHeight": 0.035
+      },
+      "target": {
+        "tag": "button",
+        "className": "ld-tab",
+        "text": "🗺 Map"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 31920
+      },
+      "id": 19,
+      "durationMs": 503
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 35487,
+      "endMs": 41327,
+      "durationMs": 5840,
+      "data": {
+        "cueIndex": 4,
+        "text": "Click Save and Play to launch your custom scenario immediately and watch your creation come alive.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 20
+    },
+    {
+      "kind": "click",
+      "label": "ld-play-btn",
+      "startMs": 36394,
+      "endMs": 37105,
+      "point": {
+        "x": 235.6,
+        "y": 934.5,
+        "normX": 0.1636,
+        "normY": 0.9345
+      },
+      "box": {
+        "x": 175.8,
+        "y": 921,
+        "width": 119.6,
+        "height": 27,
+        "normX": 0.1221,
+        "normY": 0.921,
+        "normWidth": 0.0831,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "id": "ld-play-btn",
+        "className": "ld-btn ld-btn-primary",
+        "text": "▶ Save & Play"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 35487
+      },
+      "id": 21,
+      "durationMs": 711
+    },
+    {
+      "kind": "screenshot",
+      "label": "custom-level-live",
+      "startMs": 41836,
+      "endMs": 42008,
+      "data": {
+        "slug": "custom-level-live",
+        "narrative": "Playing the custom Citadel Demo scenario live.",
+        "imageRelPath": "screenshots/03-custom-level-live.png",
+        "index": 3
+      },
+      "id": 22,
+      "durationMs": 172
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore The Arcade of Life · Cellular Automaton Arcade",
+      "startMs": 42040,
+      "endMs": 45926,
+      "box": {
+        "x": 168.4,
+        "y": 203.7,
+        "width": 1103.2,
+        "height": 628.6,
+        "normX": 0.1169,
+        "normY": 0.2037,
+        "normWidth": 0.7661,
+        "normHeight": 0.6286
+      },
+      "data": {
+        "heading": "Explore The Arcade of Life · Cellular Automaton Arcade",
+        "repoUrl": "https://aol.cognotik.com",
+        "installCmd": "npm run serve",
+        "theme": "system",
+        "qrBox": {
+          "x": 945.6,
+          "y": 377.6,
+          "width": 254.1,
+          "height": 280.7,
+          "normX": 0.6566,
+          "normY": 0.3776,
+          "normWidth": 0.1765,
+          "normHeight": 0.2807
+        }
+      },
+      "id": 23,
+      "durationMs": 3886
+    }
+  ]
+}

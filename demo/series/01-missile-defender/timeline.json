@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-missile-defender",
+  "title": "Episode 1 — Missile Defender & Living Defenses",
+  "projectName": "The Arcade of Life",
+  "generatedAt": "2026-12-08T15:08:10.086Z",
+  "clockOriginEpochMs": 1796742431313,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 53840,
+    "rawVideoDurationMs": 53320
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 8,
+      "endMs": 2549,
+      "durationMs": 2541,
+      "label": "Missile Defender & Living Defenses"
+    },
+    "gameplay": {
+      "startMs": 2549,
+      "endMs": 49536,
+      "durationMs": 46987,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 49536,
+      "endMs": 53428,
+      "durationMs": 3892,
+      "label": "Explore The Arcade of Life · Cellular Automaton Arcade"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Launch Missile Defender, draw freehand, lines, and stamp patterns",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 53429,
+        "durationMs": 53538
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Missile Defender & Living Defenses",
+      "startMs": 8,
+      "endMs": 2549,
+      "box": {
+        "x": 164.3,
+        "y": 303.4,
+        "width": 1111.5,
+        "height": 411.6,
+        "normX": 0.1141,
+        "normY": 0.3034,
+        "normWidth": 0.7718,
+        "normHeight": 0.4116
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "Missile Defender & Living Defenses",
+        "subtitle": "Draw cells, lines, and classic Life patterns to intercept descending enemy gliders.",
+        "commands": [
+          "Missile Defender",
+          "Freehand & Line",
+          "Pattern Stamp"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2541
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4062,
+      "endMs": 11262,
+      "durationMs": 7200,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to The Arcade of Life, a cellular automaton arcade where Conway's Game of Life becomes your defense system.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "main-menu",
+      "startMs": 11765,
+      "endMs": 11907,
+      "data": {
+        "slug": "main-menu",
+        "narrative": "The Arcade of Life main menu.",
+        "imageRelPath": "screenshots/01-main-menu.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 142
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 11907,
+      "endMs": 17107,
+      "durationMs": 5200,
+      "data": {
+        "cueIndex": 2,
+        "text": "Start Missile Defender to protect your cities from waves of descending enemy gliders.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "start-button",
+      "startMs": 12716,
+      "endMs": 13441,
+      "point": {
+        "x": 582.8,
+        "y": 519.2,
+        "normX": 0.4047,
+        "normY": 0.5192
+      },
+      "box": {
+        "x": 419.3,
+        "y": 491.7,
+        "width": 327,
+        "height": 55,
+        "normX": 0.2911,
+        "normY": 0.4917,
+        "normWidth": 0.2271,
+        "normHeight": 0.055
+      },
+      "target": {
+        "tag": "button",
+        "id": "start-button",
+        "className": "menu-primary-btn",
+        "text": "🚀 Missile Defender"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 11907
+      },
+      "id": 5,
+      "durationMs": 725
+    },
+    {
+      "kind": "screenshot",
+      "label": "missile-defender-start",
+      "startMs": 17602,
+      "endMs": 17783,
+      "data": {
+        "slug": "missile-defender-start",
+        "narrative": "Missile Defender battlefield with cities and incoming waves.",
+        "imageRelPath": "screenshots/02-missile-defender-start.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 181
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 17783,
+      "endMs": 26503,
+      "durationMs": 8720,
+      "data": {
+        "cueIndex": 3,
+        "text": "Draw living cyan cells in the lower draw zone. Every stroke evolves under Conway's rules and annihilates red missiles on contact.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "screenshot",
+      "label": "freehand-defenses",
+      "startMs": 27002,
+      "endMs": 27160,
+      "data": {
+        "slug": "freehand-defenses",
+        "narrative": "Freehand living defenses evolving under Conway's Game of Life.",
+        "imageRelPath": "screenshots/03-freehand-defenses.png",
+        "index": 3
+      },
+      "id": 8,
+      "durationMs": 158
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 27160,
+      "endMs": 33880,
+      "durationMs": 6720,
+      "data": {
+        "cueIndex": 4,
+        "text": "Switch to the Line tool to lay down a clean horizontal barrier that blooms into a wide intercepting wave.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "click",
+      "label": "mode-dropdown-trigger",
+      "startMs": 27942,
+      "endMs": 28315,
+      "point": {
+        "x": 118,
+        "y": 23,
+        "normX": 0.082,
+        "normY": 0.023
+      },
+      "box": {
+        "x": 53,
+        "y": 11,
+        "width": 130,
+        "height": 24,
+        "normX": 0.0368,
+        "normY": 0.011,
+        "normWidth": 0.0903,
+        "normHeight": 0.024
+      },
+      "target": {
+        "tag": "button",
+        "id": "mode-dropdown-trigger",
+        "className": "mode-dropdown-trigger",
+        "text": "✎ Freehand ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 27161
+      },
+      "id": 10,
+      "durationMs": 373
+    },
+    {
+      "kind": "click",
+      "label": "／ Line L",
+      "startMs": 29094,
+      "endMs": 29509,
+      "point": {
+        "x": 133,
+        "y": 88.5,
+        "normX": 0.0924,
+        "normY": 0.0885
+      },
+      "box": {
+        "x": 58,
+        "y": 74,
+        "width": 150,
+        "height": 29,
+        "normX": 0.0403,
+        "normY": 0.074,
+        "normWidth": 0.1042,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "className": "mode-option",
+        "role": "menuitem",
+        "text": "／ Line L"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 28316
+      },
+      "id": 11,
+      "durationMs": 415
+    },
+    {
+      "kind": "screenshot",
+      "label": "line-wave",
+      "startMs": 34374,
+      "endMs": 34523,
+      "data": {
+        "slug": "line-wave",
+        "narrative": "Horizontal line defense expanding into an intercepting wave.",
+        "imageRelPath": "screenshots/04-line-wave.png",
+        "index": 4
+      },
+      "id": 12,
+      "durationMs": 149
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 34523,
+      "endMs": 41963,
+      "durationMs": 7440,
+      "data": {
+        "cueIndex": 5,
+        "text": "Open Pattern mode and select a Lightweight Spaceship or R-Pentomino to stamp ready-made Life artillery straight onto the board.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 13
+    },
+    {
+      "kind": "click",
+      "label": "mode-dropdown-trigger",
+      "startMs": 35316,
+      "endMs": 35701,
+      "point": {
+        "x": 118,
+        "y": 23,
+        "normX": 0.082,
+        "normY": 0.023
+      },
+      "box": {
+        "x": 53,
+        "y": 11,
+        "width": 130,
+        "height": 24,
+        "normX": 0.0368,
+        "normY": 0.011,
+        "normWidth": 0.0903,
+        "normHeight": 0.024
+      },
+      "target": {
+        "tag": "button",
+        "id": "mode-dropdown-trigger",
+        "className": "mode-dropdown-trigger",
+        "text": "／ Line ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34523
+      },
+      "id": 14,
+      "durationMs": 385
+    },
+    {
+      "kind": "click",
+      "label": "▦ Pattern P",
+      "startMs": 36532,
+      "endMs": 36930,
+      "point": {
+        "x": 133,
+        "y": 118.5,
+        "normX": 0.0924,
+        "normY": 0.1185
+      },
+      "box": {
+        "x": 58,
+        "y": 104,
+        "width": 150,
+        "height": 29,
+        "normX": 0.0403,
+        "normY": 0.104,
+        "normWidth": 0.1042,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "className": "mode-option",
+        "role": "menuitem",
+        "text": "▦ Pattern P"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 35702
+      },
+      "id": 15,
+      "durationMs": 398
+    },
+    {
+      "kind": "select",
+      "label": "pattern-presets",
+      "startMs": 36930,
+      "endMs": 38179,
+      "point": {
+        "x": 287,
+        "y": 21,
+        "normX": 0.1993,
+        "normY": 0.021
+      },
+      "box": {
+        "x": 199,
+        "y": 11,
+        "width": 176,
+        "height": 20,
+        "normX": 0.1382,
+        "normY": 0.011,
+        "normWidth": 0.1222,
+        "normHeight": 0.02
+      },
+      "target": {
+        "tag": "select",
+        "id": "pattern-presets",
+        "text": "-- CHOOSE A PATTERN -- Glider Blinker Block LWSS R-Pentomino Acorn Toad Beacon b"
+      },
+      "data": {
+        "value": "rpentomino"
+      },
+      "id": 16,
+      "durationMs": 1249
+    },
+    {
+      "kind": "select",
+      "label": "pattern-presets",
+      "startMs": 39112,
+      "endMs": 40222,
+      "point": {
+        "x": 287,
+        "y": 21,
+        "normX": 0.1993,
+        "normY": 0.021
+      },
+      "box": {
+        "x": 199,
+        "y": 11,
+        "width": 176,
+        "height": 20,
+        "normX": 0.1382,
+        "normY": 0.011,
+        "normWidth": 0.1222,
+        "normHeight": 0.02
+      },
+      "target": {
+        "tag": "select",
+        "id": "pattern-presets",
+        "text": "-- CHOOSE A PATTERN -- Glider Blinker Block LWSS R-Pentomino Acorn Toad Beacon b"
+      },
+      "data": {
+        "value": "glider"
+      },
+      "id": 17,
+      "durationMs": 1110
+    },
+    {
+      "kind": "screenshot",
+      "label": "pattern-stamps",
+      "startMs": 42462,
+      "endMs": 42635,
+      "data": {
+        "slug": "pattern-stamps",
+        "narrative": "Stamped R-Pentomino and glider artillery evolving in the draw zone.",
+        "imageRelPath": "screenshots/05-pattern-stamps.png",
+        "index": 5
+      },
+      "id": 18,
+      "durationMs": 173
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 42635,
+      "endMs": 49035,
+      "durationMs": 6400,
+      "data": {
+        "cueIndex": 6,
+        "text": "Pause or step generation by generation at any time to study how your living defenses unfold.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 19
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore The Arcade of Life · Cellular Automaton Arcade",
+      "startMs": 49536,
+      "endMs": 53428,
+      "box": {
+        "x": 168.4,
+        "y": 203.7,
+        "width": 1103.2,
+        "height": 628.6,
+        "normX": 0.1169,
+        "normY": 0.2037,
+        "normWidth": 0.7661,
+        "normHeight": 0.6286
+      },
+      "data": {
+        "heading": "Explore The Arcade of Life · Cellular Automaton Arcade",
+        "repoUrl": "https://aol.cognotik.com",
+        "installCmd": "npm run serve",
+        "theme": "system",
+        "qrBox": {
+          "x": 945.6,
+          "y": 377.6,
+          "width": 254.1,
+          "height": 280.7,
+          "normX": 0.6566,
+          "normY": 0.3776,
+          "normWidth": 0.1765,
+          "normHeight": 0.2807
+        }
+      },
+      "id": 20,
+      "durationMs": 3892
+    }
+  ]
+}

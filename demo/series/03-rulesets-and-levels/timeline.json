@@ -1,0 +1,639 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-rulesets-and-levels",
+  "title": "Episode 3 — Rulesets, Space Invaders & Curated Levels",
+  "projectName": "The Arcade of Life",
+  "generatedAt": "2026-12-08T15:10:00.718Z",
+  "clockOriginEpochMs": 1796742540805,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 54960,
+    "rawVideoDurationMs": 54440
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 3,
+      "endMs": 2513,
+      "durationMs": 2510,
+      "label": "Rulesets, Space Invaders & Curated Levels"
+    },
+    "gameplay": {
+      "startMs": 2513,
+      "endMs": 50629,
+      "durationMs": 48116,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 50629,
+      "endMs": 54514,
+      "durationMs": 3885,
+      "label": "Explore The Arcade of Life · Cellular Automaton Arcade"
+    },
+    "sections": [
+      {
+        "title": "Episode 3: Explore rulesets, Space Invaders mode, and Fire Line curated level",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 54515,
+        "durationMs": 54585
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Rulesets, Space Invaders & Curated Levels",
+      "startMs": 3,
+      "endMs": 2513,
+      "box": {
+        "x": 166.1,
+        "y": 277,
+        "width": 1107.7,
+        "height": 472.2,
+        "normX": 0.1154,
+        "normY": 0.277,
+        "normWidth": 0.7693,
+        "normHeight": 0.4722
+      },
+      "data": {
+        "badge": "Episode 3",
+        "title": "Rulesets, Space Invaders & Curated Levels",
+        "subtitle": "Switch cellular automaton physics, fire gliders in Space Invaders, and watch Fire Line unfold.",
+        "commands": [
+          "50+ Rulesets",
+          "Space Invaders",
+          "Curated Levels"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2510
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3164,
+      "endMs": 12284,
+      "durationMs": 9120,
+      "data": {
+        "cueIndex": 1,
+        "text": "Conway's Game of Life is only the beginning. Open Settings to explore fourteen game mode presets and over fifty cellular automaton rulesets.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "click",
+      "label": "settings-button",
+      "startMs": 4811,
+      "endMs": 5347,
+      "point": {
+        "x": 720,
+        "y": 640.7,
+        "normX": 0.5,
+        "normY": 0.6407
+      },
+      "box": {
+        "x": 643.5,
+        "y": 618.7,
+        "width": 153,
+        "height": 44,
+        "normX": 0.4469,
+        "normY": 0.6187,
+        "normWidth": 0.1063,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "id": "settings-button",
+        "className": "menu-secondary-btn",
+        "text": "⚙ Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 3164
+      },
+      "id": 3,
+      "durationMs": 536
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12752,
+      "endMs": 23312,
+      "durationMs": 10560,
+      "data": {
+        "cueIndex": 2,
+        "text": "Switch to HighLife for self-replicators, Seeds for explosive chaos, or Life Without Death for permanent fortifications—each changes the physics of every stroke.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "select",
+      "label": "setting-game-mode",
+      "startMs": 12752,
+      "endMs": 14048,
+      "point": {
+        "x": 858,
+        "y": 255,
+        "normX": 0.5958,
+        "normY": 0.255
+      },
+      "box": {
+        "x": 768,
+        "y": 239.5,
+        "width": 180,
+        "height": 31,
+        "normX": 0.5333,
+        "normY": 0.2395,
+        "normWidth": 0.125,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "setting-game-mode",
+        "className": "setting-select",
+        "text": "— Custom — 🌱 Tutorial 🎮 Classic ⚡ Blitz 🛸 Armada 🏰 Siege 💀 Hardcore 🕊 Paci"
+      },
+      "data": {
+        "value": "armada"
+      },
+      "id": 5,
+      "durationMs": 1296
+    },
+    {
+      "kind": "select",
+      "label": "setting-ruleset",
+      "startMs": 14048,
+      "endMs": 15370,
+      "point": {
+        "x": 858,
+        "y": 372,
+        "normX": 0.5958,
+        "normY": 0.372
+      },
+      "box": {
+        "x": 768,
+        "y": 356.5,
+        "width": 180,
+        "height": 31,
+        "normX": 0.5333,
+        "normY": 0.3565,
+        "normWidth": 0.125,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "setting-ruleset",
+        "className": "setting-select",
+        "text": "Conway's Game of Life (B3/S23) HighLife (B36/S23) Day & Night (B3678/S34678) See"
+      },
+      "data": {
+        "value": "highlife"
+      },
+      "id": 6,
+      "durationMs": 1322
+    },
+    {
+      "kind": "select",
+      "label": "setting-ruleset",
+      "startMs": 15370,
+      "endMs": 16702,
+      "point": {
+        "x": 858,
+        "y": 372,
+        "normX": 0.5958,
+        "normY": 0.372
+      },
+      "box": {
+        "x": 768,
+        "y": 356.5,
+        "width": 180,
+        "height": 31,
+        "normX": 0.5333,
+        "normY": 0.3565,
+        "normWidth": 0.125,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "setting-ruleset",
+        "className": "setting-select",
+        "text": "Conway's Game of Life (B3/S23) HighLife (B36/S23) Day & Night (B3678/S34678) See"
+      },
+      "data": {
+        "value": "seeds"
+      },
+      "id": 7,
+      "durationMs": 1332
+    },
+    {
+      "kind": "select",
+      "label": "setting-ruleset",
+      "startMs": 16702,
+      "endMs": 18027,
+      "point": {
+        "x": 858,
+        "y": 372,
+        "normX": 0.5958,
+        "normY": 0.372
+      },
+      "box": {
+        "x": 768,
+        "y": 356.5,
+        "width": 180,
+        "height": 31,
+        "normX": 0.5333,
+        "normY": 0.3565,
+        "normWidth": 0.125,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "setting-ruleset",
+        "className": "setting-select",
+        "text": "Conway's Game of Life (B3/S23) HighLife (B36/S23) Day & Night (B3678/S34678) See"
+      },
+      "data": {
+        "value": "life_without_death"
+      },
+      "id": 8,
+      "durationMs": 1325
+    },
+    {
+      "kind": "screenshot",
+      "label": "settings-rulesets",
+      "startMs": 18046,
+      "endMs": 18196,
+      "data": {
+        "slug": "settings-rulesets",
+        "narrative": "Settings panel with Game Mode presets and 50+ cellular automaton rulesets.",
+        "imageRelPath": "screenshots/01-settings-rulesets.png",
+        "index": 1
+      },
+      "id": 9,
+      "durationMs": 150
+    },
+    {
+      "kind": "click",
+      "label": "settings-reset-button",
+      "startMs": 19028,
+      "endMs": 19440,
+      "point": {
+        "x": 664,
+        "y": 878.5,
+        "normX": 0.4611,
+        "normY": 0.8785
+      },
+      "box": {
+        "x": 556.4,
+        "y": 857.5,
+        "width": 215.2,
+        "height": 42,
+        "normX": 0.3864,
+        "normY": 0.8575,
+        "normWidth": 0.1495,
+        "normHeight": 0.042
+      },
+      "target": {
+        "tag": "button",
+        "id": "settings-reset-button",
+        "text": "Reset to Defaults"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 18196
+      },
+      "id": 10,
+      "durationMs": 412
+    },
+    {
+      "kind": "click",
+      "label": "settings-back-button",
+      "startMs": 20266,
+      "endMs": 20730,
+      "point": {
+        "x": 838.4,
+        "y": 878.5,
+        "normX": 0.5822,
+        "normY": 0.8785
+      },
+      "box": {
+        "x": 793.2,
+        "y": 857.5,
+        "width": 90.4,
+        "height": 42,
+        "normX": 0.5508,
+        "normY": 0.8575,
+        "normWidth": 0.0628,
+        "normHeight": 0.042
+      },
+      "target": {
+        "tag": "button",
+        "id": "settings-back-button",
+        "text": "Back"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 19440
+      },
+      "id": 11,
+      "durationMs": 464
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 23783,
+      "endMs": 33543,
+      "durationMs": 9760,
+      "data": {
+        "cueIndex": 3,
+        "text": "Back on the main menu, launch Space Invaders. Your cursor is pre-loaded with a glider—click to fire upward and annihilate descending invaders on contact.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "click",
+      "label": "space-invaders-btn",
+      "startMs": 24598,
+      "endMs": 25346,
+      "point": {
+        "x": 888.5,
+        "y": 519.2,
+        "normX": 0.617,
+        "normY": 0.5192
+      },
+      "box": {
+        "x": 756.3,
+        "y": 491.7,
+        "width": 264.5,
+        "height": 55,
+        "normX": 0.5252,
+        "normY": 0.4917,
+        "normWidth": 0.1837,
+        "normHeight": 0.055
+      },
+      "target": {
+        "tag": "button",
+        "id": "space-invaders-btn",
+        "className": "menu-primary-btn",
+        "text": "👾 Space Invaders"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23783
+      },
+      "id": 13,
+      "durationMs": 748
+    },
+    {
+      "kind": "screenshot",
+      "label": "space-invaders",
+      "startMs": 34087,
+      "endMs": 34344,
+      "data": {
+        "slug": "space-invaders",
+        "narrative": "Space Invaders mode firing gliders upward against descending formations.",
+        "imageRelPath": "screenshots/02-space-invaders.png",
+        "index": 2
+      },
+      "id": 14,
+      "durationMs": 257
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 34344,
+      "endMs": 40904,
+      "durationMs": 6560,
+      "data": {
+        "cueIndex": 4,
+        "text": "Under the Library tab, you'll also find curated scenarios like Pillbox, Mothership, and Fire Line.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 15
+    },
+    {
+      "kind": "click",
+      "label": "game-menu-button",
+      "startMs": 35427,
+      "endMs": 36047,
+      "point": {
+        "x": 1388.1,
+        "y": 24.5,
+        "normX": 0.964,
+        "normY": 0.0245
+      },
+      "box": {
+        "x": 1350.2,
+        "y": 11,
+        "width": 75.8,
+        "height": 27,
+        "normX": 0.9377,
+        "normY": 0.011,
+        "normWidth": 0.0526,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "id": "game-menu-button",
+        "text": "☰ Menu"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34344
+      },
+      "id": 16,
+      "durationMs": 620
+    },
+    {
+      "kind": "click",
+      "label": "gm-exit",
+      "startMs": 37153,
+      "endMs": 37753,
+      "point": {
+        "x": 1326,
+        "y": 423.5,
+        "normX": 0.9208,
+        "normY": 0.4235
+      },
+      "box": {
+        "x": 1231,
+        "y": 409,
+        "width": 190,
+        "height": 29,
+        "normX": 0.8549,
+        "normY": 0.409,
+        "normWidth": 0.1319,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "id": "gm-exit",
+        "className": "gm-item gm-danger",
+        "role": "menuitem",
+        "text": "✕ Exit to Menu"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36048
+      },
+      "id": 17,
+      "durationMs": 600
+    },
+    {
+      "kind": "click",
+      "label": "📚 Library",
+      "startMs": 38600,
+      "endMs": 39109,
+      "point": {
+        "x": 715.5,
+        "y": 411.8,
+        "normX": 0.4969,
+        "normY": 0.4118
+      },
+      "box": {
+        "x": 645.6,
+        "y": 394.3,
+        "width": 139.7,
+        "height": 35,
+        "normX": 0.4484,
+        "normY": 0.3943,
+        "normWidth": 0.097,
+        "normHeight": 0.035
+      },
+      "target": {
+        "tag": "button",
+        "className": "menu-tab",
+        "text": "📚 Library"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 37781
+      },
+      "id": 18,
+      "durationMs": 509
+    },
+    {
+      "kind": "screenshot",
+      "label": "curated-level-catalog",
+      "startMs": 41389,
+      "endMs": 41548,
+      "data": {
+        "slug": "curated-level-catalog",
+        "narrative": "Library tab showcasing curated scenarios.",
+        "imageRelPath": "screenshots/03-curated-level-catalog.png",
+        "index": 3
+      },
+      "id": 19,
+      "durationMs": 159
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 41548,
+      "endMs": 49948,
+      "durationMs": 8400,
+      "data": {
+        "cueIndex": 5,
+        "text": "Fire Line pits opposing glider guns across a line of static fire tiles, turning cellular automata into a living battlefield spectacle.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 20
+    },
+    {
+      "kind": "click",
+      "label": "Fireline 400×200 • 1 city • 7 bases",
+      "startMs": 42374,
+      "endMs": 43843,
+      "point": {
+        "x": 873.5,
+        "y": 661.2,
+        "normX": 0.6066,
+        "normY": 0.6612
+      },
+      "box": {
+        "x": 725,
+        "y": 634.7,
+        "width": 297,
+        "height": 53,
+        "normX": 0.5035,
+        "normY": 0.6347,
+        "normWidth": 0.2063,
+        "normHeight": 0.053
+      },
+      "target": {
+        "tag": "a",
+        "className": "level-catalog-card",
+        "text": "Fireline 400×200 • 1 city • 7 bases"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41548
+      },
+      "id": 21,
+      "durationMs": 1469
+    },
+    {
+      "kind": "screenshot",
+      "label": "fire-line-spectacle",
+      "startMs": 50452,
+      "endMs": 50599,
+      "data": {
+        "slug": "fire-line-spectacle",
+        "narrative": "Fire Line curated level: opposing glider guns firing across fire tiles.",
+        "imageRelPath": "screenshots/04-fire-line-spectacle.png",
+        "index": 4
+      },
+      "id": 22,
+      "durationMs": 147
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore The Arcade of Life · Cellular Automaton Arcade",
+      "startMs": 50629,
+      "endMs": 54514,
+      "box": {
+        "x": 168.4,
+        "y": 203.7,
+        "width": 1103.2,
+        "height": 628.6,
+        "normX": 0.1169,
+        "normY": 0.2037,
+        "normWidth": 0.7661,
+        "normHeight": 0.6286
+      },
+      "data": {
+        "heading": "Explore The Arcade of Life · Cellular Automaton Arcade",
+        "repoUrl": "https://aol.cognotik.com",
+        "installCmd": "npm run serve",
+        "theme": "system",
+        "qrBox": {
+          "x": 945.6,
+          "y": 377.6,
+          "width": 254.1,
+          "height": 280.7,
+          "normX": 0.6566,
+          "normY": 0.3776,
+          "normWidth": 0.1765,
+          "normHeight": 0.2807
+        }
+      },
+      "id": 23,
+      "durationMs": 3885
+    }
+  ]
+}
