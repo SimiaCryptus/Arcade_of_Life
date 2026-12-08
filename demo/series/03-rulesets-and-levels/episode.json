@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-rulesets-and-levels",
+  "title": "Episode 3 — Rulesets, Space Invaders & Curated Levels",
+  "projectName": "The Arcade of Life",
+  "generatedAt": "2026-12-08T14:35:13.345Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 3: Explore rulesets, Space Invaders mode, and Fire Line curated level",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Settings panel with Game Mode presets and 50+ cellular automaton rulesets.",
+          "imageRelPath": "screenshots/01-settings-rulesets.png",
+          "alt": "Settings panel with Game Mode presets and 50+ cellular automaton rulesets."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Space Invaders mode firing gliders upward against descending formations.",
+          "imageRelPath": "screenshots/02-space-invaders.png",
+          "alt": "Space Invaders mode firing gliders upward against descending formations."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Library tab showcasing curated scenarios.",
+          "imageRelPath": "screenshots/03-curated-level-catalog.png",
+          "alt": "Library tab showcasing curated scenarios."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Fire Line curated level: opposing glider guns firing across fire tiles.",
+          "imageRelPath": "screenshots/04-fire-line-spectacle.png",
+          "alt": "Fire Line curated level: opposing glider guns firing across fire tiles."
+        }
+      ],
+      "durationMs": 10058
+    }
+  ]
+}

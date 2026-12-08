@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-level-designer",
+  "title": "Episode 4 — Level Designer & Custom Scenarios",
+  "projectName": "The Arcade of Life",
+  "generatedAt": "2026-12-08T14:35:21.443Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 4: Build a custom scenario in Level Designer and launch it",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Custom Citadel Demo level with barriers, fire line, and cities.",
+          "imageRelPath": "screenshots/01-designer-map.png",
+          "alt": "Custom Citadel Demo level with barriers, fire line, and cities."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Level Designer Color Theme tab for per-level visual overrides.",
+          "imageRelPath": "screenshots/02-designer-theme.png",
+          "alt": "Level Designer Color Theme tab for per-level visual overrides."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Playing the custom Citadel Demo scenario live.",
+          "imageRelPath": "screenshots/03-custom-level-live.png",
+          "alt": "Playing the custom Citadel Demo scenario live."
+        }
+      ],
+      "durationMs": 7973
+    }
+  ]
+}

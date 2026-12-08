@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-pattern-zoo",
+  "title": "Episode 2 — Pattern Zoo & Live Previews",
+  "projectName": "The Arcade of Life",
+  "generatedAt": "2026-12-08T14:35:03.180Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 2: Browse Pattern Zoo, inspect a pattern, and deploy it in-game",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Live-animated Pattern Zoo catalog.",
+          "imageRelPath": "screenshots/01-pattern-zoo-grid.png",
+          "alt": "Live-animated Pattern Zoo catalog."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live Pattern Zoo detail inspector with generation and population counters.",
+          "imageRelPath": "screenshots/02-pattern-zoo-detail.png",
+          "alt": "Live Pattern Zoo detail inspector with generation and population counters."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Zoo pattern deployed directly onto the Missile Defender battlefield.",
+          "imageRelPath": "screenshots/03-pattern-deployed.png",
+          "alt": "Zoo pattern deployed directly onto the Missile Defender battlefield."
+        }
+      ],
+      "durationMs": 4304
+    }
+  ]
+}

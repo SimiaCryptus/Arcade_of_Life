@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-missile-defender",
+  "title": "Episode 1 — Missile Defender & Living Defenses",
+  "projectName": "The Arcade of Life",
+  "generatedAt": "2026-12-08T14:34:58.791Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 1: Launch Missile Defender, draw freehand, lines, and stamp patterns",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "The Arcade of Life main menu.",
+          "imageRelPath": "screenshots/01-main-menu.png",
+          "alt": "The Arcade of Life main menu."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Missile Defender battlefield with cities and incoming waves.",
+          "imageRelPath": "screenshots/02-missile-defender-start.png",
+          "alt": "Missile Defender battlefield with cities and incoming waves."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Freehand living defenses evolving under Conway's Game of Life.",
+          "imageRelPath": "screenshots/03-freehand-defenses.png",
+          "alt": "Freehand living defenses evolving under Conway's Game of Life."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Horizontal line defense expanding into an intercepting wave.",
+          "imageRelPath": "screenshots/04-line-wave.png",
+          "alt": "Horizontal line defense expanding into an intercepting wave."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Stamped R-Pentomino and glider artillery evolving in the draw zone.",
+          "imageRelPath": "screenshots/05-pattern-stamps.png",
+          "alt": "Stamped R-Pentomino and glider artillery evolving in the draw zone."
+        }
+      ],
+      "durationMs": 4959
+    }
+  ]
+}

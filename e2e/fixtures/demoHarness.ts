@@ -1,149 +1,54 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
-import http from "node:http";
 import path from "node:path";
 import type { Page } from "@playwright/test";
-import { DemoReport } from "../demoReport";
-import { DemoNarrator } from "../narrator";
-import { createSplashHelpers } from "./splash";
-import { demoClick, demoSelect, demoType, installDemoCursor } from "./uiMotion";
+import {
+  createDemoHarness,
+  demoClick,
+  demoClickCanvas,
+  demoClickPoint,
+  demoDragCanvas,
+  demoHoverPoint,
+  demoPressKey,
+  demoSelect,
+  demoSetRange,
+  demoType,
+  installDemoCursor,
+  type EpisodeContext,
+} from "@cognotik/e2e-demo-kit";
 
-export { demoClick, demoSelect, demoType, installDemoCursor };
+export {
+  demoClick,
+  demoClickCanvas,
+  demoClickPoint,
+  demoDragCanvas,
+  demoHoverPoint,
+  demoPressKey,
+  demoSelect,
+  demoSetRange,
+  demoType,
+  installDemoCursor,
+  type EpisodeContext,
+};
 
-const PROJECT_NAME = "The Arcade of Life";
-const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
-export const DEMO_ROOT = path.join(REPO_ROOT, "demo");
-export const SERIES_DIR = path.join(DEMO_ROOT, "series");
+const E2E_ROOT = path.resolve(import.meta.dirname, "..");
+const REPO_ROOT = path.resolve(E2E_ROOT, "..");
 
-const splash = createSplashHelpers({
+export const harness = createDemoHarness({
+  projectName: "The Arcade of Life",
   brandLabel: "The Arcade of Life · Cellular Automaton Arcade",
+  repoRoot: REPO_ROOT,
   repoUrl: "https://aol.cognotik.com",
   installCmd: "npm run serve",
 });
 
-export const { showIntroSplash, showOutroSplash } = splash;
-
-const MIME_TYPES: Record<string, string> = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "application/javascript; charset=utf-8",
-  ".mjs": "application/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".ico": "image/x-icon",
-  ".md": "text/markdown; charset=utf-8",
-  ".woff2": "font/woff2",
-};
-
-interface LocalServer {
-  url: string;
-  stop: () => Promise<void>;
-}
-
-async function startAolServer(): Promise<LocalServer> {
-  const server = http.createServer((req, res) => {
-    const rawUrl = req.url ?? "/";
-    const pathname = decodeURIComponent(rawUrl.split("?")[0] || "/");
-    const rel = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
-    const filePath = path.resolve(REPO_ROOT, rel);
-
-    if (!filePath.startsWith(REPO_ROOT)) {
-      res.writeHead(403);
-      res.end("Forbidden");
-      return;
-    }
-
-    if (!existsSync(filePath) || statSync(filePath).isDirectory()) {
-      res.writeHead(404);
-      res.end("Not found");
-      return;
-    }
-
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] ?? "application/octet-stream";
-    res.writeHead(200, {
-      "Content-Type": contentType,
-      "Cache-Control": "no-store",
-    });
-    res.end(readFileSync(filePath));
-  });
-
-  await new Promise<void>((resolve) => {
-    server.listen(0, "127.0.0.1", () => resolve());
-  });
-  const addr = server.address();
-  if (!addr || typeof addr === "string") {
-    throw new Error("Failed to bind local Arcade of Life server");
-  }
-  const url = `http://127.0.0.1:${addr.port}/`;
-  return {
-    url,
-    stop: () =>
-      new Promise<void>((resolve, reject) => {
-        server.close((err) => (err ? reject(err) : resolve()));
-      }),
-  };
-}
-
-export interface EpisodeContext {
-  slug: string;
-  title: string;
-  appUrl: string;
-  demo: DemoReport;
-  narrator: DemoNarrator;
-  stopAll: (passed: boolean, rawVideoPath?: string) => Promise<void>;
-}
-
-export async function setupEpisode(options: {
-  slug: string;
-  title: string;
-  narrationLines: readonly string[];
-}): Promise<EpisodeContext> {
-  const episodeDir = path.join(SERIES_DIR, options.slug);
-  const demo = new DemoReport({
-    demoDir: episodeDir,
-    demoRoot: DEMO_ROOT,
-    title: options.title,
-    projectName: PROJECT_NAME,
-  });
-  const narrator = new DemoNarrator();
-
-  demo.init();
-  await narrator.prerender(options.narrationLines);
-
-  if (process.env.DEMO_THEME?.trim()) {
-    demo.setTheme(process.env.DEMO_THEME.trim());
-  }
-
-  const server = await startAolServer();
-
-  return {
-    slug: options.slug,
-    title: options.title,
-    appUrl: server.url,
-    demo,
-    narrator,
-    stopAll: async (passed: boolean, rawVideoPath?: string) => {
-      try {
-        if (passed && narrator.enabled && rawVideoPath) {
-          const composed = narrator.composeVideo(rawVideoPath, demo.demoDir, "video");
-          demo.setVideo({
-            videoRelPath: path.basename(composed.videoPath),
-            srtRelPath: path.basename(composed.srtPath),
-            vttRelPath: path.basename(composed.vttPath),
-            ttsProvider: composed.provider,
-            durationSec: composed.durationSec,
-            cueCount: composed.cueCount,
-          });
-        }
-      } finally {
-        narrator.cleanup();
-        demo.write();
-        await server.stop();
-      }
-    },
-  };
-}
+export const {
+  DEMO_ROOT,
+  SERIES_DIR,
+  setupEpisode,
+  defineEpisode,
+  showIntroSplash,
+  showOutroSplash,
+  buildSeriesIndex,
+} = harness;
 
 /**
  * Opens The Arcade of Life with the photosensitivity warning pre-acknowledged

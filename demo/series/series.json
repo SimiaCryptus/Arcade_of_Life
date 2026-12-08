@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "projectName": "The Arcade of Life",
+  "generatedAt": "2026-12-08T14:35:22.009Z",
+  "episodes": [
+    {
+      "slug": "01-missile-defender",
+      "title": "Episode 1 — Missile Defender & Living Defenses",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "02-pattern-zoo",
+      "title": "Episode 2 — Pattern Zoo & Live Previews",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "03-rulesets-and-levels",
+      "title": "Episode 3 — Rulesets, Space Invaders & Curated Levels",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "04-level-designer",
+      "title": "Episode 4 — Level Designer & Custom Scenarios",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    }
+  ]
+}
