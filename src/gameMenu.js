@@ -5,29 +5,7 @@ import { Logger } from './logger.js';
 import { TimeControl } from './timeControl.js';
 import { toggleFullscreen } from './pwa.js';
 import { Sfx } from './audio.js';
-const AUDIO_PREFS_KEY = 'gol_audio_prefs_v1';
-function loadAudioPrefs() {
-  try {
-    const raw = localStorage.getItem(AUDIO_PREFS_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch (_e) {
-    return null;
-  }
-}
-function saveAudioPrefs(prefs) {
-  try {
-    localStorage.setItem(AUDIO_PREFS_KEY, JSON.stringify(prefs));
-  } catch (_e) {
-    /* ignore */
-  }
-}
-function applyStoredAudioPrefs() {
-  const prefs = loadAudioPrefs();
-  if (!prefs) return;
-  if (typeof prefs.muted === 'boolean') Sfx.setMuted(prefs.muted);
-  if (typeof prefs.volume === 'number') Sfx.setVolume(prefs.volume);
-}
+
 function updateMuteLabel() {
   const el = document.getElementById('gm-mute');
   if (!el) return;
@@ -36,6 +14,7 @@ function updateMuteLabel() {
   if (icon) icon.textContent = Sfx.muted ? '🔇' : '🔊';
   if (label) label.textContent = Sfx.muted ? 'Unmute Sound' : 'Mute Sound';
   el.classList.toggle('gm-muted', !!Sfx.muted);
+  el.setAttribute('aria-pressed', Sfx.muted ? 'true' : 'false');
 }
 function updateVolumeLabel() {
   const el = document.getElementById('gm-volume-label');
@@ -107,9 +86,14 @@ export function initGameMenu(game) {
     Logger.warn('[Game] Game menu DOM not found.');
     return;
   }
-  // Load stored audio prefs once, then inject UI items.
-  applyStoredAudioPrefs();
+  // Inject audio UI items and subscribe to site-wide audio changes.
   ensureAudioMenuItems(dropdown);
+  Sfx.onChange(() => {
+    updateMuteLabel();
+    updateVolumeLabel();
+    const slider = document.getElementById('gm-volume');
+    if (slider) slider.value = String(Math.round(Sfx.volume * 100));
+  });
 
   const setOpen = (open) => {
     dropdown.classList.toggle('hidden', !open);
@@ -163,7 +147,6 @@ export function initGameMenu(game) {
       e.preventDefault();
       e.stopPropagation();
       const muted = Sfx.toggleMute();
-      saveAudioPrefs({ muted, volume: Sfx.volume });
       updateMuteLabel();
       if (!muted) Sfx.uiClick();
     };
@@ -172,7 +155,7 @@ export function initGameMenu(game) {
       if (e.key === 'Enter' || e.key === ' ') onMute(e);
     });
   }
-  // Volume slider — change value live, persist on release. Don't close menu.
+  // Volume slider — change value live, persist via audioSync. Don't close menu.
   const volEl = document.getElementById('gm-volume');
   if (volEl) {
     volEl.value = String(Math.round(Sfx.volume * 100));
@@ -183,7 +166,6 @@ export function initGameMenu(game) {
       updateVolumeLabel();
     });
     volEl.addEventListener('change', () => {
-      saveAudioPrefs({ muted: Sfx.muted, volume: Sfx.volume });
       Sfx.uiClick();
     });
     // Stop click on slider from closing the menu.

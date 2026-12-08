@@ -9,5 +9,5 @@
     "section": "games",
     "icon": "AL",
     "launchLabel": "Open The Arcade of Life",
-    "pitch": "A browser-based arcade built on Conway's Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore emergent behavior across a wide catalog of rules. <a href=\"https://aol.cognotik.com/\" target=\"_blank\" rel=\"noopener\">Visit the sister site ↗</a>."
+    "pitch": "A browser-based arcade built on Conway's Game of Life and 50+ cellular automaton rulesets. Draw living defenses, deflect incoming glider missiles, and explore emergent behavior across multiple modes."
 }

@@ -50,10 +50,12 @@ import { wireMenuTabs, activateMenuTab, relocateLevelCatalog } from './menuOverl
 import { wireSimCallbacks } from './simCallbacks.js';
 import { processUrlParams } from './urlParams.js';
 import { TowerDefenseManager } from './towerDefense.js';
+import { createThemeSync } from './color/themeSync.js';
 
 class Game {
   constructor() {
     Logger.info('Game initializing...');
+    this.themeSync = createThemeSync({ gameId: 'arcade-of-life' });
     this.settings = new Settings();
     this._fitCellSize();
 

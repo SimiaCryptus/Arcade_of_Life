@@ -1,6 +1,6 @@
-# ![🕹️ The Arcade of Life](og-image.png)
+# The Arcade of Life
 
-> **A browser-based arcade where Conway's Game of Life stops being a screensaver and starts fighting back.**
+**A browser-based arcade where Conway's Game of Life stops being a screensaver and starts fighting back.**
 
 A small arcade of games built entirely on
 cellular automata — Conway's Game of Life and many other rulesets. The premise is simple to
@@ -10,7 +10,7 @@ neighbor-counting rules, and those evolving structures become your defenses agai
 
 ---
 
-## What It Is
+## What is this?
 
 At its heart, the Arcade of Life is a collection of games that share one unusual engine. Instead of scripted
 enemies and hand-authored physics, everything on screen — your defenses, the enemy missiles, the chaos in
@@ -33,7 +33,7 @@ There are a few ways to play:
 
 ---
 
-## A Little Background
+## A little background
 
 For the unfamiliar: **Conway's Game of Life** is not a game in the usual sense — it has no players and no
 goals. It's a grid of cells, each alive or dead, that updates in lockstep according to three rules:
@@ -60,7 +60,7 @@ just to see what happens become your artillery.
 
 ---
 
-## Why It's Interesting
+## Why it's interesting
 
 A few reasons this turned out to be more rewarding to build — and, I hope, to play — than I first expected:
 
@@ -106,7 +106,7 @@ rules you draw it under_.
 
 ---
 
-## Who Might Find This Useful
+## Who might enjoy this
 
 I built this for the joy of it, but a few audiences may get more than idle fun out of it:
 
@@ -132,10 +132,10 @@ genuinely like to hear where it takes you.
 
 ---
 
-## Getting Started
+## Playing a game
 
-Open the game in any modern browser — visit **[https://aol.cognotik.com](https://aol.cognotik.com)** — and
-start drawing. On desktop you can install it as an app; on mobile, add it to your home screen. It works
-fully offline once loaded.
+Draw directly on the playfield with mouse or touch — switch between freehand (`F`), straight line (`L`), pattern stamp (`P`), and region fill (`B`), rotate or flip stamps (`R`, `X`, `Y`), pause or step generations (`Space`, `N`), and adjust simulation speed (`0`–`7`, `[` / `]`). Open the in-game menu to browse the Pattern Zoo (`Z`), launch the Level Designer (`D`), or tune rulesets and presets.
 
-Enjoy — and remember, every defense pattern you draw is, in a small way, alive. Treat it well. 🌱
+Game configuration — including mode, ruleset, preset, grid size, speed, seed, and level — can be passed directly in the URL so any setup can be bookmarked or shared. It runs natively in any modern browser with zero installs and works offline once loaded.
+
+Enjoy — and remember, every defense pattern you draw is, in a small way, alive. Treat it well.

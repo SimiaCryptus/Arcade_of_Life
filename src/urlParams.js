@@ -207,9 +207,14 @@ export function processUrlParams(game) {
   const theme = params.get('theme');
   if (theme) {
     try {
-      const t = String(theme).trim().toLowerCase();
-      document.body.classList.remove('theme-dark', 'theme-light', 'theme-retro');
-      document.body.classList.add(`theme-${t}`);
+      const t = String(theme).trim();
+      if (game.themeSync && typeof game.themeSync.select === 'function') {
+        game.themeSync.select(t);
+      } else {
+        const lower = t.toLowerCase();
+        document.body.classList.remove('theme-dark', 'theme-light', 'theme-retro');
+        document.body.classList.add(`theme-${lower}`);
+      }
       Logger.info(`[URL] Theme set to "${t}".`);
     } catch (e) {
       Logger.warn('[URL] Failed to apply theme', e);

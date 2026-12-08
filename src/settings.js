@@ -263,6 +263,38 @@ export class Settings {
 
   save() {
     saveJSON(STORAGE_KEY, this.values);
+    this._syncUrlParams();
+  }
+
+  _syncUrlParams() {
+    if (
+      typeof window === 'undefined' ||
+      !window.history ||
+      typeof window.history.replaceState !== 'function'
+    ) {
+      return;
+    }
+    try {
+      const url = new URL(window.location.href);
+      const setOrDelete = (param, value, defaultVal) => {
+        if (value === defaultVal || value === '' || value === null || value === undefined) {
+          url.searchParams.delete(param);
+        } else {
+          url.searchParams.set(param, String(value));
+        }
+      };
+      setOrDelete('preset', this.values.GAME_MODE_ID, DEFAULTS.GAME_MODE_ID);
+      setOrDelete('ruleset', this.values.ACTIVE_RULESET, DEFAULTS.ACTIVE_RULESET);
+      setOrDelete('enemyRuleset', this.values.ENEMY_RULESET, DEFAULTS.ENEMY_RULESET);
+      setOrDelete('hardcore', this.values.HARDCORE_MODE ? '1' : '0', DEFAULTS.HARDCORE_MODE ? '1' : '0');
+      const next = url.pathname + (url.searchParams.toString() ? `?${url.searchParams.toString()}` : '') + url.hash;
+      const cur = window.location.pathname + window.location.search + window.location.hash;
+      if (next !== cur) {
+        window.history.replaceState(window.history.state, '', next);
+      }
+    } catch (_e) {
+      /* ignore URL sync errors in restricted contexts */
+    }
   }
 
   // Apply current values into the live CONFIG object.

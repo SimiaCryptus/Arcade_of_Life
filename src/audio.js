@@ -1,4 +1,5 @@
 import { Logger } from './logger.js';
+import { createAudioSync } from './audio/audioSync.js';
 
 /**
  * Synth-based sound effects using the Web Audio API.
@@ -27,7 +28,28 @@ class SfxEngine {
     this.volume = 0.35;
     this._lastPlayTime = new Map(); // throttle by sound key
     this._unlocked = false;
-    this._bindUnlock();
+    this._listeners = new Set();
+    this._audioSync = null;
+    if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+      this._audioSync = createAudioSync({
+        legacyStorageKeys: ['gol_audio_prefs_v1'],
+        onApply: (prefs) => {
+          this.muted = Boolean(prefs.muted || prefs.sfxMuted);
+          this.volume = Math.max(0, Math.min(1, prefs.volume));
+          if (this.masterGain) {
+            this.masterGain.gain.value = this.muted ? 0 : this.volume;
+          }
+          for (const fn of this._listeners) {
+            try {
+              fn({ muted: this.muted, volume: this.volume });
+            } catch (_e) {
+              /* ignore listener error */
+            }
+          }
+        },
+      });
+      this._bindUnlock();
+    }
     // Periodically clean stale throttle entries to prevent unbounded growth.
     if (typeof setInterval === 'function') {
       this._cleanupTimer = setInterval(() => this._cleanupThrottleMap(), 30000);
@@ -53,13 +75,24 @@ class SfxEngine {
         /* ignore */
       }
     }
+    if (this._audioSync) {
+      this._audioSync.destroy();
+      this._audioSync = null;
+    }
+    this._listeners.clear();
     this.ctx = null;
     this.masterGain = null;
     this._lastPlayTime.clear();
   }
 
+  onChange(fn) {
+    if (typeof fn === 'function') this._listeners.add(fn);
+    return () => this._listeners.delete(fn);
+  }
+
   _bindUnlock() {
     const unlock = () => {
+      if (this.muted) return;
       this._ensureCtx();
       if (this.ctx && this.ctx.state === 'suspended') {
         this.ctx.resume().catch(() => {});
@@ -84,7 +117,7 @@ class SfxEngine {
       }
       this.ctx = new Ctx();
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = this.volume;
+      this.masterGain.gain.value = this.muted ? 0 : this.volume;
       this.masterGain.connect(this.ctx.destination);
     } catch (e) {
       Logger.warn('Failed to create AudioContext.', e);
@@ -94,17 +127,33 @@ class SfxEngine {
   }
 
   setMuted(m) {
-    this.muted = !!m;
+    const next = !!m;
+    if (this._audioSync) {
+      this._audioSync.set({ muted: next });
+    } else {
+      this.muted = next;
+      if (this.masterGain) this.masterGain.gain.value = this.muted ? 0 : this.volume;
+    }
   }
 
   toggleMute() {
+    if (this._audioSync) {
+      const prefs = this._audioSync.toggleMute();
+      return Boolean(prefs.muted || prefs.sfxMuted);
+    }
     this.muted = !this.muted;
+    if (this.masterGain) this.masterGain.gain.value = this.muted ? 0 : this.volume;
     return this.muted;
   }
 
   setVolume(v) {
-    this.volume = Math.max(0, Math.min(1, v));
-    if (this.masterGain) this.masterGain.gain.value = this.volume;
+    const clamped = Math.max(0, Math.min(1, v));
+    if (this._audioSync) {
+      this._audioSync.set({ volume: clamped });
+    } else {
+      this.volume = clamped;
+      if (this.masterGain) this.masterGain.gain.value = this.muted ? 0 : this.volume;
+    }
   }
 
   // Throttle so we don't pile up dozens of simultaneous identical sounds.
