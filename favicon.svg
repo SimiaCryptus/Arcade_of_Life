@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131d33" />
+      <stop offset="100%" stop-color="#080c14" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2" />
+  <!-- Iconic 5-cell Conway's Game of Life Glider (bold 10x10 cells, 4px gaps) -->
+  <g fill="#38e8ff">
+    <rect x="27" y="10" width="10" height="10" rx="2.5" />
+    <rect x="13" y="24" width="10" height="10" rx="2.5" />
+    <rect x="13" y="38" width="10" height="10" rx="2.5" />
+    <rect x="27" y="38" width="10" height="10" rx="2.5" />
+    <rect x="41" y="38" width="10" height="10" rx="2.5" />
+  </g>
+  <!-- Living green defense bar below -->
+  <rect x="12" y="52" width="40" height="5" rx="2.5" fill="#56d364" />
+</svg>

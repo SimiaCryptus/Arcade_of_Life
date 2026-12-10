@@ -5,6 +5,7 @@
     "href": "https://aol.cognotik.com",
     "readme": "INTRO.md",
     "video": "/videos/arcade-of-life.mp4",
+    "thumbnail": "logo.svg",
     "order": 0,
     "section": "games",
     "icon": "AL",
