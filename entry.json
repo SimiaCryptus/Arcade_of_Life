@@ -6,6 +6,15 @@
     "readme": "INTRO.md",
     "video": "demo/demo.mp4",
     "thumbnail": "logo.svg",
+    "screenshots": [
+        "demo/series/03-rulesets-and-levels/screenshots/04-fire-line-spectacle.png",
+        "demo/series/01-missile-defender/screenshots/03-freehand-defenses.png",
+        "demo/series/01-missile-defender/screenshots/05-pattern-stamps.png",
+        "demo/series/03-rulesets-and-levels/screenshots/02-space-invaders.png",
+        "demo/series/02-pattern-zoo/screenshots/01-pattern-zoo-grid.png",
+        "demo/series/04-level-designer/screenshots/03-custom-level-live.png"
+    ],
+    "display": "catalog-display.js",
     "order": 0,
     "section": "games",
     "icon": "AL",
