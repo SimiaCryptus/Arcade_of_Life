@@ -1,20 +1,20 @@
 1
-00:00:03,164 --> 00:00:12,284
+00:00:03,277 --> 00:00:12,397
 Conway's Game of Life is only the beginning. Open Settings to explore fourteen game mode presets and over fifty cellular automaton rulesets.
 
 2
-00:00:12,752 --> 00:00:23,312
+00:00:12,868 --> 00:00:23,428
 Switch to HighLife for self-replicators, Seeds for explosive chaos, or Life Without Death for permanent fortifications—each changes the physics of every stroke.
 
 3
-00:00:23,783 --> 00:00:33,543
+00:00:23,897 --> 00:00:33,657
 Back on the main menu, launch Space Invaders. Your cursor is pre-loaded with a glider—click to fire upward and annihilate descending invaders on contact.
 
 4
-00:00:34,344 --> 00:00:40,904
+00:00:34,523 --> 00:00:41,083
 Under the Library tab, you'll also find curated scenarios like Pillbox, Mothership, and Fire Line.
 
 5
-00:00:41,548 --> 00:00:49,948
+00:00:41,758 --> 00:00:50,158
 Fire Line pits opposing glider guns across a line of static fire tiles, turning cellular automata into a living battlefield spectacle.
 

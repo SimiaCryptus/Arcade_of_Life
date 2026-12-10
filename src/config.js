@@ -1,5 +1,8 @@
 // Tunable game constants
 export const CONFIG = {
+  // Mode variant: pure Conway's Game of Life (B3/S23) orthogonal square grid
+  CLASSIC_MODE: false,
+
   // Grid
   GRID_WIDTH: 120,
   GRID_HEIGHT: 80,

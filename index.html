@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta content="yes" name="mobile-web-app-capable" />
     <meta content="yes" name="apple-mobile-web-app-capable" />
     <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style" />
@@ -46,7 +46,7 @@
     <!-- cognotik:game-bar:end -->
   </head>
   <body>
-    <div id="epilepsy-warning-overlay">
+    <div id="epilepsy-warning-overlay" role="dialog" aria-modal="true" aria-labelledby="epilepsy-warning-title">
       <div id="epilepsy-warning-content">
         <div class="epilepsy-warning-icon">⚠</div>
         <h2 id="epilepsy-warning-title">Photosensitivity Warning</h2>
@@ -326,6 +326,14 @@
         </div>
         <!-- Time control widget is injected here by timeControl.js -->
         <div id="time-control-mount"></div>
+        <span
+          id="classic-mode-badge"
+          class="classic-mode-badge hidden"
+          title="Classic Mode: Pure Conway's Game of Life (B3/S23)"
+          aria-label="Classic Mode active"
+        >
+          CLASSIC
+        </span>
         <!-- Hidden legacy speed slider (kept for backward compatibility with any code that reads it). -->
         <input
           id="speed-slider"
@@ -412,7 +420,7 @@
           </div>
         </div>
       </div>
-      <div class="overlay hidden" id="overlay">
+      <div class="overlay hidden" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
         <div id="overlay-content">
           <h1 id="overlay-title">The Arcade of Life</h1>
           <div id="menu-tabs">
@@ -422,15 +430,42 @@
           </div>
           <div id="menu-tab-panels">
             <div class="menu-tab-panel active" data-panel="play">
+              <div class="classic-mode-switcher" role="group" aria-label="Game variant">
+                <button
+                  id="btn-mode-signature"
+                  class="classic-mode-seg-btn active"
+                  type="button"
+                  aria-pressed="true"
+                >
+                  ✨ Signature
+                </button>
+                <button
+                  id="btn-mode-classic"
+                  class="classic-mode-seg-btn"
+                  type="button"
+                  aria-pressed="false"
+                >
+                  ♟ Classic B3/S23
+                </button>
+              </div>
+              <p id="classic-mode-subtitle" class="classic-mode-subtitle">
+                50+ rulesets, exotic grids &amp; arcade wave defense
+              </p>
               <p id="overlay-message" class="menu-blurb">
                 Defend your cities from incoming missiles!
               </p>
               <div class="menu-button-row">
                 <button id="start-button" class="menu-primary-btn">🚀 Missile Defender</button>
+                <button id="classic-sandbox-btn" class="menu-primary-btn menu-classic-sandbox-btn hidden">
+                  🧪 Classic Sandbox
+                </button>
                 <button id="space-invaders-btn" class="menu-primary-btn">👾 Space Invaders</button>
                 <button id="story-mode-btn" class="menu-primary-btn menu-story-btn">
                   📖 Story Mode
                 </button>
+              </div>
+              <div id="overlay-best-strip" class="overlay-best-strip" aria-live="polite">
+                Best Score: <strong id="overlay-best-value">0</strong>
               </div>
               <div class="menu-button-row">
                 <button id="settings-button" class="menu-secondary-btn">⚙ Settings</button>
@@ -476,7 +511,7 @@
           </div>
         </div>
       </div>
-      <div class="overlay hidden" id="settings-overlay">
+      <div class="overlay hidden" id="settings-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-overlay-title">
         <div id="settings-overlay-content" class="overlay-content">
           <h1 id="settings-overlay-title">Settings</h1>
           <div id="settings-tabs">
@@ -492,6 +527,32 @@
           <div id="settings-list">
             <!-- ===== GAMEPLAY TAB ===== -->
             <div class="settings-tab-panel active" data-panel="gameplay">
+              <div class="setting-row setting-row-classic">
+                <label
+                  for="setting-classic-mode"
+                  title="Pure Conway's Game of Life (B3/S23) on an orthogonal square grid"
+                  >Classic Mode (B3/S23)</label
+                >
+                <input id="setting-classic-mode" type="checkbox" />
+                <span class="setting-value" id="setting-classic-mode-status">Off</span>
+              </div>
+              <div class="setting-row">
+                <label>&nbsp;</label>
+                <p
+                  id="setting-classic-mode-desc"
+                  style="
+                    font-size: 12px;
+                    color: #a0a0c0;
+                    font-style: italic;
+                    margin: 0;
+                    grid-column: 2/4;
+                  "
+                >
+                  Lock to pure Conway's Game of Life (B3/S23) on an orthogonal square grid. Disables
+                  exotic rulesets and custom neighborhoods.
+                </p>
+                <span></span>
+              </div>
               <div class="setting-row">
                 <label for="setting-game-mode">Game Mode Preset</label>
                 <select class="setting-select" id="setting-game-mode"></select>

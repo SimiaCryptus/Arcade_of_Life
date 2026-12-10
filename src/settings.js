@@ -236,6 +236,7 @@ DEFAULTS.UNLIMITED_DEF_AGE_NEUTRAL = true;
 DEFAULTS.UNLIMITED_MISS_AGE_FRIENDLY = true;
 DEFAULTS.UNLIMITED_MISS_AGE_ENEMY = true;
 DEFAULTS.UNLIMITED_MISS_AGE_NEUTRAL = true;
+DEFAULTS.CLASSIC_MODE = false;
 
 export class Settings {
   constructor() {
@@ -283,9 +284,10 @@ export class Settings {
           url.searchParams.set(param, String(value));
         }
       };
+      setOrDelete('classic', this.values.CLASSIC_MODE ? '1' : null, null);
       setOrDelete('preset', this.values.GAME_MODE_ID, DEFAULTS.GAME_MODE_ID);
-      setOrDelete('ruleset', this.values.ACTIVE_RULESET, DEFAULTS.ACTIVE_RULESET);
-      setOrDelete('enemyRuleset', this.values.ENEMY_RULESET, DEFAULTS.ENEMY_RULESET);
+      setOrDelete('ruleset', this.values.CLASSIC_MODE ? DEFAULTS.ACTIVE_RULESET : this.values.ACTIVE_RULESET, DEFAULTS.ACTIVE_RULESET);
+      setOrDelete('enemyRuleset', this.values.CLASSIC_MODE ? DEFAULTS.ENEMY_RULESET : this.values.ENEMY_RULESET, DEFAULTS.ENEMY_RULESET);
       setOrDelete('hardcore', this.values.HARDCORE_MODE ? '1' : '0', DEFAULTS.HARDCORE_MODE ? '1' : '0');
       const next = url.pathname + (url.searchParams.toString() ? `?${url.searchParams.toString()}` : '') + url.hash;
       const cur = window.location.pathname + window.location.search + window.location.hash;
@@ -306,15 +308,30 @@ export class Settings {
       for (const def of BOOLEAN_SETTING_DEFS) {
         CONFIG[def.key] = this.values[def.key];
       }
-      // Apply ruleset.
-      if (this.values.ACTIVE_RULESET) {
-        CONFIG.ACTIVE_RULESET = this.values.ACTIVE_RULESET;
+      // Apply Classic Mode (pure Conway B3/S23 orthogonal square grid).
+      CONFIG.CLASSIC_MODE = !!this.values.CLASSIC_MODE;
+      if (CONFIG.CLASSIC_MODE) {
+        CONFIG.ACTIVE_RULESET = 'conway';
+        CONFIG.ENEMY_RULESET = null;
+      } else {
+        // Apply ruleset.
+        if (this.values.ACTIVE_RULESET) {
+          CONFIG.ACTIVE_RULESET = this.values.ACTIVE_RULESET;
+        }
+        // Apply enemy ruleset (empty string = symmetric).
+        CONFIG.ENEMY_RULESET =
+          this.values.ENEMY_RULESET && this.values.ENEMY_RULESET !== ''
+            ? this.values.ENEMY_RULESET
+            : null;
       }
-      // Apply enemy ruleset (empty string = symmetric).
-      CONFIG.ENEMY_RULESET =
-        this.values.ENEMY_RULESET && this.values.ENEMY_RULESET !== ''
-          ? this.values.ENEMY_RULESET
-          : null;
+      // Respect OS reduced-motion preference for screen shake.
+      if (
+        typeof window !== 'undefined' &&
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        CONFIG.VFX_SCREEN_SHAKE = false;
+      }
       // Apply unlimited overrides — when the "unlimited" toggle is on,
       // write the sentinel value into CONFIG regardless of the slider.
       if (this.values.UNLIMITED_MAX_INK) {
@@ -465,6 +482,18 @@ export class Settings {
     Logger.info(`Settings: game mode "${mode.name}" applied.`);
   }
 
+  setClassicMode(enabled) {
+    const on = !!enabled;
+    this.values.CLASSIC_MODE = on;
+    if (on) {
+      this.values.ACTIVE_RULESET = 'conway';
+      this.values.ENEMY_RULESET = '';
+    }
+    this.apply();
+    this.save();
+    Logger.info(`Settings: Classic Mode ${on ? 'enabled (Conway B3/S23)' : 'disabled (Signature)'}.`);
+  }
+
   getDefault(key) {
     return DEFAULTS[key];
   }
@@ -474,8 +503,13 @@ export class Settings {
    * Returns an array of key names that differ. Empty array = standard config.
    */
   getNonDefaultKeys() {
-    // Keys to exclude from the comparison (board size related).
-    const excluded = new Set(['RESOLUTION_INDEX', 'CUSTOM_GRID_WIDTH', 'CUSTOM_GRID_HEIGHT']);
+    // Keys to exclude from the comparison (board size & Classic Mode variant).
+    const excluded = new Set([
+      'RESOLUTION_INDEX',
+      'CUSTOM_GRID_WIDTH',
+      'CUSTOM_GRID_HEIGHT',
+      'CLASSIC_MODE',
+    ]);
     const diffs = [];
     for (const key of Object.keys(DEFAULTS)) {
       if (excluded.has(key)) continue;
@@ -514,15 +548,16 @@ export class Settings {
  * Wires up the settings panel DOM and binds inputs to the Settings instance.
  */
 export class SettingsPanel {
-  constructor(settings, { onClose, onResolutionChange } = {}) {
+  constructor(settings, { onClose, onResolutionChange, onClassicModeChange } = {}) {
     this.settings = settings;
     this.onClose = onClose;
     this.onResolutionChange = onResolutionChange;
+    this.onClassicModeChange = onClassicModeChange;
     this.overlay = document.getElementById('settings-overlay');
     this.backButton = document.getElementById('settings-back-button');
     this.resetButton = document.getElementById('settings-reset-button');
     this._initTabs();
-    this._initTabs();
+    this._initClassicModeToggle();
     this._initResolutionSelect();
     this._initCustomResInputs();
     this._initInputs();
@@ -535,6 +570,37 @@ export class SettingsPanel {
     this._initJSONIO();
     this.backButton.addEventListener('click', () => this.hide());
     this.resetButton.addEventListener('click', () => this._onReset());
+  }
+
+  _initClassicModeToggle() {
+    this.classicCheckbox = document.getElementById('setting-classic-mode');
+    this.classicStatusEl = document.getElementById('setting-classic-mode-status');
+    if (!this.classicCheckbox) return;
+    this.classicCheckbox.addEventListener('change', () => {
+      const enabled = !!this.classicCheckbox.checked;
+      this.settings.setClassicMode(enabled);
+      this._syncClassicModeToggle();
+      if (this.onClassicModeChange) this.onClassicModeChange(enabled);
+    });
+  }
+
+  _syncClassicModeToggle() {
+    const isClassic = !!this.settings.values.CLASSIC_MODE;
+    if (this.classicCheckbox) this.classicCheckbox.checked = isClassic;
+    if (this.classicStatusEl) this.classicStatusEl.textContent = isClassic ? 'On (B3/S23)' : 'Off';
+    if (this.rulesetSelect) {
+      if (isClassic) this.rulesetSelect.value = 'conway';
+      this.rulesetSelect.disabled = isClassic;
+    }
+    if (this.enemyRulesetSelect) {
+      if (isClassic) this.enemyRulesetSelect.value = '';
+      this.enemyRulesetSelect.disabled = isClassic;
+    }
+    const nbhdToggle = document.getElementById('setting-nbhd-builder-toggle');
+    const nbhdPanel = document.getElementById('setting-nbhd-builder-panel');
+    if (nbhdToggle) nbhdToggle.disabled = isClassic;
+    if (nbhdPanel && isClassic) nbhdPanel.style.display = 'none';
+    if (this._syncRulesetDescription) this._syncRulesetDescription();
   }
   _initTabs() {
     const tabBtns = document.querySelectorAll('#settings-tabs .settings-tab');
@@ -1204,6 +1270,8 @@ export class SettingsPanel {
     this._syncInputs();
     this._syncGameModeSelect();
     this._syncUnlimitedCheckboxes();
+    this._syncClassicModeToggle();
+    if (this.onClassicModeChange) this.onClassicModeChange(!!this.settings.values.CLASSIC_MODE);
     if (this.onResolutionChange) this.onResolutionChange();
   }
   // ---- Profile UI ----
@@ -1330,6 +1398,7 @@ export class SettingsPanel {
     this._syncInputs();
     this._syncGameModeSelect();
     this._syncUnlimitedCheckboxes();
+    this._syncClassicModeToggle();
     this.overlay.classList.remove('hidden');
   }
 

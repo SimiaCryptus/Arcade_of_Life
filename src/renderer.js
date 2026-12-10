@@ -1017,6 +1017,30 @@ export class Renderer {
     ctx.fillStyle = speed === 0 ? '#ffaa00' : speed > 1 ? '#ff60ff' : colors.HUD_TEXT;
     ctx.fillText(`SPD: ${speedLabel}`, inkBarX + inkBarW + 20, CONFIG.HUD_HEIGHT / 2);
 
+    // Classic Mode HUD pill
+    if (CONFIG.CLASSIC_MODE) {
+      const pillText = 'CLASSIC B3/S23';
+      ctx.save();
+      ctx.font = 'bold 11px "Courier New", monospace';
+      const tw = ctx.measureText(pillText).width;
+      const pillW = tw + 14;
+      const pillH = 20;
+      const pillX = Math.max(inkBarX + inkBarW + 140, w - 130 - pillW);
+      const pillY = (CONFIG.HUD_HEIGHT - pillH) / 2;
+      if (pillX + pillW < w - 90) {
+        ctx.fillStyle = 'rgba(255, 170, 0, 0.16)';
+        ctx.strokeStyle = '#ffaa00';
+        ctx.lineWidth = 1;
+        ctx.fillRect(pillX, pillY, pillW, pillH);
+        ctx.strokeRect(pillX, pillY, pillW, pillH);
+        ctx.fillStyle = '#ffaa00';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pillText, pillX + pillW / 2, CONFIG.HUD_HEIGHT / 2);
+      }
+      ctx.restore();
+    }
+
     // High score
     ctx.textAlign = 'right';
     ctx.fillStyle = colors.HUD_TEXT;

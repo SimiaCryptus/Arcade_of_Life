@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "The Arcade of Life",
-  "generatedAt": "2026-12-08T15:10:51.613Z",
+  "generatedAt": "2026-12-10T19:07:37.751Z",
   "episodes": [
     {
       "slug": "01-missile-defender",
       "title": "Episode 1 — Missile Defender & Living Defenses",
-      "duration": "53.8s",
-      "durationSec": 53.84,
+      "duration": "54.3s",
+      "durationSec": 54.28,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-pattern-zoo",
       "title": "Episode 2 — Pattern Zoo & Live Previews",
-      "duration": "46.2s",
-      "durationSec": 46.2,
+      "duration": "46.3s",
+      "durationSec": 46.32,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-rulesets-and-levels",
       "title": "Episode 3 — Rulesets, Space Invaders & Curated Levels",
-      "duration": "55.0s",
-      "durationSec": 54.96,
+      "duration": "55.2s",
+      "durationSec": 55.2,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-level-designer",
       "title": "Episode 4 — Level Designer & Custom Scenarios",
-      "duration": "46.4s",
-      "durationSec": 46.4,
+      "duration": "48.0s",
+      "durationSec": 47.96,
       "provider": "elevenlabs",
       "cueCount": 4,
       "hasVideo": true,

@@ -1,0 +1,73 @@
+{
+  "projectName": "The Arcade of Life",
+  "tagline": "Draw living cellular automata to defend your cities against incoming missiles.",
+  "repoUrl": "aol.cognotik.com",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#000010",
+    "surface": "#0f0f28",
+    "brand": "#00ffff",
+    "accent": "#b78aff",
+    "text": "#e0e0ff",
+    "textMuted": "#b4b8dc"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Games",
+    "title": "The Arcade of Life",
+    "subtitle": "Draw living pixel patterns to defend your cities.",
+    "badges": ["50+ Rulesets", "600+ Pattern Zoo", "Level Designer"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Play The Arcade of Life",
+    "subtitle": "Free in your browser — classic arcade modes, open sandbox, and custom levels.",
+    "url": "aol.cognotik.com",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 14,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-missile-defender",
+      "label": "Missile Defender & Living Defenses",
+      "offsetSec": 15.1,
+      "maxDurationSec": 16.4
+    },
+    {
+      "slug": "02-pattern-zoo",
+      "label": "Pattern Zoo & Live Previews",
+      "offsetSec": 8.1,
+      "maxDurationSec": 14.5
+    },
+    {
+      "slug": "03-rulesets-and-levels",
+      "label": "Space Invaders Glider Combat",
+      "offsetSec": 21.1,
+      "maxDurationSec": 10.4
+    },
+    {
+      "slug": "03-rulesets-and-levels",
+      "label": "Fire Line Curated Scenario",
+      "offsetSec": 38.9,
+      "maxDurationSec": 8.9
+    },
+    {
+      "slug": "04-level-designer",
+      "label": "Level Designer & Custom Scenarios",
+      "offsetSec": 32.8,
+      "maxDurationSec": 6.7
+    }
+  ]
+}

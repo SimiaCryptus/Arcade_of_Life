@@ -3,8 +3,8 @@
   "slug": "01-missile-defender",
   "title": "Episode 1 — Missile Defender & Living Defenses",
   "projectName": "The Arcade of Life",
-  "generatedAt": "2026-12-08T15:08:10.086Z",
-  "clockOriginEpochMs": 1796742431313,
+  "generatedAt": "2026-12-10T19:04:51.407Z",
+  "clockOriginEpochMs": 1796929431332,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 53840,
-    "rawVideoDurationMs": 53320
+    "durationMs": 54280,
+    "rawVideoDurationMs": 53760
   },
   "segments": {
     "introSplash": {
-      "startMs": 8,
-      "endMs": 2549,
-      "durationMs": 2541,
+      "startMs": 9,
+      "endMs": 2578,
+      "durationMs": 2569,
       "label": "Missile Defender & Living Defenses"
     },
     "gameplay": {
-      "startMs": 2549,
-      "endMs": 49536,
-      "durationMs": 46987,
+      "startMs": 2578,
+      "endMs": 49898,
+      "durationMs": 47320,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 49536,
-      "endMs": 53428,
-      "durationMs": 3892,
+      "startMs": 49898,
+      "endMs": 53808,
+      "durationMs": 3910,
       "label": "Explore The Arcade of Life · Cellular Automaton Arcade"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Launch Missile Defender, draw freehand, lines, and stamp patterns",
         "status": "passed",
         "startMs": 0,
-        "endMs": 53429,
-        "durationMs": 53538
+        "endMs": 53810,
+        "durationMs": 53935
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Missile Defender & Living Defenses",
-      "startMs": 8,
-      "endMs": 2549,
+      "startMs": 9,
+      "endMs": 2578,
       "box": {
         "x": 164.3,
         "y": 303.4,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2541
+      "durationMs": 2569
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4062,
-      "endMs": 11262,
+      "startMs": 3430,
+      "endMs": 10630,
       "durationMs": 7200,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "main-menu",
-      "startMs": 11765,
-      "endMs": 11907,
+      "startMs": 11969,
+      "endMs": 12151,
       "data": {
         "slug": "main-menu",
         "narrative": "The Arcade of Life main menu.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 142
+      "durationMs": 182
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11907,
-      "endMs": 17107,
+      "startMs": 12151,
+      "endMs": 17351,
       "durationMs": 5200,
       "data": {
         "cueIndex": 2,
@@ -120,8 +120,8 @@
     {
       "kind": "click",
       "label": "start-button",
-      "startMs": 12716,
-      "endMs": 13441,
+      "startMs": 13040,
+      "endMs": 13786,
       "point": {
         "x": 582.8,
         "y": 519.2,
@@ -146,16 +146,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 11907
+        "glideStartMs": 12151
       },
       "id": 5,
-      "durationMs": 725
+      "durationMs": 746
     },
     {
       "kind": "screenshot",
       "label": "missile-defender-start",
-      "startMs": 17602,
-      "endMs": 17783,
+      "startMs": 17869,
+      "endMs": 18013,
       "data": {
         "slug": "missile-defender-start",
         "narrative": "Missile Defender battlefield with cities and incoming waves.",
@@ -163,13 +163,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 181
+      "durationMs": 144
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 17783,
-      "endMs": 26503,
+      "startMs": 18013,
+      "endMs": 26733,
       "durationMs": 8720,
       "data": {
         "cueIndex": 3,
@@ -182,8 +182,8 @@
     {
       "kind": "screenshot",
       "label": "freehand-defenses",
-      "startMs": 27002,
-      "endMs": 27160,
+      "startMs": 27242,
+      "endMs": 27405,
       "data": {
         "slug": "freehand-defenses",
         "narrative": "Freehand living defenses evolving under Conway's Game of Life.",
@@ -191,13 +191,13 @@
         "index": 3
       },
       "id": 8,
-      "durationMs": 158
+      "durationMs": 163
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 27160,
-      "endMs": 33880,
+      "startMs": 27405,
+      "endMs": 34125,
       "durationMs": 6720,
       "data": {
         "cueIndex": 4,
@@ -210,8 +210,8 @@
     {
       "kind": "click",
       "label": "mode-dropdown-trigger",
-      "startMs": 27942,
-      "endMs": 28315,
+      "startMs": 28280,
+      "endMs": 28671,
       "point": {
         "x": 118,
         "y": 23,
@@ -236,16 +236,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27161
+        "glideStartMs": 27405
       },
       "id": 10,
-      "durationMs": 373
+      "durationMs": 391
     },
     {
       "kind": "click",
       "label": "／ Line L",
-      "startMs": 29094,
-      "endMs": 29509,
+      "startMs": 29538,
+      "endMs": 29981,
       "point": {
         "x": 133,
         "y": 88.5,
@@ -270,16 +270,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28316
+        "glideStartMs": 28672
       },
       "id": 11,
-      "durationMs": 415
+      "durationMs": 443
     },
     {
       "kind": "screenshot",
       "label": "line-wave",
-      "startMs": 34374,
-      "endMs": 34523,
+      "startMs": 34635,
+      "endMs": 34867,
       "data": {
         "slug": "line-wave",
         "narrative": "Horizontal line defense expanding into an intercepting wave.",
@@ -287,13 +287,13 @@
         "index": 4
       },
       "id": 12,
-      "durationMs": 149
+      "durationMs": 232
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 34523,
-      "endMs": 41963,
+      "startMs": 34867,
+      "endMs": 42307,
       "durationMs": 7440,
       "data": {
         "cueIndex": 5,
@@ -306,8 +306,8 @@
     {
       "kind": "click",
       "label": "mode-dropdown-trigger",
-      "startMs": 35316,
-      "endMs": 35701,
+      "startMs": 35765,
+      "endMs": 36174,
       "point": {
         "x": 118,
         "y": 23,
@@ -332,16 +332,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34523
+        "glideStartMs": 34868
       },
       "id": 14,
-      "durationMs": 385
+      "durationMs": 409
     },
     {
       "kind": "click",
       "label": "▦ Pattern P",
-      "startMs": 36532,
-      "endMs": 36930,
+      "startMs": 37085,
+      "endMs": 37494,
       "point": {
         "x": 133,
         "y": 118.5,
@@ -366,16 +366,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35702
+        "glideStartMs": 36174
       },
       "id": 15,
-      "durationMs": 398
+      "durationMs": 409
     },
     {
       "kind": "select",
       "label": "pattern-presets",
-      "startMs": 36930,
-      "endMs": 38179,
+      "startMs": 37494,
+      "endMs": 38795,
       "point": {
         "x": 287,
         "y": 21,
@@ -401,13 +401,13 @@
         "value": "rpentomino"
       },
       "id": 16,
-      "durationMs": 1249
+      "durationMs": 1301
     },
     {
       "kind": "select",
       "label": "pattern-presets",
-      "startMs": 39112,
-      "endMs": 40222,
+      "startMs": 39818,
+      "endMs": 41041,
       "point": {
         "x": 287,
         "y": 21,
@@ -433,13 +433,13 @@
         "value": "glider"
       },
       "id": 17,
-      "durationMs": 1110
+      "durationMs": 1223
     },
     {
       "kind": "screenshot",
       "label": "pattern-stamps",
-      "startMs": 42462,
-      "endMs": 42635,
+      "startMs": 42813,
+      "endMs": 42984,
       "data": {
         "slug": "pattern-stamps",
         "narrative": "Stamped R-Pentomino and glider artillery evolving in the draw zone.",
@@ -447,13 +447,13 @@
         "index": 5
       },
       "id": 18,
-      "durationMs": 173
+      "durationMs": 171
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 42635,
-      "endMs": 49035,
+      "startMs": 42984,
+      "endMs": 49384,
       "durationMs": 6400,
       "data": {
         "cueIndex": 6,
@@ -466,8 +466,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore The Arcade of Life · Cellular Automaton Arcade",
-      "startMs": 49536,
-      "endMs": 53428,
+      "startMs": 49898,
+      "endMs": 53808,
       "box": {
         "x": 168.4,
         "y": 203.7,
@@ -482,20 +482,20 @@
         "heading": "Explore The Arcade of Life · Cellular Automaton Arcade",
         "repoUrl": "https://aol.cognotik.com",
         "installCmd": "npm run serve",
-        "theme": "system",
+        "theme": "newGame",
         "qrBox": {
-          "x": 945.6,
-          "y": 377.6,
-          "width": 254.1,
-          "height": 280.7,
-          "normX": 0.6566,
-          "normY": 0.3776,
-          "normWidth": 0.1765,
-          "normHeight": 0.2807
+          "x": 946.5,
+          "y": 372.2,
+          "width": 255.2,
+          "height": 281.9,
+          "normX": 0.6573,
+          "normY": 0.3722,
+          "normWidth": 0.1772,
+          "normHeight": 0.2819
         }
       },
       "id": 20,
-      "durationMs": 3892
+      "durationMs": 3910
     }
   ]
 }

@@ -4,11 +4,11 @@
     "category": "game",
     "href": "https://aol.cognotik.com",
     "readme": "INTRO.md",
-    "video": "/videos/arcade-of-life.mp4",
+    "video": "demo/demo.mp4",
     "thumbnail": "logo.svg",
     "order": 0,
     "section": "games",
     "icon": "AL",
     "launchLabel": "Open The Arcade of Life",
-    "pitch": "A browser-based arcade built on Conway's Game of Life and 50+ cellular automaton rulesets. Draw living defenses, deflect incoming glider missiles, and explore emergent behavior across multiple modes."
+    "pitch": "Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming missiles. Play classic arcade modes, test 50+ rule variations, or experiment in the open sandbox."
 }

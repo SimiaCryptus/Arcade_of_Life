@@ -8,17 +8,20 @@ import { toggleFullscreen } from './pwa.js';
 export function initKeyboardShortcuts(game) {
   game._prePauseIdx = null;
   window.addEventListener('keydown', (e) => {
-    const tag = (e.target && e.target.tagName) || '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    if (e.key === 'F1') {
-      e.preventDefault();
-      game.guidePanel.toggle();
-      return;
-    }
-    if (game.guidePanel && game.guidePanel.isVisible()) return;
-    if (game.helpGuidePanel && game.helpGuidePanel.isVisible()) return;
-    if (game.patternZoo && game.patternZoo.isVisible()) return;
+    const target = e.target;
+    const tag = (target && target.tagName) || '';
+    const isEditable =
+      tag === 'INPUT' ||
+      tag === 'TEXTAREA' ||
+      tag === 'SELECT' ||
+      Boolean(target && target.isContentEditable);
+
+    // Handle Escape even when an input is focused (blur input or dismiss topmost modal/pause).
     if (e.key === 'Escape') {
+      if (isEditable && target && typeof target.blur === 'function') {
+        target.blur();
+        return;
+      }
       if (game.hotkeyHelpVisible) {
         e.preventDefault();
         toggleHotkeyHelp(game, false);
@@ -29,9 +32,35 @@ export function initKeyboardShortcuts(game) {
         game.settingsPanel.hide();
         return;
       }
+      if (game.guidePanel && game.guidePanel.isVisible()) {
+        e.preventDefault();
+        game.guidePanel.hide();
+        return;
+      }
       if (game.helpGuidePanel && game.helpGuidePanel.isVisible()) {
         e.preventDefault();
         game.helpGuidePanel.hide();
+        return;
+      }
+      if (game.patternZoo && game.patternZoo.isVisible()) {
+        e.preventDefault();
+        game.patternZoo.hide();
+        return;
+      }
+      if (game.levelDesigner && game.levelDesigner.isVisible && game.levelDesigner.isVisible()) {
+        e.preventDefault();
+        game.levelDesigner.hide();
+        return;
+      }
+      const gmDropdown = document.getElementById('game-menu-dropdown');
+      if (gmDropdown && !gmDropdown.classList.contains('hidden')) {
+        e.preventDefault();
+        gmDropdown.classList.add('hidden');
+        const gmBtn = document.getElementById('game-menu-button');
+        if (gmBtn) {
+          gmBtn.setAttribute('aria-expanded', 'false');
+          gmBtn.classList.remove('active');
+        }
         return;
       }
       if (game.input && game.input.drawing) {
@@ -39,7 +68,23 @@ export function initKeyboardShortcuts(game) {
         game.input.cancelDrawing();
         return;
       }
+      if (game.gameState && (game.gameState.is(STATE.PLAYING) || game.gameState.is(STATE.WAVE_TRANSITION))) {
+        e.preventDefault();
+        if (game.timeControl) game.timeControl.togglePause();
+        return;
+      }
+      return;
     }
+
+    if (isEditable) return;
+    if (e.key === 'F1') {
+      e.preventDefault();
+      game.guidePanel.toggle();
+      return;
+    }
+    if (game.guidePanel && game.guidePanel.isVisible()) return;
+    if (game.helpGuidePanel && game.helpGuidePanel.isVisible()) return;
+    if (game.patternZoo && game.patternZoo.isVisible()) return;
     if (e.key === '?') {
       e.preventDefault();
       toggleHotkeyHelp(game);
@@ -47,7 +92,36 @@ export function initKeyboardShortcuts(game) {
     }
     if (game.hotkeyHelpVisible) return;
 
+    // Ctrl/Cmd+Z undo (allowed with modifier keys).
+    if ((e.key === 'z' || e.key === 'Z') && !e.shiftKey && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      if (game.input && game.input.undo) {
+        const removed = game.input.undo();
+        if (removed > 0 && game.renderer) {
+          game.renderer.addFloater(
+            Math.floor(game.grid.width / 2),
+            Math.floor(game.grid.height / 2),
+            `UNDO (${removed})`,
+            '#88ddff'
+          );
+        }
+      }
+      return;
+    }
+
+    // Never swallow browser or game-bar shortcuts (Ctrl/Cmd/Alt + key, e.g. Ctrl+R, Alt+G).
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
     if (e.code === 'Space') {
+      if (
+        (game.gameState.is(STATE.MENU) || game.gameState.is(STATE.GAME_OVER)) &&
+        game.overlay &&
+        !game.overlay.classList.contains('hidden')
+      ) {
+        e.preventDefault();
+        game.startGame();
+        return;
+      }
       e.preventDefault();
       if (game.timeControl) game.timeControl.togglePause();
       return;
@@ -171,9 +245,12 @@ export function initHotkeyHelp(game) {
   const div = document.createElement('div');
   div.id = 'hotkey-help-overlay';
   div.className = 'overlay hidden';
+  div.setAttribute('role', 'dialog');
+  div.setAttribute('aria-modal', 'true');
+  div.setAttribute('aria-labelledby', 'hotkey-help-title');
   div.innerHTML = `
        <div id="hotkey-help-content">
-         <h2>Keyboard Shortcuts</h2>
+         <h2 id="hotkey-help-title">Keyboard Shortcuts</h2>
          <div class="hk-grid">
            <div class="hk-col">
              <h3>Simulation</h3>
@@ -197,7 +274,7 @@ export function initHotkeyHelp(game) {
              <div class="hk-row"><kbd>Z</kbd><span>Undo last stroke</span></div>
              <div class="hk-row"><kbd>C</kbd><span>Clear all defenses</span></div>
              <div class="hk-row"><kbd>Tab</kbd><span>Cycle draw mode</span></div>
-             <div class="hk-row"><kbd>Esc</kbd><span>Cancel draw / close menu</span></div>
+             <div class="hk-row"><kbd>Esc</kbd><span>Cancel draw / close menu / pause</span></div>
              <h3>Abilities</h3>
              <div class="hk-row"><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd><span>Trigger ability slots 1–3</span></div>
              <div class="hk-row"><kbd>A</kbd><span>Trigger ability slot 1 (alias)</span></div>

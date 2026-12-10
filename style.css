@@ -1086,10 +1086,12 @@ body {
 
 #draw-tools {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 16px;
   padding: 8px 12px;
-  padding-left: max(12px, var(--cognotik-safe-left, 0px));
+  padding-top: max(8px, env(safe-area-inset-top, 0px));
+  padding-left: max(12px, var(--cognotik-safe-left, 0px), env(safe-area-inset-left, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
   background: var(--color-surface-1, #050514);
   border-top: 1px solid var(--color-border, #2a2a5a);
   font-size: 12px;
@@ -5666,6 +5668,129 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-brand, #00ffff);
   outline-offset: 2px;
+}
+
+/* ── Classic Mode Switcher, Badge & UX Standards Polish ─────────────────── */
+#game-container {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+#overlay-content,
+#settings-overlay-content,
+#hotkey-help-content,
+#epilepsy-warning-content,
+#guide-content,
+#help-content {
+  touch-action: pan-y;
+}
+
+.classic-mode-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  margin: 0 auto 8px;
+  background: rgba(10, 14, 38, 0.85);
+  border: 1px solid var(--color-border, #2a2a5a);
+  border-radius: 999px;
+}
+
+.classic-mode-seg-btn {
+  background: transparent;
+  color: var(--color-text-muted, #a0a0c0);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 6px 14px;
+  min-height: 36px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.classic-mode-seg-btn:hover {
+  color: var(--color-text, #e0e0ff);
+}
+
+.classic-mode-seg-btn.active {
+  background: var(--color-brand, #00ffff);
+  color: var(--color-on-accent, #000010);
+  border-color: var(--color-brand, #00ffff);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.35);
+}
+
+.classic-mode-subtitle {
+  font-size: 12px;
+  color: var(--color-text-muted, #a0a0c0);
+  margin: 0 auto 10px;
+  max-width: 460px;
+}
+
+.overlay-best-strip {
+  font-size: 12px;
+  color: var(--color-text-muted, #a0a0c0);
+  margin: 6px auto 10px;
+  letter-spacing: 0.5px;
+}
+
+.overlay-best-strip strong {
+  color: var(--color-brand, #00ffff);
+}
+
+.menu-classic-sandbox-btn.hidden {
+  display: none;
+}
+
+.classic-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--color-warning, #ffaa00);
+  background: rgba(255, 170, 0, 0.14);
+  color: var(--color-warning, #ffaa00);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.classic-mode-badge.hidden {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  #draw-tools {
+    gap: 8px;
+    padding: 6px 8px;
+    padding-top: max(6px, env(safe-area-inset-top, 0px));
+    padding-left: max(8px, var(--cognotik-safe-left, 0px), env(safe-area-inset-left, 0px));
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+  }
+
+  .classic-mode-seg-btn,
+  .menu-primary-btn,
+  .menu-secondary-btn,
+  #game-menu-button,
+  #mode-dropdown-trigger,
+  #abilities-menu-button,
+  .tc-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .classic-mode-switcher {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .classic-mode-seg-btn {
+    flex: 1 1 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

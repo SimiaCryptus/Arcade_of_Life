@@ -1,24 +1,24 @@
 1
-00:00:04,062 --> 00:00:11,262
+00:00:03,430 --> 00:00:10,630
 Welcome to The Arcade of Life, a cellular automaton arcade where Conway's Game of Life becomes your defense system.
 
 2
-00:00:11,907 --> 00:00:17,107
+00:00:12,151 --> 00:00:17,351
 Start Missile Defender to protect your cities from waves of descending enemy gliders.
 
 3
-00:00:17,783 --> 00:00:26,503
+00:00:18,013 --> 00:00:26,733
 Draw living cyan cells in the lower draw zone. Every stroke evolves under Conway's rules and annihilates red missiles on contact.
 
 4
-00:00:27,160 --> 00:00:33,880
+00:00:27,405 --> 00:00:34,125
 Switch to the Line tool to lay down a clean horizontal barrier that blooms into a wide intercepting wave.
 
 5
-00:00:34,523 --> 00:00:41,963
+00:00:34,867 --> 00:00:42,307
 Open Pattern mode and select a Lightweight Spaceship or R-Pentomino to stamp ready-made Life artillery straight onto the board.
 
 6
-00:00:42,635 --> 00:00:49,035
+00:00:42,984 --> 00:00:49,384
 Pause or step generation by generation at any time to study how your living defenses unfold.
 

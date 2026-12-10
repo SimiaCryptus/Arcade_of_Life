@@ -3,7 +3,7 @@
   "slug": "03-rulesets-and-levels",
   "title": "Episode 3 — Rulesets, Space Invaders & Curated Levels",
   "projectName": "The Arcade of Life",
-  "generatedAt": "2026-12-08T15:10:00.720Z",
+  "generatedAt": "2026-12-10T19:06:44.395Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 54.96,
+    "durationSec": 55.2,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -51,7 +51,7 @@
           "alt": "Fire Line curated level: opposing glider guns firing across fire tiles."
         }
       ],
-      "durationMs": 54585
+      "durationMs": 54879
     }
   ]
 }

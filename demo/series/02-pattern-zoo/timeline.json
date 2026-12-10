@@ -3,8 +3,8 @@
   "slug": "02-pattern-zoo",
   "title": "Episode 2 — Pattern Zoo & Live Previews",
   "projectName": "The Arcade of Life",
-  "generatedAt": "2026-12-08T15:09:00.695Z",
-  "clockOriginEpochMs": 1796742490198,
+  "generatedAt": "2026-12-10T19:05:43.031Z",
+  "clockOriginEpochMs": 1796929491537,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 46200,
-    "rawVideoDurationMs": 45680
+    "durationMs": 46320,
+    "rawVideoDurationMs": 45800
   },
   "segments": {
     "introSplash": {
-      "startMs": 4,
-      "endMs": 2507,
-      "durationMs": 2503,
+      "startMs": 2,
+      "endMs": 2509,
+      "durationMs": 2507,
       "label": "Pattern Zoo & Live Previews"
     },
     "gameplay": {
-      "startMs": 2507,
-      "endMs": 41840,
-      "durationMs": 39333,
+      "startMs": 2509,
+      "endMs": 41973,
+      "durationMs": 39464,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 41840,
-      "endMs": 45711,
-      "durationMs": 3871,
+      "startMs": 41973,
+      "endMs": 45861,
+      "durationMs": 3888,
       "label": "Explore The Arcade of Life · Cellular Automaton Arcade"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Browse Pattern Zoo, inspect a pattern, and deploy it in-game",
         "status": "passed",
         "startMs": 0,
-        "endMs": 45712,
-        "durationMs": 45779
+        "endMs": 45862,
+        "durationMs": 45942
       }
     ]
   },
@@ -49,12 +49,12 @@
     {
       "kind": "splash_intro",
       "label": "Pattern Zoo & Live Previews",
-      "startMs": 4,
-      "endMs": 2507,
+      "startMs": 2,
+      "endMs": 2509,
       "box": {
         "x": 166.1,
         "y": 308,
-        "width": 1107.7,
+        "width": 1107.8,
         "height": 410.2,
         "normX": 0.1154,
         "normY": 0.308,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2503
+      "durationMs": 2507
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3153,
-      "endMs": 10273,
+      "startMs": 3250,
+      "endMs": 10370,
       "durationMs": 7120,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "click",
       "label": "📚 Library",
-      "startMs": 4799,
-      "endMs": 5225,
+      "startMs": 5041,
+      "endMs": 5470,
       "point": {
         "x": 715.5,
         "y": 411.8,
@@ -117,16 +117,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 3154
+        "glideStartMs": 3251
       },
       "id": 3,
-      "durationMs": 426
+      "durationMs": 429
     },
     {
       "kind": "click",
       "label": "pattern-zoo-button",
-      "startMs": 6055,
-      "endMs": 6718,
+      "startMs": 6357,
+      "endMs": 7068,
       "point": {
         "x": 840.9,
         "y": 433.2,
@@ -151,16 +151,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 5226
+        "glideStartMs": 5470
       },
       "id": 4,
-      "durationMs": 663
+      "durationMs": 711
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 10743,
-      "endMs": 18183,
+      "startMs": 10844,
+      "endMs": 18284,
       "durationMs": 7440,
       "data": {
         "cueIndex": 2,
@@ -173,8 +173,8 @@
     {
       "kind": "screenshot",
       "label": "pattern-zoo-grid",
-      "startMs": 18675,
-      "endMs": 18906,
+      "startMs": 18781,
+      "endMs": 19006,
       "data": {
         "slug": "pattern-zoo-grid",
         "narrative": "Live-animated Pattern Zoo catalog.",
@@ -182,13 +182,13 @@
         "index": 1
       },
       "id": 6,
-      "durationMs": 231
+      "durationMs": 225
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 18906,
-      "endMs": 24906,
+      "startMs": 19006,
+      "endMs": 25006,
       "durationMs": 6000,
       "data": {
         "cueIndex": 3,
@@ -201,8 +201,8 @@
     {
       "kind": "click",
       "label": "pz-search",
-      "startMs": 19855,
-      "endMs": 20120,
+      "startMs": 20073,
+      "endMs": 20344,
       "point": {
         "x": 213.4,
         "y": 161,
@@ -225,16 +225,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 18959
+        "glideStartMs": 19080
       },
       "id": 8,
-      "durationMs": 265
+      "durationMs": 271
     },
     {
       "kind": "type",
       "label": "pz-search",
-      "startMs": 20120,
-      "endMs": 20842,
+      "startMs": 20344,
+      "endMs": 21123,
       "point": {
         "x": 213.4,
         "y": 161,
@@ -259,13 +259,13 @@
         "text": "gosper"
       },
       "id": 9,
-      "durationMs": 722
+      "durationMs": 779
     },
     {
       "kind": "click",
       "label": "Gosper Glider Gun GUN P30 36×9 · 36 cells ↺ ⏸ ∞ ✏ Edit ⊕ Use",
-      "startMs": 22242,
-      "endMs": 22902,
+      "startMs": 22625,
+      "endMs": 23346,
       "point": {
         "x": 187.6,
         "y": 465,
@@ -289,16 +289,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 21291
+        "glideStartMs": 21582
       },
       "id": 10,
-      "durationMs": 660
+      "durationMs": 721
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 25377,
-      "endMs": 33537,
+      "startMs": 25479,
+      "endMs": 33639,
       "durationMs": 8160,
       "data": {
         "cueIndex": 4,
@@ -311,8 +311,8 @@
     {
       "kind": "screenshot",
       "label": "pattern-zoo-detail",
-      "startMs": 34030,
-      "endMs": 34282,
+      "startMs": 34154,
+      "endMs": 34395,
       "data": {
         "slug": "pattern-zoo-detail",
         "narrative": "Live Pattern Zoo detail inspector with generation and population counters.",
@@ -320,13 +320,13 @@
         "index": 2
       },
       "id": 12,
-      "durationMs": 252
+      "durationMs": 241
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 34282,
-      "endMs": 41162,
+      "startMs": 34395,
+      "endMs": 41275,
       "durationMs": 6880,
       "data": {
         "cueIndex": 5,
@@ -339,8 +339,8 @@
     {
       "kind": "click",
       "label": "pz-detail-place",
-      "startMs": 35359,
-      "endMs": 35921,
+      "startMs": 35495,
+      "endMs": 36116,
       "point": {
         "x": 641,
         "y": 776.5,
@@ -365,16 +365,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34305
+        "glideStartMs": 34452
       },
       "id": 14,
-      "durationMs": 562
+      "durationMs": 621
     },
     {
       "kind": "click",
       "label": "▶ Play",
-      "startMs": 36800,
-      "endMs": 37112,
+      "startMs": 37045,
+      "endMs": 37383,
       "point": {
         "x": 590.4,
         "y": 319.8,
@@ -398,16 +398,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35945
+        "glideStartMs": 36139
       },
       "id": 15,
-      "durationMs": 312
+      "durationMs": 338
     },
     {
       "kind": "click",
       "label": "start-button",
-      "startMs": 37941,
-      "endMs": 38501,
+      "startMs": 38281,
+      "endMs": 38848,
       "point": {
         "x": 582.8,
         "y": 519.2,
@@ -432,16 +432,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 37113
+        "glideStartMs": 37383
       },
       "id": 16,
-      "durationMs": 560
+      "durationMs": 567
     },
     {
       "kind": "screenshot",
       "label": "pattern-deployed",
-      "startMs": 41657,
-      "endMs": 41819,
+      "startMs": 41781,
+      "endMs": 41948,
       "data": {
         "slug": "pattern-deployed",
         "narrative": "Zoo pattern deployed directly onto the Missile Defender battlefield.",
@@ -449,13 +449,13 @@
         "index": 3
       },
       "id": 17,
-      "durationMs": 162
+      "durationMs": 167
     },
     {
       "kind": "splash_outro",
       "label": "Explore The Arcade of Life · Cellular Automaton Arcade",
-      "startMs": 41840,
-      "endMs": 45711,
+      "startMs": 41973,
+      "endMs": 45861,
       "box": {
         "x": 168.4,
         "y": 203.7,
@@ -470,7 +470,7 @@
         "heading": "Explore The Arcade of Life · Cellular Automaton Arcade",
         "repoUrl": "https://aol.cognotik.com",
         "installCmd": "npm run serve",
-        "theme": "system",
+        "theme": "newGame",
         "qrBox": {
           "x": 945.6,
           "y": 377.6,
@@ -483,7 +483,7 @@
         }
       },
       "id": 18,
-      "durationMs": 3871
+      "durationMs": 3888
     }
   ]
 }

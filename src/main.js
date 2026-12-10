@@ -92,9 +92,18 @@ class Game {
     this.renderer = new Renderer(this.canvas, this.grid);
     this.renderer.setInput(this.input);
     this.hud = new HUD();
+    this.hud.setClassicMode(!!CONFIG.CLASSIC_MODE);
     this.score = new ScoreManager(this.hud, this.renderer, this.grid);
     this.gameState = new GameState();
+    this._classicSandbox = false;
     this.settingsPanel = new SettingsPanel(this.settings, {
+      onClassicModeChange: (enabled) => {
+        this._syncClassicModeUI(enabled);
+        if (enabled && this.grid && this.grid.topologyId !== 'square') {
+          this._buildWorld();
+          this.renderer.setGrid(this.grid);
+        }
+      },
       onClose: () => {
         if (this.gameState.is(STATE.MENU) || this.gameState.is(STATE.GAME_OVER)) {
           this.overlay.classList.remove('hidden');
@@ -203,6 +212,7 @@ class Game {
     this.patternZoo = new PatternZoo({ game: this });
     this.levelDesigner = new LevelDesigner({ game: this });
     this._activeCustomLevel = null;
+    this._classicSandbox = false;
     this._editorPauseSpeed = null;
     this.drawTools.onEditorOpen = () => {
       this._editorPauseSpeed = CONFIG.SPEED_MULTIPLIER;
@@ -277,6 +287,7 @@ class Game {
     initHotkeyHelp(this);
     initPanControls(this);
     this._initThresholdSettingsInputs();
+    this._initVisibilityAutoPause();
     window.addEventListener('resize', () => this._onWindowResize());
     // Defer one fit pass to after first layout so we can measure
     // actual toolbar heights instead of using fallback estimates.
@@ -756,6 +767,173 @@ class Game {
     this.overlay.classList.remove('hidden');
     wireMenuTabs(this);
     activateMenuTab('play');
+    this._syncClassicModeUI(!!CONFIG.CLASSIC_MODE);
+    setTimeout(() => {
+      try {
+        if (!this.overlay.classList.contains('hidden') && this.startButton) {
+          this.startButton.focus();
+        }
+      } catch (_e) {
+        /* ignore focus errors */
+      }
+    }, 0);
+  }
+
+  _initVisibilityAutoPause() {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) return;
+      if (!this.gameState) return;
+      const inPlay =
+        this.gameState.is(STATE.PLAYING) || this.gameState.is(STATE.WAVE_TRANSITION);
+      if (!inPlay) return;
+      if (CONFIG.SPEED_MULTIPLIER > 0) {
+        Logger.info('[Game] Tab hidden during active gameplay — auto-pausing simulation.');
+        if (this.timeControl && typeof this.timeControl.togglePause === 'function') {
+          this.timeControl.togglePause();
+        } else {
+          CONFIG.SPEED_MULTIPLIER = 0;
+          if (this.speedLabel) this.speedLabel.textContent = 'Paused';
+        }
+        if (this.renderer && this.grid) {
+          this.renderer.addFloater(
+            Math.floor(this.grid.width / 2),
+            Math.floor(this.grid.height / 3),
+            '❚❚ AUTO-PAUSED',
+            '#ffaa00'
+          );
+        }
+      }
+    });
+  }
+
+  setClassicMode(enabled) {
+    const on = !!enabled;
+    if (this.settings && typeof this.settings.setClassicMode === 'function') {
+      this.settings.setClassicMode(on);
+    } else {
+      CONFIG.CLASSIC_MODE = on;
+      if (on) {
+        CONFIG.ACTIVE_RULESET = 'conway';
+        CONFIG.ENEMY_RULESET = null;
+      }
+    }
+    this._syncClassicModeUI(on);
+    if (this.settingsPanel && typeof this.settingsPanel._syncClassicModeToggle === 'function') {
+      this.settingsPanel._syncClassicModeToggle();
+    }
+    // Ensure grid & simulation use orthogonal square B3/S23 immediately when entering Classic Mode.
+    if (
+      on &&
+      this.grid &&
+      (this.grid.topologyId !== 'square' ||
+        (this.simulation && this.simulation._ruleId !== 'conway'))
+    ) {
+      this._fitCellSize();
+      this._buildWorld();
+      if (this.renderer) this.renderer.setGrid(this.grid);
+    }
+  }
+
+  _syncClassicModeUI(enabled) {
+    const on = !!enabled;
+    if (this.hud && typeof this.hud.setClassicMode === 'function') {
+      this.hud.setClassicMode(on);
+    }
+    if (typeof document !== 'undefined' && document.documentElement) {
+      if (on) document.documentElement.dataset.classic = 'true';
+      else delete document.documentElement.dataset.classic;
+    }
+    const badge = document.getElementById('classic-mode-badge');
+    if (badge) badge.classList.toggle('hidden', !on);
+
+    const sigBtn = document.getElementById('btn-mode-signature');
+    const clsBtn = document.getElementById('btn-mode-classic');
+    if (sigBtn) {
+      sigBtn.classList.toggle('active', !on);
+      sigBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+    }
+    if (clsBtn) {
+      clsBtn.classList.toggle('active', on);
+      clsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    const subtitle = document.getElementById('classic-mode-subtitle');
+    if (subtitle) {
+      subtitle.textContent = on
+        ? "Pure Conway's Game of Life (B3/S23) · orthogonal square grid"
+        : '50+ rulesets, exotic grids & arcade wave defense';
+    }
+    const sandboxBtn = document.getElementById('classic-sandbox-btn');
+    const invadersBtn = document.getElementById('space-invaders-btn');
+    const storyBtn = document.getElementById('story-mode-btn');
+    if (sandboxBtn) sandboxBtn.classList.toggle('hidden', !on);
+    if (invadersBtn) invadersBtn.classList.toggle('hidden', on);
+    if (storyBtn) storyBtn.classList.toggle('hidden', on);
+
+    if (
+      this.startButton &&
+      this.gameState &&
+      this.gameState.is(STATE.MENU) &&
+      this.startButton.textContent !== 'Play Again'
+    ) {
+      this.startButton.textContent = on ? '♟ Classic Arcade' : '🚀 Missile Defender';
+    }
+    const bestStrip = document.getElementById('overlay-best-strip');
+    const bestVal = document.getElementById('overlay-best-value');
+    if (bestStrip && bestVal && this.hud) {
+      const score = this.hud.getHighScore(on);
+      bestStrip.firstChild.textContent = on ? 'Classic Best: ' : 'Best Score: ';
+      bestVal.textContent = String(score);
+    }
+  }
+
+  startClassicSandbox() {
+    Logger.info('[Game] Starting Classic Conway Sandbox (B3/S23).');
+    this.setClassicMode(true);
+    this._classicSandbox = true;
+    this._activeCustomLevel = null;
+    this._customVictoryShown = false;
+    CONFIG.ACTIVE_RULESET = 'conway';
+    CONFIG.ENEMY_RULESET = null;
+    CONFIG.DRAW_ZONE_FRACTION = 1.0;
+    CONFIG.INK_DRY_TICKS = 0;
+    CONFIG.MAX_INK = 999999;
+    CONFIG.INITIAL_INK = 999999;
+    CONFIG.BASE_SPAWN_ENABLED = false;
+    this._fitCellSize();
+    this._buildWorld();
+    this.renderer.setGrid(this.grid);
+    this._initSpeedControls();
+    this.grid.cells.fill(0);
+    this.grid.pending.fill(0);
+    this.grid.pendingDry.fill(0);
+    this.grid.explosionTimers.fill(0);
+    this.grid.cellAge.fill(0);
+    this.grid.cellColor.fill(0);
+    this.grid.cellDir.fill(0);
+    this.defenses.maxInk = 999999;
+    this.defenses.ink = 999999;
+    this.hud.reset();
+    if (this.missiles) {
+      this.missiles.setCustomBases([]);
+      this.missiles.setCustomSpawners([]);
+    }
+    this.gameState.set(STATE.PLAYING);
+    this.hideOverlay();
+    CONFIG.SPEED_MULTIPLIER = 1.0;
+    if (this.speedSlider) {
+      const idx = SPEED_PRESETS.findIndex((p) => p.value === 1.0);
+      this.speedSlider.value = String(idx >= 0 ? idx : 3);
+      this._applySpeedFromSlider();
+    }
+    if (this.renderer && this.grid) {
+      this.renderer.addBigFloater(
+        Math.floor(this.grid.width / 2),
+        Math.floor(this.grid.height / 3),
+        'CLASSIC CONWAY SANDBOX (B3/S23)',
+        '#ffaa00',
+        1.5
+      );
+    }
   }
 
   _wireMenuTabs() {
@@ -912,6 +1090,7 @@ class Game {
       this.drawTools.setLevelPatternRestriction(null);
     }
     this._activeCustomLevel = null;
+    this._classicSandbox = false;
     if (this.story && this.story.isActive()) this.story.stopStory();
     if (this.spaceInvadersMode && this.spaceInvadersMode.active) this.spaceInvadersMode.stop();
     if (this.freeplayAbilities) this.freeplayAbilities.uninstall();
@@ -1082,7 +1261,9 @@ class Game {
     const M_for_spawn = Math.max(1, CONFIG.DEFENDER_TICKS | 0);
     const N_for_spawn = Math.max(1, CONFIG.ATTACKER_TICKS | 0);
     const spawnDtScale = N_for_spawn / Math.max(M_for_spawn, N_for_spawn);
-    this.missiles.update(scaledDt * spawnDtScale);
+    if (!this._classicSandbox) {
+      this.missiles.update(scaledDt * spawnDtScale);
+    }
 
     const M = Math.max(1, CONFIG.DEFENDER_TICKS | 0);
     const N = Math.max(1, CONFIG.ATTACKER_TICKS | 0);
@@ -1137,6 +1318,11 @@ class Game {
         }
       });
       this.defenses.ink = this.defenses.maxInk;
+    }
+
+    if (this._classicSandbox) {
+      this.defenses.ink = this.defenses.maxInk;
+      return;
     }
 
     const counts = countCells(this.grid);

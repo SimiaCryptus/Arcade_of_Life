@@ -57,10 +57,15 @@ export class MissileDefenderMode {
     // state where gliders spawn but never advance.
     try {
       game.settings.apply();
+      if (CONFIG.CLASSIC_MODE) {
+        CONFIG.ACTIVE_RULESET = 'conway';
+        CONFIG.ENEMY_RULESET = null;
+      }
       Logger.info('[MissileDefenderMode] Applied settings to CONFIG at start entry.');
     } catch (e) {
       Logger.warn('[MissileDefenderMode] settings.apply() at start entry failed', e);
     }
+    game._classicSandbox = false;
     // Force a full world rebuild at game start. This guarantees the
     // simulation backend, grid, and entities all reflect the current
     // CONFIG state — critical on a fresh launch where the initial

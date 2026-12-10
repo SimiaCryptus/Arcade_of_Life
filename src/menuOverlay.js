@@ -33,6 +33,24 @@ export function wireMenuTabs(game) {
       }
     });
   }
+  const sigBtn = document.getElementById('btn-mode-signature');
+  if (sigBtn) {
+    sigBtn.addEventListener('click', () => {
+      if (typeof game.setClassicMode === 'function') game.setClassicMode(false);
+    });
+  }
+  const clsBtn = document.getElementById('btn-mode-classic');
+  if (clsBtn) {
+    clsBtn.addEventListener('click', () => {
+      if (typeof game.setClassicMode === 'function') game.setClassicMode(true);
+    });
+  }
+  const sandboxBtn = document.getElementById('classic-sandbox-btn');
+  if (sandboxBtn) {
+    sandboxBtn.addEventListener('click', () => {
+      if (typeof game.startClassicSandbox === 'function') game.startClassicSandbox();
+    });
+  }
   game._menuTabsWired = true;
 }
 

@@ -221,6 +221,26 @@ export function processUrlParams(game) {
     }
   }
 
+  // 4b. Classic Mode (?classic=1 or ?classic=0).
+  const classicRaw = params.get('classic');
+  if (classicRaw != null) {
+    const on = classicRaw === '1' || classicRaw === 'true';
+    try {
+      if (typeof game.setClassicMode === 'function') {
+        game.setClassicMode(on);
+      } else {
+        CONFIG.CLASSIC_MODE = on;
+        if (on) {
+          CONFIG.ACTIVE_RULESET = 'conway';
+          CONFIG.ENEMY_RULESET = null;
+        }
+      }
+      Logger.info(`[URL] Classic Mode ${on ? 'enabled (B3/S23)' : 'disabled'}.`);
+    } catch (e) {
+      Logger.warn('[URL] Failed to set classic mode', e);
+    }
+  }
+
   // 5. Preset (must come before individual overrides so individual
   //    settings can layer on top of the preset).
   const preset = params.get('preset');
@@ -294,9 +314,9 @@ export function processUrlParams(game) {
     }
   }
 
-  // 9. Ruleset override (player / defenses).
+  // 9. Ruleset override (player / defenses). Ignored in Classic Mode.
   const ruleset = params.get('ruleset');
-  if (ruleset) {
+  if (ruleset && !CONFIG.CLASSIC_MODE) {
     const id = String(ruleset).trim().toLowerCase();
     CONFIG.ACTIVE_RULESET = id;
     if (game.settings && game.settings.values) {
@@ -315,9 +335,9 @@ export function processUrlParams(game) {
     }
   }
 
-  // 10. Enemy ruleset (asymmetric).
+  // 10. Enemy ruleset (asymmetric). Ignored in Classic Mode.
   const enemyRuleset = params.get('enemyRuleset') || params.get('enemyruleset');
-  if (enemyRuleset != null) {
+  if (enemyRuleset != null && !CONFIG.CLASSIC_MODE) {
     const raw = String(enemyRuleset).trim().toLowerCase();
     if (raw === 'null' || raw === 'none' || raw === '') {
       CONFIG.ENEMY_RULESET = null;
@@ -590,7 +610,7 @@ export function processUrlParams(game) {
 
   // 27. Mode — start a specific mode unless level handles it.
   const mode = params.get('mode');
-  const autostart = params.get('autostart') === '1';
+  const autostart = params.get('autostart') === '1' || params.has('room');
 
   // 28. Wave jump (applied after start).
   const waveRaw = params.get('wave');
@@ -682,6 +702,11 @@ function startModeByName(game, name) {
     defender: 'defender',
     missiledefender: 'defender',
     md: 'defender',
+    classic: 'classic',
+    'classic-arcade': 'classic',
+    classicarcade: 'classic',
+    'classic-sandbox': 'classic-sandbox',
+    classicsandbox: 'classic-sandbox',
     invaders: 'invaders',
     spaceinvaders: 'invaders',
     si: 'invaders',
@@ -697,7 +722,7 @@ function startModeByName(game, name) {
   const mode = aliases[name];
   if (!mode) {
     Logger.warn(
-      `[URL] Unknown mode "${name}". Known: defender, invaders, story, ` +
+      `[URL] Unknown mode "${name}". Known: defender, classic, classic-sandbox, invaders, story, ` +
         `freeplay, designer, zoo.`
     );
     return;
@@ -705,7 +730,14 @@ function startModeByName(game, name) {
   // Defer slightly so UI is ready.
   setTimeout(() => {
     try {
-      if (mode === 'defender') {
+      if (mode === 'classic') {
+        Logger.info('[URL] Starting Classic Arcade mode (Conway B3/S23).');
+        if (typeof game.setClassicMode === 'function') game.setClassicMode(true);
+        game.startGame();
+      } else if (mode === 'classic-sandbox') {
+        Logger.info('[URL] Starting Classic Sandbox mode (Conway B3/S23).');
+        if (typeof game.startClassicSandbox === 'function') game.startClassicSandbox();
+      } else if (mode === 'defender') {
         Logger.info('[URL] Starting Missile Defender mode.');
         game.startGame();
       } else if (mode === 'invaders') {
@@ -723,7 +755,10 @@ function startModeByName(game, name) {
           Logger.warn('[URL] Story engine not available.');
         }
       } else if (mode === 'freeplay') {
-        if (game.freeplayAbilities) {
+        if (CONFIG.CLASSIC_MODE && typeof game.startClassicSandbox === 'function') {
+          Logger.info('[URL] Entering Classic Sandbox mode.');
+          game.startClassicSandbox();
+        } else if (game.freeplayAbilities) {
           Logger.info('[URL] Entering Freeplay mode.');
           game.hideOverlay();
           try {
