@@ -2,13 +2,13 @@
 // Regenerate via: npm run gen:version
 // Generated: 2026-12-11T10:57:06.662Z
 export const VERSION = {
-  "version": "0.1.0",
-  "gitHash": "unknown",
-  "gitShortHash": "unknown-dirty",
-  "gitBranch": "unknown",
-  "gitTag": "",
-  "dirty": true,
-  "buildTime": "2026-12-11T10:57:06.662Z",
-  "buildTimestamp": 1796986626662
+  version: '0.1.0',
+  gitHash: 'unknown',
+  gitShortHash: 'unknown-dirty',
+  gitBranch: 'unknown',
+  gitTag: '',
+  dirty: true,
+  buildTime: '2026-12-11T10:57:06.662Z',
+  buildTimestamp: 1796986626662,
 };
 export default VERSION;

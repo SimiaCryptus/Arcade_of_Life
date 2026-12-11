@@ -65,11 +65,7 @@
         "badge": "Episode 2",
         "title": "Pattern Zoo & Live Previews",
         "subtitle": "Search 600+ documented Life patterns, inspect live evolutions, and deploy them into combat.",
-        "commands": [
-          "Pattern Zoo",
-          "Live Inspector",
-          "Place in Game"
-        ],
+        "commands": ["Pattern Zoo", "Live Inspector", "Place in Game"],
         "theme": "system"
       },
       "id": 1,

@@ -1,1 +1,66 @@
-{"key":"c9d78b9ae6c6087576c2f608521c42eda537c93a3db8ac9d81b0734592a400b3","at":"2026-12-10T19:07:53.570Z","report":{"ok":true,"strict":false,"browserSkipped":false,"lint":{"ok":true,"errorCount":0,"warningCount":0,"infoCount":0,"findings":[],"filesScanned":15},"runtime":{"ok":true,"errorCount":0,"warningCount":0,"infoCount":0,"findings":[]},"layout":{"ok":true,"errorCount":0,"warningCount":0,"infoCount":0,"findings":[],"duration":63.9,"samples":[3.55,10.65,17.75,24.85,31.95,39.05,46.15,53.25,60.35],"transitionSamples":[],"transitionSamplesDropped":0,"tolerance":2,"totalIssueCount":0,"truncated":false,"faceCheck":{"ran":true,"candidates":4,"faces":0}},"motion":{"ok":true,"errorCount":0,"warningCount":0,"infoCount":0,"findings":[],"enabled":false,"samples":0},"contrast":{"ok":true,"errorCount":0,"warningCount":0,"infoCount":0,"findings":[],"enabled":true,"samples":[3.55,17.75,31.95,46.15,60.35],"checked":6,"passed":6},"craft":{"ok":true,"errorCount":0,"warningCount":0,"infoCount":0,"findings":[],"enabled":true,"step":0.125,"samples":512},"audio":{"ok":true,"errorCount":0,"warningCount":0,"infoCount":0,"findings":[]},"hdr":{"autoPromotion":null,"inspection":"available"},"snapshots":{"enabled":false,"files":[],"times":[],"findingFiles":[]}}}
+{
+  "key": "c9d78b9ae6c6087576c2f608521c42eda537c93a3db8ac9d81b0734592a400b3",
+  "at": "2026-12-10T19:07:53.570Z",
+  "report": {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 15
+    },
+    "runtime": { "ok": true, "errorCount": 0, "warningCount": 0, "infoCount": 0, "findings": [] },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 63.9,
+      "samples": [3.55, 10.65, 17.75, 24.85, 31.95, 39.05, 46.15, 53.25, 60.35],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": { "ran": true, "candidates": 4, "faces": 0 }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": false,
+      "samples": 0
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [3.55, 17.75, 31.95, 46.15, 60.35],
+      "checked": 6,
+      "passed": 6
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 512
+    },
+    "audio": { "ok": true, "errorCount": 0, "warningCount": 0, "infoCount": 0, "findings": [] },
+    "hdr": { "autoPromotion": null, "inspection": "available" },
+    "snapshots": { "enabled": false, "files": [], "times": [], "findingFiles": [] }
+  }
+}

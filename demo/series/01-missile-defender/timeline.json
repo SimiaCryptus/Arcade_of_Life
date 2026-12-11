@@ -65,11 +65,7 @@
         "badge": "Episode 1",
         "title": "Missile Defender & Living Defenses",
         "subtitle": "Draw cells, lines, and classic Life patterns to intercept descending enemy gliders.",
-        "commands": [
-          "Missile Defender",
-          "Freehand & Line",
-          "Pattern Stamp"
-        ],
+        "commands": ["Missile Defender", "Freehand & Line", "Pattern Stamp"],
         "theme": "system"
       },
       "id": 1,
