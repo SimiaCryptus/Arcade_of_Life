@@ -56,7 +56,7 @@
     "globals": "^15.0.0",
     "htmlhint": "^1.1.4",
     "markdownlint-cli2": "^0.13.0",
-    "prettier": "^3.0.0",
+    "prettier": "3.8.4",
     "stylelint": "^16.6.1",
     "stylelint-config-standard": "^36.0.1",
     "stylelint-prettier": "^5.0.0"
