@@ -68,7 +68,10 @@ export function initKeyboardShortcuts(game) {
         game.input.cancelDrawing();
         return;
       }
-      if (game.gameState && (game.gameState.is(STATE.PLAYING) || game.gameState.is(STATE.WAVE_TRANSITION))) {
+      if (
+        game.gameState &&
+        (game.gameState.is(STATE.PLAYING) || game.gameState.is(STATE.WAVE_TRANSITION))
+      ) {
         e.preventDefault();
         if (game.timeControl) game.timeControl.togglePause();
         return;

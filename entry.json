@@ -1,23 +1,23 @@
 {
-    "id": "arcade-of-life",
-    "title": "The Arcade of Life",
-    "category": "game",
-    "href": "https://aol.cognotik.com",
-    "readme": "INTRO.md",
-    "video": "demo/demo.mp4",
-    "thumbnail": "logo.svg",
-    "screenshots": [
-        "demo/series/03-rulesets-and-levels/screenshots/04-fire-line-spectacle.png",
-        "demo/series/01-missile-defender/screenshots/03-freehand-defenses.png",
-        "demo/series/01-missile-defender/screenshots/05-pattern-stamps.png",
-        "demo/series/03-rulesets-and-levels/screenshots/02-space-invaders.png",
-        "demo/series/02-pattern-zoo/screenshots/01-pattern-zoo-grid.png",
-        "demo/series/04-level-designer/screenshots/03-custom-level-live.png"
-    ],
-    "display": "catalog-display.js",
-    "order": 0,
-    "section": "games",
-    "icon": "AL",
-    "launchLabel": "Open The Arcade of Life",
-    "pitch": "Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming missiles. Play classic arcade modes, test 50+ rule variations, or experiment in the open sandbox."
+  "id": "arcade-of-life",
+  "title": "The Arcade of Life",
+  "category": "game",
+  "href": "https://aol.cognotik.com",
+  "readme": "COGNOTIK.md",
+  "video": "demo/demo.mp4",
+  "thumbnail": "logo.svg",
+  "screenshots": [
+    "demo/series/03-rulesets-and-levels/screenshots/04-fire-line-spectacle.png",
+    "demo/series/01-missile-defender/screenshots/03-freehand-defenses.png",
+    "demo/series/01-missile-defender/screenshots/05-pattern-stamps.png",
+    "demo/series/03-rulesets-and-levels/screenshots/02-space-invaders.png",
+    "demo/series/02-pattern-zoo/screenshots/01-pattern-zoo-grid.png",
+    "demo/series/04-level-designer/screenshots/03-custom-level-live.png"
+  ],
+  "display": "catalog-display.js",
+  "order": 0,
+  "section": "games",
+  "icon": "AL",
+  "launchLabel": "Open The Arcade of Life",
+  "pitch": "Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming missiles. Play classic arcade modes, test 50+ rule variations, or experiment in the open sandbox."
 }

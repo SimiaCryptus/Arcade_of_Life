@@ -1,10 +1,10 @@
 /**
  * Icon generator — run once with Node.js + canvas package to produce
-* the PWA icon set from a source icon image.
+ * the PWA icon set from a source icon image.
  *
  * Usage:  node generate-icons.js
-* Requires: npm install canvas  (only needed at build time)
-* Source: ../icon.png
+ * Requires: npm install canvas  (only needed at build time)
+ * Source: ../icon.png
  */
 
 const { createCanvas } = require('canvas');
@@ -24,22 +24,16 @@ function drawIcon(size, sourceImage) {
   const canvas = createCanvas(size, size);
   const ctx = canvas.getContext('2d');
 
-
-
-
-
-
   // Draw the source image scaled to the target size
   ctx.drawImage(sourceImage, 0, 0, size, size);
-
 
   return canvas;
 }
 /**
-* Create a multi-resolution ICO file from multiple canvas objects
-* @param {Array} canvases - Array of canvas objects in order: 16x16, 32x32, 48x48
-* @returns {Buffer} ICO file buffer
-*/
+ * Create a multi-resolution ICO file from multiple canvas objects
+ * @param {Array} canvases - Array of canvas objects in order: 16x16, 32x32, 48x48
+ * @returns {Buffer} ICO file buffer
+ */
 function createICO(canvases) {
   // ICO file structure:
   // Header (6 bytes) + Directory entries (16 bytes each) + Image data
@@ -97,11 +91,11 @@ function createICO(canvases) {
   return icoBuffer;
 }
 /**
-* Create a BMP buffer from canvas image data
-* @param {number} size - Canvas size (square)
-* @param {ImageData} imageData - Canvas image data
-* @returns {Buffer} BMP file buffer
-*/
+ * Create a BMP buffer from canvas image data
+ * @param {number} size - Canvas size (square)
+ * @param {ImageData} imageData - Canvas image data
+ * @returns {Buffer} BMP file buffer
+ */
 function createBMP(size, imageData) {
   const width = size;
   const height = size;
@@ -147,7 +141,6 @@ function createBMP(size, imageData) {
   return buffer;
 }
 
-
 // Load the source icon image
 const iconBuffer = fs.readFileSync(ICON_SRC);
 const sourceImage = new Image();
@@ -170,7 +163,7 @@ for (const size of APPLE_SIZES) {
   console.log(`Generated ${outPath}`);
 }
 // Generate favicon.ico (multi-resolution)
-const icoCanvases = ICO_SIZES.map(size => drawIcon(size, sourceImage));
+const icoCanvases = ICO_SIZES.map((size) => drawIcon(size, sourceImage));
 const icoBuffer = createICO(icoCanvases);
 const icoPath = path.join(OUT_DIR, 'favicon.ico');
 fs.writeFileSync(icoPath, icoBuffer);
@@ -181,6 +174,5 @@ const faviconPath = path.join(OUT_DIR, 'favicon.png');
 const faviconBuf = faviconCanvas.toBuffer('image/png');
 fs.writeFileSync(faviconPath, faviconBuf);
 console.log(`Generated ${faviconPath}`);
-
 
 console.log('Done! Icons written to /icons/');

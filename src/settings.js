@@ -286,10 +286,25 @@ export class Settings {
       };
       setOrDelete('classic', this.values.CLASSIC_MODE ? '1' : null, null);
       setOrDelete('preset', this.values.GAME_MODE_ID, DEFAULTS.GAME_MODE_ID);
-      setOrDelete('ruleset', this.values.CLASSIC_MODE ? DEFAULTS.ACTIVE_RULESET : this.values.ACTIVE_RULESET, DEFAULTS.ACTIVE_RULESET);
-      setOrDelete('enemyRuleset', this.values.CLASSIC_MODE ? DEFAULTS.ENEMY_RULESET : this.values.ENEMY_RULESET, DEFAULTS.ENEMY_RULESET);
-      setOrDelete('hardcore', this.values.HARDCORE_MODE ? '1' : '0', DEFAULTS.HARDCORE_MODE ? '1' : '0');
-      const next = url.pathname + (url.searchParams.toString() ? `?${url.searchParams.toString()}` : '') + url.hash;
+      setOrDelete(
+        'ruleset',
+        this.values.CLASSIC_MODE ? DEFAULTS.ACTIVE_RULESET : this.values.ACTIVE_RULESET,
+        DEFAULTS.ACTIVE_RULESET
+      );
+      setOrDelete(
+        'enemyRuleset',
+        this.values.CLASSIC_MODE ? DEFAULTS.ENEMY_RULESET : this.values.ENEMY_RULESET,
+        DEFAULTS.ENEMY_RULESET
+      );
+      setOrDelete(
+        'hardcore',
+        this.values.HARDCORE_MODE ? '1' : '0',
+        DEFAULTS.HARDCORE_MODE ? '1' : '0'
+      );
+      const next =
+        url.pathname +
+        (url.searchParams.toString() ? `?${url.searchParams.toString()}` : '') +
+        url.hash;
       const cur = window.location.pathname + window.location.search + window.location.hash;
       if (next !== cur) {
         window.history.replaceState(window.history.state, '', next);
@@ -491,7 +506,9 @@ export class Settings {
     }
     this.apply();
     this.save();
-    Logger.info(`Settings: Classic Mode ${on ? 'enabled (Conway B3/S23)' : 'disabled (Signature)'}.`);
+    Logger.info(
+      `Settings: Classic Mode ${on ? 'enabled (Conway B3/S23)' : 'disabled (Signature)'}.`
+    );
   }
 
   getDefault(key) {

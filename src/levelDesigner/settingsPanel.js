@@ -381,7 +381,7 @@ function buildSliderRow(d, container, def, inputs) {
   });
   numInput.addEventListener('change', () => {
     const step = parseFloat(numInput.step) || 1;
-    let raw = parseFloat(numInput.value);
+    const raw = parseFloat(numInput.value);
     if (!Number.isFinite(raw)) return;
     const v = Number.isInteger(step) ? Math.round(raw) : raw;
     d.levelSettings[def.key] = v;

@@ -1,7 +1,7 @@
 name: 🧬 New Ruleset Proposal
 description: Suggest a new cellular automaton ruleset to add to the game
-title: "[Ruleset]: "
-labels: ["ruleset", "enhancement"]
+title: '[Ruleset]: '
+labels: ['ruleset', 'enhancement']
 body:
   - type: markdown
     attributes:

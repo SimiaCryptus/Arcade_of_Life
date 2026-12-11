@@ -35,6 +35,9 @@ bin/
 ### Mac OS ###
 .DS_Store
 node_modules/
+dist/
+coverage/
+*.log
 *-lock.json
 *.hcl
 *.tfstate

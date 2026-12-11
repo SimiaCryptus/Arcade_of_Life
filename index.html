@@ -26,12 +26,29 @@
     <script>
       (function () {
         try {
-          var LIGHT = { newGame: 1, questLog: 1, powerUp: 1, rainbowRoad: 1, light: 1, paper: 1, ivory: 1, classic: 1, terracotta: 1, ochrePaper: 1, matcha: 1, solarpunk: 1, sakura: 1 };
+          var LIGHT = {
+            newGame: 1,
+            questLog: 1,
+            powerUp: 1,
+            rainbowRoad: 1,
+            light: 1,
+            paper: 1,
+            ivory: 1,
+            classic: 1,
+            terracotta: 1,
+            ochrePaper: 1,
+            matcha: 1,
+            solarpunk: 1,
+            sakura: 1,
+          };
           var params = new URLSearchParams(location.search);
           var choice = params.get('theme') || localStorage.getItem('cognotik:theme') || 'auto';
-          var theme = choice === 'auto'
-            ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'newGame' : 'mainMenu')
-            : choice;
+          var theme =
+            choice === 'auto'
+              ? window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'newGame'
+                : 'mainMenu'
+              : choice;
           var scheme = LIGHT[theme] ? 'light' : 'dark';
           var root = document.documentElement;
           root.setAttribute('data-theme', theme);
@@ -46,7 +63,12 @@
     <!-- cognotik:game-bar:end -->
   </head>
   <body>
-    <div id="epilepsy-warning-overlay" role="dialog" aria-modal="true" aria-labelledby="epilepsy-warning-title">
+    <div
+      id="epilepsy-warning-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="epilepsy-warning-title"
+    >
       <div id="epilepsy-warning-content">
         <div class="epilepsy-warning-icon">⚠</div>
         <h2 id="epilepsy-warning-title">Photosensitivity Warning</h2>
@@ -420,7 +442,13 @@
           </div>
         </div>
       </div>
-      <div class="overlay hidden" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <div
+        class="overlay hidden"
+        id="overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="overlay-title"
+      >
         <div id="overlay-content">
           <h1 id="overlay-title">The Arcade of Life</h1>
           <div id="menu-tabs">
@@ -456,7 +484,10 @@
               </p>
               <div class="menu-button-row">
                 <button id="start-button" class="menu-primary-btn">🚀 Missile Defender</button>
-                <button id="classic-sandbox-btn" class="menu-primary-btn menu-classic-sandbox-btn hidden">
+                <button
+                  id="classic-sandbox-btn"
+                  class="menu-primary-btn menu-classic-sandbox-btn hidden"
+                >
                   🧪 Classic Sandbox
                 </button>
                 <button id="space-invaders-btn" class="menu-primary-btn">👾 Space Invaders</button>
@@ -511,7 +542,13 @@
           </div>
         </div>
       </div>
-      <div class="overlay hidden" id="settings-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-overlay-title">
+      <div
+        class="overlay hidden"
+        id="settings-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-overlay-title"
+      >
         <div id="settings-overlay-content" class="overlay-content">
           <h1 id="settings-overlay-title">Settings</h1>
           <div id="settings-tabs">
@@ -1343,8 +1380,8 @@
                     ink at wave start</label
                   >
                   <label
-                    ><input id="setting-ability-safe-zone" type="checkbox" /> 🛡 Demilitarized Zone —
-                    disables friendly fire</label
+                    ><input id="setting-ability-safe-zone" type="checkbox" /> 🛡 Demilitarized Zone
+                    — disables friendly fire</label
                   >
                   <label
                     ><input id="setting-ability-slow-missiles" type="checkbox" /> 🐢 Atmospheric

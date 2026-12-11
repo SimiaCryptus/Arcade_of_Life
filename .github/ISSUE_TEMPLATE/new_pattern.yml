@@ -1,7 +1,7 @@
 name: 🔬 New Pattern Submission
 description: Submit a new Life pattern to add to the Pattern Zoo
-title: "[Pattern]: "
-labels: ["pattern", "enhancement"]
+title: '[Pattern]: '
+labels: ['pattern', 'enhancement']
 body:
   - type: markdown
     attributes:

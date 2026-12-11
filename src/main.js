@@ -783,8 +783,7 @@ class Game {
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) return;
       if (!this.gameState) return;
-      const inPlay =
-        this.gameState.is(STATE.PLAYING) || this.gameState.is(STATE.WAVE_TRANSITION);
+      const inPlay = this.gameState.is(STATE.PLAYING) || this.gameState.is(STATE.WAVE_TRANSITION);
       if (!inPlay) return;
       if (CONFIG.SPEED_MULTIPLIER > 0) {
         Logger.info('[Game] Tab hidden during active gameplay — auto-pausing simulation.');

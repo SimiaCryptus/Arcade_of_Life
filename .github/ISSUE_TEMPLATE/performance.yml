@@ -1,7 +1,7 @@
 name: 🐌 Performance Issue
 description: Report a slowdown, frame drop, or memory issue
-title: "[Perf]: "
-labels: ["performance", "needs-triage"]
+title: '[Perf]: '
+labels: ['performance', 'needs-triage']
 body:
   - type: textarea
     id: description

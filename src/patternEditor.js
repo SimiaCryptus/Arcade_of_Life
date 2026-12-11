@@ -1272,7 +1272,7 @@ export class PatternEditor {
     if (!canvas) return;
     // Aim for ~7-8 pixels per cell at default, scaling up the canvas
     // for larger grids so cells don't get unreadable.
-    let pxPerCell = Math.max(4, Math.floor(PREVIEW_CANVAS_BASE / gridSize));
+    const pxPerCell = Math.max(4, Math.floor(PREVIEW_CANVAS_BASE / gridSize));
     let canvasSize = pxPerCell * gridSize;
     if (canvasSize < PREVIEW_CANVAS_BASE) canvasSize = PREVIEW_CANVAS_BASE;
     if (canvasSize > PREVIEW_CANVAS_MAX) canvasSize = PREVIEW_CANVAS_MAX;

@@ -1,7 +1,7 @@
 name: 🗺️ New Level Submission
 description: Submit a custom level designed in the Level Designer
-title: "[Level]: "
-labels: ["level", "content"]
+title: '[Level]: '
+labels: ['level', 'content']
 body:
   - type: markdown
     attributes:

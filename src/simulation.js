@@ -697,7 +697,7 @@ export class Simulation {
       this._missileNbr,
       this._defenseNbr
     );
-    let missileNbr = this._missileNbr;
+    const missileNbr = this._missileNbr;
     const lifeNbr = this._lifeNbr;
     // FIRE participates as a live neighbor (for births/survivals) in
     // exotic mode too, but does not bias birth type or trigger
