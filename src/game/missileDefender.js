@@ -213,7 +213,11 @@ export class MissileDefenderMode {
     // (game.hud.wave is now the upcoming wave; the cleared one is wave-1.)
     const clearedWave = game.hud.wave - 1;
     game.score.awardWaveClear(clearedWave, game.cities.aliveCount(), game.defenses.ink);
-    game.defenses.refill(80);
+    const waveRefill =
+      game.difficultyConfig && Number.isFinite(game.difficultyConfig.waveRefillInk)
+        ? game.difficultyConfig.waveRefillInk
+        : 80;
+    game.defenses.refill(waveRefill);
     // Clear any friendly paint outside the drawable area before the next wave starts.
     this.clearFriendlyOutsideDrawZone();
     game.missiles.startWave(game.hud.wave - 1);

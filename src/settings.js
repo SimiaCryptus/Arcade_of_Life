@@ -1,4 +1,6 @@
 import { CONFIG, RESOLUTION_PRESETS, GAME_MODE_PRESETS } from './config.js';
+import { DEFAULT_DIFFICULTY, normalizeDifficulty } from './difficultySync.js';
+import { getDifficultyConfig } from './difficultyConfig.js';
 import { Logger } from './logger.js';
 import { loadJSON, saveJSON } from './storage.js';
 import {
@@ -241,8 +243,18 @@ DEFAULTS.CLASSIC_MODE = false;
 export class Settings {
   constructor() {
     this.values = { ...DEFAULTS };
+    this.difficultyId = DEFAULT_DIFFICULTY;
     this.load();
     this.apply();
+  }
+
+  setDifficulty(levelOrId) {
+    this.difficultyId = normalizeDifficulty(levelOrId);
+    this.apply();
+  }
+
+  getDifficultyConfig() {
+    return getDifficultyConfig(this.difficultyId);
   }
 
   load() {
@@ -346,6 +358,22 @@ export class Settings {
         window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ) {
         CONFIG.VFX_SCREEN_SHAKE = false;
+      }
+      // Apply calibrated site-wide difficulty layer when no explicit
+      // game-mode preset overrides it, preserving any user-customized sliders.
+      if (
+        this.difficultyId &&
+        this.difficultyId !== DEFAULT_DIFFICULTY &&
+        (!this.values.GAME_MODE_ID || this.values.GAME_MODE_ID === 'custom')
+      ) {
+        const diffCfg = getDifficultyConfig(this.difficultyId);
+        if (diffCfg && diffCfg.configPatch) {
+          for (const [k, v] of Object.entries(diffCfg.configPatch)) {
+            if (!(k in DEFAULTS) || this.values[k] === DEFAULTS[k]) {
+              CONFIG[k] = v;
+            }
+          }
+        }
       }
       // Apply unlimited overrides — when the "unlimited" toggle is on,
       // write the sentinel value into CONFIG regardless of the slider.

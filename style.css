@@ -5742,6 +5742,43 @@ body {
   color: var(--color-brand, #00ffff);
 }
 
+.menu-difficulty-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px auto 12px;
+  padding: 5px 12px;
+  background: rgba(10, 14, 38, 0.85);
+  border: 1px solid var(--color-border, #2a2a5a);
+  border-radius: 999px;
+}
+
+.menu-difficulty-label {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  color: var(--color-text-muted, #a0a0c0);
+}
+
+.menu-difficulty-select {
+  background: transparent;
+  color: var(--color-brand, #00ffff);
+  border: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 2px 4px;
+  outline: none;
+}
+
+.menu-difficulty-select option,
+.menu-difficulty-select optgroup {
+  background: #0d1028;
+  color: #e0e0ff;
+}
+
 .menu-classic-sandbox-btn.hidden {
   display: none;
 }

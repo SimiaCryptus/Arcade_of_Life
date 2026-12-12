@@ -139,8 +139,12 @@ export class SpaceInvadersMode {
     // progress. Regen scales down slowly; max ink also tightens so
     // hoarding between waves is limited. Boss waves give a small
     // bump so the player can mount sustained fire on the mothership.
-    const inkRegenScale = Math.max(0.45, 1.0 - (wave - 1) * 0.07);
-    const maxInkScale = Math.max(0.6, 1.0 - (wave - 1) * 0.05);
+    const diffCfg = this.game && this.game.difficultyConfig;
+    const diffInkMult = diffCfg ? diffCfg.invadersInkMultiplier : 1.0;
+    const diffIntervalMult = diffCfg ? diffCfg.invadersIntervalMultiplier : 1.0;
+    const diffEmitMult = diffCfg ? diffCfg.invadersEmitMultiplier : 1.0;
+    const inkRegenScale = Math.max(0.45, 1.0 - (wave - 1) * 0.07) * diffInkMult;
+    const maxInkScale = Math.max(0.6, 1.0 - (wave - 1) * 0.05) * diffInkMult;
     if (proto.settings) {
       const baseRegen = proto.settings.INK_REGEN_RATE ?? 0.25;
       const baseMax = proto.settings.MAX_INK ?? 140;
@@ -164,9 +168,9 @@ export class SpaceInvadersMode {
     }
     // Scale each spawner. The prototype's spawners already have
     // sensible defaults; we modulate emit limits and intervals.
-    const intervalScale = Math.max(0.4, 1.0 - (wave - 1) * 0.08);
-    const emitScale = 1.0 + (wave - 1) * 0.5; // +50% per wave
-    const delayScale = Math.max(0.3, 1.0 - (wave - 1) * 0.1);
+    const intervalScale = Math.max(0.4, 1.0 - (wave - 1) * 0.08) * diffIntervalMult;
+    const emitScale = (1.0 + (wave - 1) * 0.5) * diffEmitMult; // +50% per wave
+    const delayScale = Math.max(0.3, 1.0 - (wave - 1) * 0.1) * diffIntervalMult;
     for (const sp of proto.spawners) {
       const baseInterval = sp.interval || 2000;
       const baseLimit = sp.emitLimit || 10;

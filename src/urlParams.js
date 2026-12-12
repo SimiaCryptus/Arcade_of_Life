@@ -50,6 +50,9 @@
  *       Apply a GAME_MODE_PRESETS preset by id
  *       (e.g. classic, blitz, armada, hardcore, chaos).
  *
+ *   ?difficulty=<grade-3..grade-10|hard|very-hard|insane>
+ *       Set standardized 11-level difficulty (default: grade-10 / Normal).
+ *
  *   ?ink=<n>
  *       Set initial ink and current ink to n.
  *
@@ -239,6 +242,16 @@ export function processUrlParams(game) {
     } catch (e) {
       Logger.warn('[URL] Failed to set classic mode', e);
     }
+  }
+
+  // 4c. Difficulty (?difficulty=<id> or ?diff=<id>) — applied on boot by difficultySync.
+  const diffParam = params.get('difficulty') || params.get('diff');
+  if (diffParam) {
+    const activeId =
+      game.difficultySync && typeof game.difficultySync.get === 'function'
+        ? game.difficultySync.get()
+        : diffParam;
+    Logger.info(`[URL] Difficulty parameter "${diffParam}" active as "${activeId}".`);
   }
 
   // 5. Preset (must come before individual overrides so individual

@@ -51,12 +51,15 @@ import { wireSimCallbacks } from './simCallbacks.js';
 import { processUrlParams } from './urlParams.js';
 import { TowerDefenseManager } from './towerDefense.js';
 import { createThemeSync } from './color/themeSync.js';
+import { createDifficultySync, DEFAULT_DIFFICULTY } from './difficultySync.js';
+import { getDifficultyConfig } from './difficultyConfig.js';
 
 class Game {
   constructor() {
     Logger.info('Game initializing...');
     this.themeSync = createThemeSync({ gameId: 'arcade-of-life' });
     this.settings = new Settings();
+    this._initDifficultySync();
     this._fitCellSize();
 
     this.canvas = document.getElementById('game-canvas');
@@ -352,6 +355,8 @@ class Game {
       RESOLUTION_PRESETS,
       GAME_MODE_PRESETS,
       Logger,
+      difficultySync: this.difficultySync,
+      getDifficultyConfig,
       classes: { Grid, Simulation, Cities, Missiles, Defenses, Renderer, HUD },
     };
     if (this.missiles && this.simulation) {
@@ -375,6 +380,118 @@ class Game {
     console.log('  window.cheats      - cheat shortcuts (try cheats.help())');
     console.log('  window.MD          - namespaced bundle');
     console.log('  ArcadeOfLifeLogger.setLevel("debug") for verbose logs');
+  }
+
+  // ---- Standardized 11-level difficulty sync ------------------------------
+  _initDifficultySync() {
+    this.difficultyConfig = getDifficultyConfig(DEFAULT_DIFFICULTY);
+    this.difficultyInfo = this.difficultyConfig.info;
+
+    this.difficultySync = createDifficultySync({
+      onApply: (info, { source }) => {
+        this._applyDifficulty(info, source);
+      },
+    });
+
+    const menuSelect = document.getElementById('menu-difficulty-select');
+    const settingsSelect = document.getElementById('setting-difficulty');
+    for (const sel of [menuSelect, settingsSelect]) {
+      if (!sel) continue;
+      this.difficultySync.populateSelect(sel);
+      sel.addEventListener('change', () => {
+        this.difficultySync.set(sel.value);
+      });
+    }
+    this._syncDifficultyUI(this.difficultyInfo, this.difficultyConfig);
+  }
+
+  _applyDifficulty(info, source) {
+    const cfg = getDifficultyConfig(info.id);
+    this.difficultyConfig = cfg;
+    this.difficultyInfo = info;
+
+    if (this.settings && typeof this.settings.setDifficulty === 'function') {
+      this.settings.setDifficulty(info.id);
+    }
+
+    if (this.defenses) {
+      this.defenses.maxInk = CONFIG.MAX_INK;
+      if (this.defenses.ink > this.defenses.maxInk) {
+        this.defenses.ink = this.defenses.maxInk;
+      }
+    }
+
+    this._syncDifficultyUI(info, cfg);
+
+    if (source === 'game' || source === 'bar' || source === 'storage') {
+      this._syncDifficultyUrlParam(info.id);
+    }
+
+    if (
+      (source === 'bar' || source === 'storage' || source === 'game') &&
+      this.gameState &&
+      (this.gameState.is(STATE.PLAYING) || this.gameState.is(STATE.WAVE_TRANSITION)) &&
+      this.renderer &&
+      this.grid
+    ) {
+      this.renderer.addFloater(
+        Math.floor(this.grid.width / 2),
+        Math.floor(this.grid.height / 4),
+        `DIFFICULTY: ${info.label.toUpperCase()}`,
+        '#00ffff'
+      );
+    }
+
+    Logger.info(`[Difficulty] Applied "${info.id}" (${info.label}) via ${source}.`);
+  }
+
+  _syncDifficultyUI(info, cfg) {
+    const menuSelect = document.getElementById('menu-difficulty-select');
+    const settingsSelect = document.getElementById('setting-difficulty');
+    const badge = document.getElementById('setting-difficulty-badge');
+    const desc = document.getElementById('setting-difficulty-desc');
+    if (menuSelect && menuSelect.value !== info.id) {
+      menuSelect.value = info.id;
+    }
+    if (settingsSelect && settingsSelect.value !== info.id) {
+      settingsSelect.value = info.id;
+    }
+    if (badge) {
+      badge.textContent = info.shortLabel;
+    }
+    if (desc && cfg) {
+      desc.textContent = `${info.label} — ${cfg.summary}`;
+    }
+  }
+
+  _syncDifficultyUrlParam(difficultyId) {
+    if (
+      typeof window === 'undefined' ||
+      !window.history ||
+      typeof window.history.replaceState !== 'function'
+    ) {
+      return;
+    }
+    try {
+      const url = new URL(window.location.href);
+      if (difficultyId === DEFAULT_DIFFICULTY) {
+        url.searchParams.delete('difficulty');
+        url.searchParams.delete('diff');
+      } else {
+        url.searchParams.set('difficulty', difficultyId);
+        url.searchParams.delete('diff');
+      }
+      const next =
+        url.pathname +
+        (url.searchParams.toString() ? `?${url.searchParams.toString()}` : '') +
+        url.hash;
+      const cur = window.location.pathname + window.location.search + window.location.hash;
+      if (next !== cur) {
+        window.history.replaceState(window.history.state, '', next);
+      }
+    } catch (_e) {
+      /* ignore URL sync errors in restricted contexts */
+    }
   }
 
   // Public API for console: rebuild world after CONFIG.GRID_WIDTH/HEIGHT change.

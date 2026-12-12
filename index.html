@@ -482,6 +482,16 @@
               <p id="overlay-message" class="menu-blurb">
                 Defend your cities from incoming missiles!
               </p>
+              <div class="menu-difficulty-row">
+                <label for="menu-difficulty-select" class="menu-difficulty-label">
+                  Difficulty:
+                </label>
+                <select
+                  id="menu-difficulty-select"
+                  class="menu-difficulty-select"
+                  aria-label="Difficulty level"
+                ></select>
+              </div>
               <div class="menu-button-row">
                 <button id="start-button" class="menu-primary-btn">🚀 Missile Defender</button>
                 <button
@@ -564,6 +574,31 @@
           <div id="settings-list">
             <!-- ===== GAMEPLAY TAB ===== -->
             <div class="settings-tab-panel active" data-panel="gameplay">
+              <div class="setting-row">
+                <label
+                  for="setting-difficulty"
+                  title="Standardized difficulty level (Grades 3–10 &amp; Challenge tiers)"
+                  >Difficulty Level</label
+                >
+                <select class="setting-select" id="setting-difficulty"></select>
+                <span class="setting-value" id="setting-difficulty-badge">Normal</span>
+              </div>
+              <div class="setting-row">
+                <label>&nbsp;</label>
+                <p
+                  id="setting-difficulty-desc"
+                  style="
+                    font-size: 12px;
+                    color: #a0a0c0;
+                    font-style: italic;
+                    margin: 0;
+                    grid-column: 2/4;
+                  "
+                >
+                  Standard Arcade of Life experience (Normal baseline).
+                </p>
+                <span></span>
+              </div>
               <div class="setting-row setting-row-classic">
                 <label
                   for="setting-classic-mode"

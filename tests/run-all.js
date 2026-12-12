@@ -17,5 +17,6 @@ import './sim/wrapShift.test.js';
 import './sim/wrapShiftIntegration.test.js';
 import './grid.test.js';
 import './topology.test.js';
+import './difficulty.test.js';
 
 console.log('\nAll test suites loaded.');
