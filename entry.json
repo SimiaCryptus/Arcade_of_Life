@@ -1,6 +1,12 @@
 {
   "id": "arcade-of-life",
   "title": "The Arcade of Life",
+  "tags": [
+    "Arcade & Rhythm",
+    "Strategy",
+    "Educational",
+    "Creative & Sandbox"
+  ],
   "category": "game",
   "href": "https://aol.cognotik.com",
   "readme": "COGNOTIK.md",
