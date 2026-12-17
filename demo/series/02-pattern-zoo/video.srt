@@ -1,20 +1,20 @@
 1
-00:00:03,250 --> 00:00:10,370
+00:00:02,869 --> 00:00:09,989
 Open the Library tab and launch the Pattern Zoo to explore hundreds of live-animated cellular automaton patterns.
 
 2
-00:00:10,844 --> 00:00:18,284
+00:00:10,460 --> 00:00:17,900
 Every card simulates in real time, from still lifes and oscillators to spaceships, methuselahs, and glider guns.
 
 3
-00:00:19,006 --> 00:00:25,006
+00:00:18,608 --> 00:00:24,608
 Filter by category or search by name—let's search for a glider gun and inspect it up close.
 
 4
-00:00:25,479 --> 00:00:33,639
+00:00:25,078 --> 00:00:33,238
 The detail inspector tracks generation and population live, with step, pause, speed, and a one-click Place in Game button.
 
 5
-00:00:34,395 --> 00:00:41,275
+00:00:33,990 --> 00:00:40,870
 Click Place in Game to jump straight onto the battlefield with your chosen pattern loaded on the cursor, ready to stamp.
 

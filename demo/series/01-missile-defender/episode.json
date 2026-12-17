@@ -3,7 +3,7 @@
   "slug": "01-missile-defender",
   "title": "Episode 1 — Missile Defender & Living Defenses",
   "projectName": "The Arcade of Life",
-  "generatedAt": "2026-12-10T19:04:51.409Z",
+  "generatedAt": "2026-12-17T03:10:43.849Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 54.28,
+    "durationSec": 53.96,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -57,7 +57,7 @@
           "alt": "Stamped R-Pentomino and glider artillery evolving in the draw zone."
         }
       ],
-      "durationMs": 53935
+      "durationMs": 53603
     }
   ]
 }

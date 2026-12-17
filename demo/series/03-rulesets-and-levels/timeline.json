@@ -3,8 +3,8 @@
   "slug": "03-rulesets-and-levels",
   "title": "Episode 3 — Rulesets, Space Invaders & Curated Levels",
   "projectName": "The Arcade of Life",
-  "generatedAt": "2026-12-10T19:06:44.393Z",
-  "clockOriginEpochMs": 1796929543155,
+  "generatedAt": "2026-12-17T03:12:33.565Z",
+  "clockOriginEpochMs": 1797477093974,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 55200,
-    "rawVideoDurationMs": 54680
+    "durationMs": 54960,
+    "rawVideoDurationMs": 54440
   },
   "segments": {
     "introSplash": {
       "startMs": 2,
-      "endMs": 2529,
-      "durationMs": 2527,
+      "endMs": 2488,
+      "durationMs": 2486,
       "label": "Rulesets, Space Invaders & Curated Levels"
     },
     "gameplay": {
-      "startMs": 2529,
-      "endMs": 50880,
-      "durationMs": 48351,
+      "startMs": 2488,
+      "endMs": 50585,
+      "durationMs": 48097,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 50880,
-      "endMs": 54800,
-      "durationMs": 3920,
+      "startMs": 50585,
+      "endMs": 54480,
+      "durationMs": 3895,
       "label": "Explore The Arcade of Life · Cellular Automaton Arcade"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Explore rulesets, Space Invaders mode, and Fire Line curated level",
         "status": "passed",
         "startMs": 0,
-        "endMs": 54803,
-        "durationMs": 54879
+        "endMs": 54481,
+        "durationMs": 54544
       }
     ]
   },
@@ -50,32 +50,36 @@
       "kind": "splash_intro",
       "label": "Rulesets, Space Invaders & Curated Levels",
       "startMs": 2,
-      "endMs": 2529,
+      "endMs": 2488,
       "box": {
-        "x": 166.1,
-        "y": 277,
-        "width": 1107.8,
-        "height": 472.2,
-        "normX": 0.1154,
-        "normY": 0.277,
-        "normWidth": 0.7693,
-        "normHeight": 0.4722
+        "x": 168.4,
+        "y": 282.8,
+        "width": 1103.2,
+        "height": 470.3,
+        "normX": 0.1169,
+        "normY": 0.2828,
+        "normWidth": 0.7661,
+        "normHeight": 0.4703
       },
       "data": {
         "badge": "Episode 3",
         "title": "Rulesets, Space Invaders & Curated Levels",
         "subtitle": "Switch cellular automaton physics, fire gliders in Space Invaders, and watch Fire Line unfold.",
-        "commands": ["50+ Rulesets", "Space Invaders", "Curated Levels"],
+        "commands": [
+          "50+ Rulesets",
+          "Space Invaders",
+          "Curated Levels"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2527
+      "durationMs": 2486
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3277,
-      "endMs": 12397,
+      "startMs": 3162,
+      "endMs": 12282,
       "durationMs": 9120,
       "data": {
         "cueIndex": 1,
@@ -88,21 +92,21 @@
     {
       "kind": "click",
       "label": "settings-button",
-      "startMs": 5031,
-      "endMs": 5563,
+      "startMs": 4843,
+      "endMs": 5383,
       "point": {
         "x": 720,
-        "y": 640.7,
+        "y": 717.7,
         "normX": 0.5,
-        "normY": 0.6407
+        "normY": 0.7177
       },
       "box": {
         "x": 643.5,
-        "y": 618.7,
+        "y": 695.7,
         "width": 153,
         "height": 44,
         "normX": 0.4469,
-        "normY": 0.6187,
+        "normY": 0.6957,
         "normWidth": 0.1063,
         "normHeight": 0.044
       },
@@ -114,16 +118,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 3277
+        "glideStartMs": 3162
       },
       "id": 3,
-      "durationMs": 532
+      "durationMs": 540
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12868,
-      "endMs": 23428,
+      "startMs": 12750,
+      "endMs": 23310,
       "durationMs": 10560,
       "data": {
         "cueIndex": 2,
@@ -136,21 +140,21 @@
     {
       "kind": "select",
       "label": "setting-game-mode",
-      "startMs": 12868,
-      "endMs": 14246,
+      "startMs": 12750,
+      "endMs": 14047,
       "point": {
         "x": 858,
-        "y": 255,
+        "y": 460,
         "normX": 0.5958,
-        "normY": 0.255
+        "normY": 0.46
       },
       "box": {
         "x": 768,
-        "y": 239.5,
+        "y": 444.5,
         "width": 180,
         "height": 31,
         "normX": 0.5333,
-        "normY": 0.2395,
+        "normY": 0.4445,
         "normWidth": 0.125,
         "normHeight": 0.031
       },
@@ -164,26 +168,26 @@
         "value": "armada"
       },
       "id": 5,
-      "durationMs": 1378
+      "durationMs": 1297
     },
     {
       "kind": "select",
       "label": "setting-ruleset",
-      "startMs": 14246,
-      "endMs": 15648,
+      "startMs": 14047,
+      "endMs": 15362,
       "point": {
         "x": 858,
-        "y": 372,
+        "y": 577,
         "normX": 0.5958,
-        "normY": 0.372
+        "normY": 0.577
       },
       "box": {
         "x": 768,
-        "y": 356.5,
+        "y": 561.5,
         "width": 180,
         "height": 31,
         "normX": 0.5333,
-        "normY": 0.3565,
+        "normY": 0.5615,
         "normWidth": 0.125,
         "normHeight": 0.031
       },
@@ -197,26 +201,26 @@
         "value": "highlife"
       },
       "id": 6,
-      "durationMs": 1402
+      "durationMs": 1315
     },
     {
       "kind": "select",
       "label": "setting-ruleset",
-      "startMs": 15648,
-      "endMs": 17053,
+      "startMs": 15362,
+      "endMs": 16677,
       "point": {
         "x": 858,
-        "y": 372,
+        "y": 577,
         "normX": 0.5958,
-        "normY": 0.372
+        "normY": 0.577
       },
       "box": {
         "x": 768,
-        "y": 356.5,
+        "y": 561.5,
         "width": 180,
         "height": 31,
         "normX": 0.5333,
-        "normY": 0.3565,
+        "normY": 0.5615,
         "normWidth": 0.125,
         "normHeight": 0.031
       },
@@ -230,26 +234,26 @@
         "value": "seeds"
       },
       "id": 7,
-      "durationMs": 1405
+      "durationMs": 1315
     },
     {
       "kind": "select",
       "label": "setting-ruleset",
-      "startMs": 17053,
-      "endMs": 18473,
+      "startMs": 16677,
+      "endMs": 17988,
       "point": {
         "x": 858,
-        "y": 372,
+        "y": 577,
         "normX": 0.5958,
-        "normY": 0.372
+        "normY": 0.577
       },
       "box": {
         "x": 768,
-        "y": 356.5,
+        "y": 561.5,
         "width": 180,
         "height": 31,
         "normX": 0.5333,
-        "normY": 0.3565,
+        "normY": 0.5615,
         "normWidth": 0.125,
         "normHeight": 0.031
       },
@@ -263,13 +267,13 @@
         "value": "life_without_death"
       },
       "id": 8,
-      "durationMs": 1420
+      "durationMs": 1311
     },
     {
       "kind": "screenshot",
       "label": "settings-rulesets",
-      "startMs": 18498,
-      "endMs": 18681,
+      "startMs": 18005,
+      "endMs": 18179,
       "data": {
         "slug": "settings-rulesets",
         "narrative": "Settings panel with Game Mode presets and 50+ cellular automaton rulesets.",
@@ -277,13 +281,13 @@
         "index": 1
       },
       "id": 9,
-      "durationMs": 183
+      "durationMs": 174
     },
     {
       "kind": "click",
       "label": "settings-reset-button",
-      "startMs": 19572,
-      "endMs": 20033,
+      "startMs": 18994,
+      "endMs": 19424,
       "point": {
         "x": 664,
         "y": 878.5,
@@ -307,16 +311,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 18681
+        "glideStartMs": 18179
       },
       "id": 10,
-      "durationMs": 461
+      "durationMs": 430
     },
     {
       "kind": "click",
       "label": "settings-back-button",
-      "startMs": 20924,
-      "endMs": 21410,
+      "startMs": 20223,
+      "endMs": 20686,
       "point": {
         "x": 838.4,
         "y": 878.5,
@@ -340,16 +344,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 20033
+        "glideStartMs": 19424
       },
       "id": 11,
-      "durationMs": 486
+      "durationMs": 463
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23897,
-      "endMs": 33657,
+      "startMs": 23776,
+      "endMs": 33536,
       "durationMs": 9760,
       "data": {
         "cueIndex": 3,
@@ -362,21 +366,21 @@
     {
       "kind": "click",
       "label": "space-invaders-btn",
-      "startMs": 24799,
-      "endMs": 25574,
+      "startMs": 24587,
+      "endMs": 25301,
       "point": {
         "x": 888.5,
-        "y": 519.2,
+        "y": 566.2,
         "normX": 0.617,
-        "normY": 0.5192
+        "normY": 0.5662
       },
       "box": {
         "x": 756.3,
-        "y": 491.7,
+        "y": 538.7,
         "width": 264.5,
         "height": 55,
         "normX": 0.5252,
-        "normY": 0.4917,
+        "normY": 0.5387,
         "normWidth": 0.1837,
         "normHeight": 0.055
       },
@@ -388,16 +392,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23897
+        "glideStartMs": 23776
       },
       "id": 13,
-      "durationMs": 775
+      "durationMs": 714
     },
     {
       "kind": "screenshot",
       "label": "space-invaders",
-      "startMs": 34223,
-      "endMs": 34523,
+      "startMs": 34043,
+      "endMs": 34314,
       "data": {
         "slug": "space-invaders",
         "narrative": "Space Invaders mode firing gliders upward against descending formations.",
@@ -405,13 +409,13 @@
         "index": 2
       },
       "id": 14,
-      "durationMs": 300
+      "durationMs": 271
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 34523,
-      "endMs": 41083,
+      "startMs": 34314,
+      "endMs": 40874,
       "durationMs": 6560,
       "data": {
         "cueIndex": 4,
@@ -424,21 +428,21 @@
     {
       "kind": "click",
       "label": "game-menu-button",
-      "startMs": 35698,
-      "endMs": 36280,
+      "startMs": 35420,
+      "endMs": 36026,
       "point": {
         "x": 1388.1,
-        "y": 24.5,
+        "y": 27.5,
         "normX": 0.964,
-        "normY": 0.0245
+        "normY": 0.0275
       },
       "box": {
         "x": 1350.2,
-        "y": 11,
+        "y": 14,
         "width": 75.8,
         "height": 27,
         "normX": 0.9377,
-        "normY": 0.011,
+        "normY": 0.014,
         "normWidth": 0.0526,
         "normHeight": 0.027
       },
@@ -449,29 +453,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34523
+        "glideStartMs": 34314
       },
       "id": 16,
-      "durationMs": 582
+      "durationMs": 606
     },
     {
       "kind": "click",
       "label": "gm-exit",
-      "startMs": 37734,
-      "endMs": 38361,
+      "startMs": 37075,
+      "endMs": 37665,
       "point": {
         "x": 1326,
-        "y": 423.5,
+        "y": 426.5,
         "normX": 0.9208,
-        "normY": 0.4235
+        "normY": 0.4265
       },
       "box": {
         "x": 1231,
-        "y": 409,
+        "y": 412,
         "width": 190,
         "height": 29,
         "normX": 0.8549,
-        "normY": 0.409,
+        "normY": 0.412,
         "normWidth": 0.1319,
         "normHeight": 0.029
       },
@@ -484,29 +488,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36281
+        "glideStartMs": 36026
       },
       "id": 17,
-      "durationMs": 627
+      "durationMs": 590
     },
     {
       "kind": "click",
       "label": "📚 Library",
-      "startMs": 39258,
-      "endMs": 39788,
+      "startMs": 38517,
+      "endMs": 39030,
       "point": {
         "x": 715.5,
-        "y": 411.8,
+        "y": 334.8,
         "normX": 0.4969,
-        "normY": 0.4118
+        "normY": 0.3348
       },
       "box": {
         "x": 645.6,
-        "y": 394.3,
+        "y": 317.3,
         "width": 139.7,
         "height": 35,
         "normX": 0.4484,
-        "normY": 0.3943,
+        "normY": 0.3173,
         "normWidth": 0.097,
         "normHeight": 0.035
       },
@@ -517,16 +521,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 38387
+        "glideStartMs": 37688
       },
       "id": 18,
-      "durationMs": 530
+      "durationMs": 513
     },
     {
       "kind": "screenshot",
       "label": "curated-level-catalog",
-      "startMs": 41579,
-      "endMs": 41758,
+      "startMs": 41365,
+      "endMs": 41539,
       "data": {
         "slug": "curated-level-catalog",
         "narrative": "Library tab showcasing curated scenarios.",
@@ -534,13 +538,13 @@
         "index": 3
       },
       "id": 19,
-      "durationMs": 179
+      "durationMs": 174
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 41758,
-      "endMs": 50158,
+      "startMs": 41539,
+      "endMs": 49939,
       "durationMs": 8400,
       "data": {
         "cueIndex": 5,
@@ -553,8 +557,8 @@
     {
       "kind": "click",
       "label": "Fireline 400×200 • 1 city • 7 bases",
-      "startMs": 42649,
-      "endMs": 44267,
+      "startMs": 42362,
+      "endMs": 43830,
       "point": {
         "x": 873.5,
         "y": 661.2,
@@ -578,16 +582,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41758
+        "glideStartMs": 41539
       },
       "id": 21,
-      "durationMs": 1618
+      "durationMs": 1468
     },
     {
       "kind": "screenshot",
       "label": "fire-line-spectacle",
-      "startMs": 50667,
-      "endMs": 50856,
+      "startMs": 50434,
+      "endMs": 50566,
       "data": {
         "slug": "fire-line-spectacle",
         "narrative": "Fire Line curated level: opposing glider guns firing across fire tiles.",
@@ -595,22 +599,22 @@
         "index": 4
       },
       "id": 22,
-      "durationMs": 189
+      "durationMs": 132
     },
     {
       "kind": "splash_outro",
       "label": "Explore The Arcade of Life · Cellular Automaton Arcade",
-      "startMs": 50880,
-      "endMs": 54800,
+      "startMs": 50585,
+      "endMs": 54480,
       "box": {
-        "x": 167.2,
-        "y": 200.5,
-        "width": 1105.6,
-        "height": 630,
-        "normX": 0.1161,
-        "normY": 0.2005,
-        "normWidth": 0.7678,
-        "normHeight": 0.63
+        "x": 168.4,
+        "y": 203.7,
+        "width": 1103.2,
+        "height": 628.6,
+        "normX": 0.1169,
+        "normY": 0.2037,
+        "normWidth": 0.7661,
+        "normHeight": 0.6286
       },
       "data": {
         "heading": "Explore The Arcade of Life · Cellular Automaton Arcade",
@@ -618,7 +622,7 @@
         "installCmd": "npm run serve",
         "theme": "newGame",
         "qrBox": {
-          "x": 946,
+          "x": 946.1,
           "y": 374.8,
           "width": 254.7,
           "height": 281.3,
@@ -629,7 +633,7 @@
         }
       },
       "id": 23,
-      "durationMs": 3920
+      "durationMs": 3895
     }
   ]
 }

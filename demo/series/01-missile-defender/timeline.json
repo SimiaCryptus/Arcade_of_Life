@@ -3,8 +3,8 @@
   "slug": "01-missile-defender",
   "title": "Episode 1 — Missile Defender & Living Defenses",
   "projectName": "The Arcade of Life",
-  "generatedAt": "2026-12-10T19:04:51.407Z",
-  "clockOriginEpochMs": 1796929431332,
+  "generatedAt": "2026-12-17T03:10:43.843Z",
+  "clockOriginEpochMs": 1797476985283,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 54280,
-    "rawVideoDurationMs": 53760
+    "durationMs": 53960,
+    "rawVideoDurationMs": 53440
   },
   "segments": {
     "introSplash": {
       "startMs": 9,
-      "endMs": 2578,
-      "durationMs": 2569,
+      "endMs": 2556,
+      "durationMs": 2547,
       "label": "Missile Defender & Living Defenses"
     },
     "gameplay": {
-      "startMs": 2578,
-      "endMs": 49898,
-      "durationMs": 47320,
+      "startMs": 2556,
+      "endMs": 49586,
+      "durationMs": 47030,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 49898,
-      "endMs": 53808,
-      "durationMs": 3910,
+      "startMs": 49586,
+      "endMs": 53488,
+      "durationMs": 3902,
       "label": "Explore The Arcade of Life · Cellular Automaton Arcade"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Launch Missile Defender, draw freehand, lines, and stamp patterns",
         "status": "passed",
         "startMs": 0,
-        "endMs": 53810,
-        "durationMs": 53935
+        "endMs": 53489,
+        "durationMs": 53603
       }
     ]
   },
@@ -50,32 +50,36 @@
       "kind": "splash_intro",
       "label": "Missile Defender & Living Defenses",
       "startMs": 9,
-      "endMs": 2578,
+      "endMs": 2556,
       "box": {
-        "x": 164.3,
-        "y": 303.4,
-        "width": 1111.5,
-        "height": 411.6,
-        "normX": 0.1141,
-        "normY": 0.3034,
-        "normWidth": 0.7718,
-        "normHeight": 0.4116
+        "x": 165.1,
+        "y": 305.5,
+        "width": 1109.7,
+        "height": 410.9,
+        "normX": 0.1147,
+        "normY": 0.3055,
+        "normWidth": 0.7706,
+        "normHeight": 0.4109
       },
       "data": {
         "badge": "Episode 1",
         "title": "Missile Defender & Living Defenses",
         "subtitle": "Draw cells, lines, and classic Life patterns to intercept descending enemy gliders.",
-        "commands": ["Missile Defender", "Freehand & Line", "Pattern Stamp"],
+        "commands": [
+          "Missile Defender",
+          "Freehand & Line",
+          "Pattern Stamp"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2569
+      "durationMs": 2547
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3430,
-      "endMs": 10630,
+      "startMs": 3298,
+      "endMs": 10498,
       "durationMs": 7200,
       "data": {
         "cueIndex": 1,
@@ -88,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "main-menu",
-      "startMs": 11969,
-      "endMs": 12151,
+      "startMs": 11785,
+      "endMs": 11926,
       "data": {
         "slug": "main-menu",
         "narrative": "The Arcade of Life main menu.",
@@ -97,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 182
+      "durationMs": 141
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12151,
-      "endMs": 17351,
+      "startMs": 11927,
+      "endMs": 17127,
       "durationMs": 5200,
       "data": {
         "cueIndex": 2,
@@ -116,21 +120,21 @@
     {
       "kind": "click",
       "label": "start-button",
-      "startMs": 13040,
-      "endMs": 13786,
+      "startMs": 12761,
+      "endMs": 13484,
       "point": {
         "x": 582.8,
-        "y": 519.2,
+        "y": 566.2,
         "normX": 0.4047,
-        "normY": 0.5192
+        "normY": 0.5662
       },
       "box": {
         "x": 419.3,
-        "y": 491.7,
+        "y": 538.7,
         "width": 327,
         "height": 55,
         "normX": 0.2911,
-        "normY": 0.4917,
+        "normY": 0.5387,
         "normWidth": 0.2271,
         "normHeight": 0.055
       },
@@ -142,16 +146,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12151
+        "glideStartMs": 11927
       },
       "id": 5,
-      "durationMs": 746
+      "durationMs": 723
     },
     {
       "kind": "screenshot",
       "label": "missile-defender-start",
-      "startMs": 17869,
-      "endMs": 18013,
+      "startMs": 17613,
+      "endMs": 17756,
       "data": {
         "slug": "missile-defender-start",
         "narrative": "Missile Defender battlefield with cities and incoming waves.",
@@ -159,13 +163,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 144
+      "durationMs": 143
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 18013,
-      "endMs": 26733,
+      "startMs": 17756,
+      "endMs": 26476,
       "durationMs": 8720,
       "data": {
         "cueIndex": 3,
@@ -178,8 +182,8 @@
     {
       "kind": "screenshot",
       "label": "freehand-defenses",
-      "startMs": 27242,
-      "endMs": 27405,
+      "startMs": 26966,
+      "endMs": 27131,
       "data": {
         "slug": "freehand-defenses",
         "narrative": "Freehand living defenses evolving under Conway's Game of Life.",
@@ -187,13 +191,13 @@
         "index": 3
       },
       "id": 8,
-      "durationMs": 163
+      "durationMs": 165
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 27405,
-      "endMs": 34125,
+      "startMs": 27132,
+      "endMs": 33852,
       "durationMs": 6720,
       "data": {
         "cueIndex": 4,
@@ -206,21 +210,21 @@
     {
       "kind": "click",
       "label": "mode-dropdown-trigger",
-      "startMs": 28280,
-      "endMs": 28671,
+      "startMs": 27922,
+      "endMs": 28330,
       "point": {
         "x": 118,
-        "y": 23,
+        "y": 27.5,
         "normX": 0.082,
-        "normY": 0.023
+        "normY": 0.0275
       },
       "box": {
         "x": 53,
-        "y": 11,
+        "y": 15.5,
         "width": 130,
         "height": 24,
         "normX": 0.0368,
-        "normY": 0.011,
+        "normY": 0.0155,
         "normWidth": 0.0903,
         "normHeight": 0.024
       },
@@ -232,29 +236,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27405
+        "glideStartMs": 27132
       },
       "id": 10,
-      "durationMs": 391
+      "durationMs": 408
     },
     {
       "kind": "click",
       "label": "／ Line L",
-      "startMs": 29538,
-      "endMs": 29981,
+      "startMs": 29128,
+      "endMs": 29543,
       "point": {
         "x": 133,
-        "y": 88.5,
+        "y": 93,
         "normX": 0.0924,
-        "normY": 0.0885
+        "normY": 0.093
       },
       "box": {
         "x": 58,
-        "y": 74,
+        "y": 78.5,
         "width": 150,
         "height": 29,
         "normX": 0.0403,
-        "normY": 0.074,
+        "normY": 0.0785,
         "normWidth": 0.1042,
         "normHeight": 0.029
       },
@@ -266,16 +270,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28672
+        "glideStartMs": 28331
       },
       "id": 11,
-      "durationMs": 443
+      "durationMs": 415
     },
     {
       "kind": "screenshot",
       "label": "line-wave",
-      "startMs": 34635,
-      "endMs": 34867,
+      "startMs": 34357,
+      "endMs": 34558,
       "data": {
         "slug": "line-wave",
         "narrative": "Horizontal line defense expanding into an intercepting wave.",
@@ -283,13 +287,13 @@
         "index": 4
       },
       "id": 12,
-      "durationMs": 232
+      "durationMs": 201
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 34867,
-      "endMs": 42307,
+      "startMs": 34558,
+      "endMs": 41998,
       "durationMs": 7440,
       "data": {
         "cueIndex": 5,
@@ -302,21 +306,21 @@
     {
       "kind": "click",
       "label": "mode-dropdown-trigger",
-      "startMs": 35765,
-      "endMs": 36174,
+      "startMs": 35398,
+      "endMs": 35768,
       "point": {
         "x": 118,
-        "y": 23,
+        "y": 27.5,
         "normX": 0.082,
-        "normY": 0.023
+        "normY": 0.0275
       },
       "box": {
         "x": 53,
-        "y": 11,
+        "y": 15.5,
         "width": 130,
         "height": 24,
         "normX": 0.0368,
-        "normY": 0.011,
+        "normY": 0.0155,
         "normWidth": 0.0903,
         "normHeight": 0.024
       },
@@ -328,29 +332,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34868
+        "glideStartMs": 34558
       },
       "id": 14,
-      "durationMs": 409
+      "durationMs": 370
     },
     {
       "kind": "click",
       "label": "▦ Pattern P",
-      "startMs": 37085,
-      "endMs": 37494,
+      "startMs": 36613,
+      "endMs": 37000,
       "point": {
         "x": 133,
-        "y": 118.5,
+        "y": 123,
         "normX": 0.0924,
-        "normY": 0.1185
+        "normY": 0.123
       },
       "box": {
         "x": 58,
-        "y": 104,
+        "y": 108.5,
         "width": 150,
         "height": 29,
         "normX": 0.0403,
-        "normY": 0.104,
+        "normY": 0.1085,
         "normWidth": 0.1042,
         "normHeight": 0.029
       },
@@ -362,29 +366,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36174
+        "glideStartMs": 35769
       },
       "id": 15,
-      "durationMs": 409
+      "durationMs": 387
     },
     {
       "kind": "select",
       "label": "pattern-presets",
-      "startMs": 37494,
-      "endMs": 38795,
+      "startMs": 37000,
+      "endMs": 38188,
       "point": {
         "x": 287,
-        "y": 21,
+        "y": 27.5,
         "normX": 0.1993,
-        "normY": 0.021
+        "normY": 0.0275
       },
       "box": {
         "x": 199,
-        "y": 11,
+        "y": 17.5,
         "width": 176,
         "height": 20,
         "normX": 0.1382,
-        "normY": 0.011,
+        "normY": 0.0175,
         "normWidth": 0.1222,
         "normHeight": 0.02
       },
@@ -397,26 +401,26 @@
         "value": "rpentomino"
       },
       "id": 16,
-      "durationMs": 1301
+      "durationMs": 1188
     },
     {
       "kind": "select",
       "label": "pattern-presets",
-      "startMs": 39818,
-      "endMs": 41041,
+      "startMs": 39118,
+      "endMs": 40270,
       "point": {
         "x": 287,
-        "y": 21,
+        "y": 27.5,
         "normX": 0.1993,
-        "normY": 0.021
+        "normY": 0.0275
       },
       "box": {
         "x": 199,
-        "y": 11,
+        "y": 17.5,
         "width": 176,
         "height": 20,
         "normX": 0.1382,
-        "normY": 0.011,
+        "normY": 0.0175,
         "normWidth": 0.1222,
         "normHeight": 0.02
       },
@@ -429,13 +433,13 @@
         "value": "glider"
       },
       "id": 17,
-      "durationMs": 1223
+      "durationMs": 1152
     },
     {
       "kind": "screenshot",
       "label": "pattern-stamps",
-      "startMs": 42813,
-      "endMs": 42984,
+      "startMs": 42496,
+      "endMs": 42687,
       "data": {
         "slug": "pattern-stamps",
         "narrative": "Stamped R-Pentomino and glider artillery evolving in the draw zone.",
@@ -443,13 +447,13 @@
         "index": 5
       },
       "id": 18,
-      "durationMs": 171
+      "durationMs": 191
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 42984,
-      "endMs": 49384,
+      "startMs": 42687,
+      "endMs": 49087,
       "durationMs": 6400,
       "data": {
         "cueIndex": 6,
@@ -462,17 +466,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore The Arcade of Life · Cellular Automaton Arcade",
-      "startMs": 49898,
-      "endMs": 53808,
+      "startMs": 49586,
+      "endMs": 53488,
       "box": {
-        "x": 168.4,
-        "y": 203.7,
-        "width": 1103.2,
-        "height": 628.6,
-        "normX": 0.1169,
-        "normY": 0.2037,
-        "normWidth": 0.7661,
-        "normHeight": 0.6286
+        "x": 167.2,
+        "y": 200.5,
+        "width": 1105.6,
+        "height": 630,
+        "normX": 0.1161,
+        "normY": 0.2005,
+        "normWidth": 0.7678,
+        "normHeight": 0.63
       },
       "data": {
         "heading": "Explore The Arcade of Life · Cellular Automaton Arcade",
@@ -480,18 +484,18 @@
         "installCmd": "npm run serve",
         "theme": "newGame",
         "qrBox": {
-          "x": 946.5,
-          "y": 372.2,
-          "width": 255.2,
-          "height": 281.9,
-          "normX": 0.6573,
-          "normY": 0.3722,
-          "normWidth": 0.1772,
-          "normHeight": 0.2819
+          "x": 946,
+          "y": 374.8,
+          "width": 254.7,
+          "height": 281.3,
+          "normX": 0.657,
+          "normY": 0.3748,
+          "normWidth": 0.1769,
+          "normHeight": 0.2813
         }
       },
       "id": 20,
-      "durationMs": 3910
+      "durationMs": 3902
     }
   ]
 }

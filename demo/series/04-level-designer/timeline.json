@@ -3,8 +3,8 @@
   "slug": "04-level-designer",
   "title": "Episode 4 — Level Designer & Custom Scenarios",
   "projectName": "The Arcade of Life",
-  "generatedAt": "2026-12-10T19:07:37.465Z",
-  "clockOriginEpochMs": 1796929604513,
+  "generatedAt": "2026-12-17T03:13:23.677Z",
+  "clockOriginEpochMs": 1797477153671,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 47960,
-    "rawVideoDurationMs": 47440
+    "durationMs": 46080,
+    "rawVideoDurationMs": 45560
   },
   "segments": {
     "introSplash": {
-      "startMs": 5,
-      "endMs": 2540,
-      "durationMs": 2535,
+      "startMs": 2,
+      "endMs": 2500,
+      "durationMs": 2498,
       "label": "Level Designer & Custom Scenarios"
     },
     "gameplay": {
-      "startMs": 2540,
-      "endMs": 43587,
-      "durationMs": 41047,
+      "startMs": 2500,
+      "endMs": 41783,
+      "durationMs": 39283,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 43587,
-      "endMs": 47472,
-      "durationMs": 3885,
+      "startMs": 41783,
+      "endMs": 45656,
+      "durationMs": 3873,
       "label": "Explore The Arcade of Life · Cellular Automaton Arcade"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Build a custom scenario in Level Designer and launch it",
         "status": "passed",
         "startMs": 0,
-        "endMs": 47474,
-        "durationMs": 47550
+        "endMs": 45658,
+        "durationMs": 45721
       }
     ]
   },
@@ -49,33 +49,37 @@
     {
       "kind": "splash_intro",
       "label": "Level Designer & Custom Scenarios",
-      "startMs": 5,
-      "endMs": 2540,
+      "startMs": 2,
+      "endMs": 2500,
       "box": {
-        "x": 165.1,
-        "y": 305.5,
-        "width": 1109.7,
-        "height": 410.9,
-        "normX": 0.1147,
-        "normY": 0.3055,
-        "normWidth": 0.7706,
-        "normHeight": 0.4109
+        "x": 166.1,
+        "y": 308,
+        "width": 1107.8,
+        "height": 410.2,
+        "normX": 0.1154,
+        "normY": 0.308,
+        "normWidth": 0.7693,
+        "normHeight": 0.4102
       },
       "data": {
         "badge": "Episode 4",
         "title": "Level Designer & Custom Scenarios",
         "subtitle": "Paint barriers, fire lines, and cities, tune themes and rulesets, then launch your level in one click.",
-        "commands": ["Level Designer", "Map & Theme", "Save & Play"],
+        "commands": [
+          "Level Designer",
+          "Map & Theme",
+          "Save & Play"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2535
+      "durationMs": 2498
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3274,
-      "endMs": 9914,
+      "startMs": 3177,
+      "endMs": 9817,
       "durationMs": 6640,
       "data": {
         "cueIndex": 1,
@@ -88,21 +92,21 @@
     {
       "kind": "click",
       "label": "📚 Library",
-      "startMs": 5039,
-      "endMs": 5464,
+      "startMs": 4812,
+      "endMs": 5235,
       "point": {
         "x": 715.5,
-        "y": 411.8,
+        "y": 334.8,
         "normX": 0.4969,
-        "normY": 0.4118
+        "normY": 0.3348
       },
       "box": {
         "x": 645.6,
-        "y": 394.3,
+        "y": 317.3,
         "width": 139.7,
         "height": 35,
         "normX": 0.4484,
-        "normY": 0.3943,
+        "normY": 0.3173,
         "normWidth": 0.097,
         "normHeight": 0.035
       },
@@ -113,29 +117,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 3274
+        "glideStartMs": 3177
       },
       "id": 3,
-      "durationMs": 425
+      "durationMs": 423
     },
     {
       "kind": "click",
       "label": "level-designer-button",
-      "startMs": 6400,
-      "endMs": 7087,
+      "startMs": 6053,
+      "endMs": 6707,
       "point": {
         "x": 612.2,
-        "y": 432.2,
+        "y": 433.2,
         "normX": 0.4251,
-        "normY": 0.4322
+        "normY": 0.4332
       },
       "box": {
         "x": 502.3,
-        "y": 407.1,
+        "y": 407.7,
         "width": 219.8,
         "height": 51,
         "normX": 0.3488,
-        "normY": 0.4071,
+        "normY": 0.4077,
         "normWidth": 0.1526,
         "normHeight": 0.051
       },
@@ -147,16 +151,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 5464
+        "glideStartMs": 5235
       },
       "id": 4,
-      "durationMs": 687
+      "durationMs": 654
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 10385,
-      "endMs": 17905,
+      "startMs": 10285,
+      "endMs": 17805,
       "durationMs": 7520,
       "data": {
         "cueIndex": 2,
@@ -169,8 +173,8 @@
     {
       "kind": "click",
       "label": "ld-name",
-      "startMs": 11358,
-      "endMs": 11610,
+      "startMs": 11160,
+      "endMs": 11396,
       "point": {
         "x": 1229.4,
         "y": 388.1,
@@ -193,16 +197,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 10444
+        "glideStartMs": 10337
       },
       "id": 6,
-      "durationMs": 252
+      "durationMs": 236
     },
     {
       "kind": "type",
       "label": "ld-name",
-      "startMs": 11610,
-      "endMs": 12421,
+      "startMs": 11396,
+      "endMs": 12185,
       "point": {
         "x": 1229.4,
         "y": 388.1,
@@ -227,13 +231,13 @@
         "text": "Citadel Demo"
       },
       "id": 7,
-      "durationMs": 811
+      "durationMs": 789
     },
     {
       "kind": "select",
       "label": "ld-ruleset",
-      "startMs": 12421,
-      "endMs": 13749,
+      "startMs": 12185,
+      "endMs": 13381,
       "point": {
         "x": 1229.4,
         "y": 506.1,
@@ -259,13 +263,13 @@
         "value": "highlife"
       },
       "id": 8,
-      "durationMs": 1328
+      "durationMs": 1196
     },
     {
       "kind": "click",
       "label": "📏 Line",
-      "startMs": 14676,
-      "endMs": 15065,
+      "startMs": 14233,
+      "endMs": 14616,
       "point": {
         "x": 203.6,
         "y": 230,
@@ -289,16 +293,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13749
+        "glideStartMs": 13381
       },
       "id": 9,
-      "durationMs": 389
+      "durationMs": 383
     },
     {
       "kind": "click",
       "label": "🧱 Barrier STATIC WALLS",
-      "startMs": 15964,
-      "endMs": 16361,
+      "startMs": 15443,
+      "endMs": 15820,
       "point": {
         "x": 1011.9,
         "y": 230,
@@ -322,16 +326,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15065
+        "glideStartMs": 14616
       },
       "id": 10,
-      "durationMs": 397
+      "durationMs": 377
     },
     {
       "kind": "click",
       "label": "🔥 Fire ACTIVE STATIC",
-      "startMs": 22462,
-      "endMs": 22852,
+      "startMs": 21184,
+      "endMs": 21560,
       "point": {
         "x": 1144.1,
         "y": 230,
@@ -355,16 +359,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 21536
+        "glideStartMs": 20355
       },
       "id": 11,
-      "durationMs": 390
+      "durationMs": 376
     },
     {
       "kind": "click",
       "label": "🏙 City",
-      "startMs": 26201,
-      "endMs": 26576,
+      "startMs": 24680,
+      "endMs": 25044,
       "point": {
         "x": 447,
         "y": 230,
@@ -388,16 +392,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 25283
+        "glideStartMs": 23844
       },
       "id": 12,
-      "durationMs": 375
+      "durationMs": 364
     },
     {
       "kind": "screenshot",
       "label": "designer-map",
-      "startMs": 28464,
-      "endMs": 28683,
+      "startMs": 26751,
+      "endMs": 26931,
       "data": {
         "slug": "designer-map",
         "narrative": "Custom Citadel Demo level with barriers, fire line, and cities.",
@@ -405,13 +409,13 @@
         "index": 1
       },
       "id": 13,
-      "durationMs": 219
+      "durationMs": 180
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 28683,
-      "endMs": 36523,
+      "startMs": 26931,
+      "endMs": 34771,
       "durationMs": 7840,
       "data": {
         "cueIndex": 3,
@@ -424,8 +428,8 @@
     {
       "kind": "click",
       "label": "🛠 Tools & Patterns",
-      "startMs": 29597,
-      "endMs": 30221,
+      "startMs": 27750,
+      "endMs": 28343,
       "point": {
         "x": 216,
         "y": 154.5,
@@ -449,16 +453,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28683
+        "glideStartMs": 26932
       },
       "id": 15,
-      "durationMs": 624
+      "durationMs": 593
     },
     {
       "kind": "click",
       "label": "🎨 Color Theme",
-      "startMs": 31202,
-      "endMs": 31835,
+      "startMs": 29243,
+      "endMs": 29852,
       "point": {
         "x": 375.5,
         "y": 154.5,
@@ -482,16 +486,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30222
+        "glideStartMs": 28343
       },
       "id": 16,
-      "durationMs": 633
+      "durationMs": 609
     },
     {
       "kind": "screenshot",
       "label": "designer-theme",
-      "startMs": 31864,
-      "endMs": 32099,
+      "startMs": 29883,
+      "endMs": 30087,
       "data": {
         "slug": "designer-theme",
         "narrative": "Level Designer Color Theme tab for per-level visual overrides.",
@@ -499,13 +503,13 @@
         "index": 2
       },
       "id": 17,
-      "durationMs": 235
+      "durationMs": 204
     },
     {
       "kind": "click",
       "label": "⚙ Settings",
-      "startMs": 33132,
-      "endMs": 33777,
+      "startMs": 30976,
+      "endMs": 31582,
       "point": {
         "x": 502,
         "y": 154.5,
@@ -529,16 +533,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32099
+        "glideStartMs": 30087
       },
       "id": 18,
-      "durationMs": 645
+      "durationMs": 606
     },
     {
       "kind": "click",
       "label": "🗺 Map",
-      "startMs": 34751,
-      "endMs": 35277,
+      "startMs": 32488,
+      "endMs": 33003,
       "point": {
         "x": 86.5,
         "y": 154.5,
@@ -562,16 +566,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33777
+        "glideStartMs": 31582
       },
       "id": 19,
-      "durationMs": 526
+      "durationMs": 515
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 37008,
-      "endMs": 42848,
+      "startMs": 35248,
+      "endMs": 41088,
       "durationMs": 5840,
       "data": {
         "cueIndex": 4,
@@ -584,8 +588,8 @@
     {
       "kind": "click",
       "label": "ld-play-btn",
-      "startMs": 38025,
-      "endMs": 38760,
+      "startMs": 36148,
+      "endMs": 36837,
       "point": {
         "x": 235.6,
         "y": 934.5,
@@ -610,16 +614,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 37009
+        "glideStartMs": 35248
       },
       "id": 21,
-      "durationMs": 735
+      "durationMs": 689
     },
     {
       "kind": "screenshot",
       "label": "custom-level-live",
-      "startMs": 43364,
-      "endMs": 43553,
+      "startMs": 41594,
+      "endMs": 41755,
       "data": {
         "slug": "custom-level-live",
         "narrative": "Playing the custom Citadel Demo scenario live.",
@@ -627,13 +631,13 @@
         "index": 3
       },
       "id": 22,
-      "durationMs": 189
+      "durationMs": 161
     },
     {
       "kind": "splash_outro",
       "label": "Explore The Arcade of Life · Cellular Automaton Arcade",
-      "startMs": 43587,
-      "endMs": 47472,
+      "startMs": 41783,
+      "endMs": 45656,
       "box": {
         "x": 168.4,
         "y": 203.7,
@@ -661,7 +665,7 @@
         }
       },
       "id": 23,
-      "durationMs": 3885
+      "durationMs": 3873
     }
   ]
 }
