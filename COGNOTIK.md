@@ -13,7 +13,7 @@ There are several ways to play:
 - **Tower Defense** — A slower, puzzle-flavored mode where planning beats quick reflexes. Lay down solid walls and glowing hazard tiles, hit play, and watch whether your layout holds or crumbles.
 - **Fire Line** — Less of a contest and more of a spectacle: two rows of pattern launchers fire across a burning wall, turning the grid into a swirling battlefield you can simply sit back and watch.
 
-![Missile Defense](screenshot/missile_defense.png)
+![Missile Defense](screenshot/missile_defense.webp)
 
 ---
 
@@ -45,7 +45,7 @@ The Arcade of Life takes that living grid and gives it stakes. Those marching gl
 - **A playground as much as a game.** Beyond the arcade modes, there's a **Pattern Zoo** — a searchable gallery of hundreds of classic living shapes, from simple blinkers to endless missile launchers — plus a **Level Designer** for building and sharing your own setups.
 - **No installs, no accounts, no friction.** It runs right in your browser, works offline once loaded, and lets you jump straight into playing or tinkering.
 
-![Pattern Zoo](screenshot/pattern_zoo.png)
+![Pattern Zoo](screenshot/pattern_zoo.webp)
 
 ---
 
@@ -59,7 +59,7 @@ You interact with the board mostly by drawing. A compact toolbox lets you sketch
 
 You can pause, step forward one beat at a time to see how a collision unfolds, speed up or slow down the action, zoom, pan, and (on a phone or tablet) pinch and drag.
 
-![Level Designer](screenshot/level_designer.png)
+![Level Designer](screenshot/level_designer.webp)
 
 ---
 

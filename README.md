@@ -7,7 +7,7 @@
 
 > **Draw living pixel patterns on a cellular automaton grid and watch them grow into shields, shockwaves, and counterattacks against waves of incoming missiles.**
 
-![The Arcade of Life screenshot](screenshot/missile_defense.png)
+![The Arcade of Life screenshot](screenshot/missile_defense.webp)
 
 ## Play Online
 

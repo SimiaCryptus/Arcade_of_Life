@@ -277,7 +277,7 @@
       "data": {
         "slug": "settings-rulesets",
         "narrative": "Settings panel with Game Mode presets and 50+ cellular automaton rulesets.",
-        "imageRelPath": "screenshots/01-settings-rulesets.png",
+        "imageRelPath": "screenshots/01-settings-rulesets.webp",
         "index": 1
       },
       "id": 9,
@@ -405,7 +405,7 @@
       "data": {
         "slug": "space-invaders",
         "narrative": "Space Invaders mode firing gliders upward against descending formations.",
-        "imageRelPath": "screenshots/02-space-invaders.png",
+        "imageRelPath": "screenshots/02-space-invaders.webp",
         "index": 2
       },
       "id": 14,
@@ -534,7 +534,7 @@
       "data": {
         "slug": "curated-level-catalog",
         "narrative": "Library tab showcasing curated scenarios.",
-        "imageRelPath": "screenshots/03-curated-level-catalog.png",
+        "imageRelPath": "screenshots/03-curated-level-catalog.webp",
         "index": 3
       },
       "id": 19,
@@ -595,7 +595,7 @@
       "data": {
         "slug": "fire-line-spectacle",
         "narrative": "Fire Line curated level: opposing glider guns firing across fire tiles.",
-        "imageRelPath": "screenshots/04-fire-line-spectacle.png",
+        "imageRelPath": "screenshots/04-fire-line-spectacle.webp",
         "index": 4
       },
       "id": 22,

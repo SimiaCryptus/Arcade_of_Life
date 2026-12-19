@@ -29,19 +29,19 @@
         {
           "kind": "screenshot",
           "text": "Live-animated Pattern Zoo catalog.",
-          "imageRelPath": "screenshots/01-pattern-zoo-grid.png",
+          "imageRelPath": "screenshots/01-pattern-zoo-grid.webp",
           "alt": "Live-animated Pattern Zoo catalog."
         },
         {
           "kind": "screenshot",
           "text": "Live Pattern Zoo detail inspector with generation and population counters.",
-          "imageRelPath": "screenshots/02-pattern-zoo-detail.png",
+          "imageRelPath": "screenshots/02-pattern-zoo-detail.webp",
           "alt": "Live Pattern Zoo detail inspector with generation and population counters."
         },
         {
           "kind": "screenshot",
           "text": "Zoo pattern deployed directly onto the Missile Defender battlefield.",
-          "imageRelPath": "screenshots/03-pattern-deployed.png",
+          "imageRelPath": "screenshots/03-pattern-deployed.webp",
           "alt": "Zoo pattern deployed directly onto the Missile Defender battlefield."
         }
       ],

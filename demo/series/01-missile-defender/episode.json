@@ -29,31 +29,31 @@
         {
           "kind": "screenshot",
           "text": "The Arcade of Life main menu.",
-          "imageRelPath": "screenshots/01-main-menu.png",
+          "imageRelPath": "screenshots/01-main-menu.webp",
           "alt": "The Arcade of Life main menu."
         },
         {
           "kind": "screenshot",
           "text": "Missile Defender battlefield with cities and incoming waves.",
-          "imageRelPath": "screenshots/02-missile-defender-start.png",
+          "imageRelPath": "screenshots/02-missile-defender-start.webp",
           "alt": "Missile Defender battlefield with cities and incoming waves."
         },
         {
           "kind": "screenshot",
           "text": "Freehand living defenses evolving under Conway's Game of Life.",
-          "imageRelPath": "screenshots/03-freehand-defenses.png",
+          "imageRelPath": "screenshots/03-freehand-defenses.webp",
           "alt": "Freehand living defenses evolving under Conway's Game of Life."
         },
         {
           "kind": "screenshot",
           "text": "Horizontal line defense expanding into an intercepting wave.",
-          "imageRelPath": "screenshots/04-line-wave.png",
+          "imageRelPath": "screenshots/04-line-wave.webp",
           "alt": "Horizontal line defense expanding into an intercepting wave."
         },
         {
           "kind": "screenshot",
           "text": "Stamped R-Pentomino and glider artillery evolving in the draw zone.",
-          "imageRelPath": "screenshots/05-pattern-stamps.png",
+          "imageRelPath": "screenshots/05-pattern-stamps.webp",
           "alt": "Stamped R-Pentomino and glider artillery evolving in the draw zone."
         }
       ],

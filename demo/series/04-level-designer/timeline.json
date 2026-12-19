@@ -405,7 +405,7 @@
       "data": {
         "slug": "designer-map",
         "narrative": "Custom Citadel Demo level with barriers, fire line, and cities.",
-        "imageRelPath": "screenshots/01-designer-map.png",
+        "imageRelPath": "screenshots/01-designer-map.webp",
         "index": 1
       },
       "id": 13,
@@ -499,7 +499,7 @@
       "data": {
         "slug": "designer-theme",
         "narrative": "Level Designer Color Theme tab for per-level visual overrides.",
-        "imageRelPath": "screenshots/02-designer-theme.png",
+        "imageRelPath": "screenshots/02-designer-theme.webp",
         "index": 2
       },
       "id": 17,
@@ -627,7 +627,7 @@
       "data": {
         "slug": "custom-level-live",
         "narrative": "Playing the custom Citadel Demo scenario live.",
-        "imageRelPath": "screenshots/03-custom-level-live.png",
+        "imageRelPath": "screenshots/03-custom-level-live.webp",
         "index": 3
       },
       "id": 22,

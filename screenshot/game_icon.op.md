@@ -2,8 +2,8 @@
 specifies: ../icon.png
 task_type: GenerateImage
 related:
-  - fireline.png
-  - pattern_zoo.png
+  - fireline.webp
+  - pattern_zoo.webp
 ---
 
 Generate a 512x512 pixel icon for the game, using the provided screenshots as reference.

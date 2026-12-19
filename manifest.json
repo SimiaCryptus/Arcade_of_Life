@@ -89,49 +89,49 @@
   "categories": ["games"],
   "screenshots": [
     {
-      "src": "/screenshot/main_menu.png",
+      "src": "/screenshot/main_menu.webp",
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Main Menu — choose your game mode"
     },
     {
-      "src": "/screenshot/missile_defense.png",
+      "src": "/screenshot/missile_defense.webp",
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Missile Defender — intercept incoming gliders"
     },
     {
-      "src": "/screenshot/space_invaders.png",
+      "src": "/screenshot/space_invaders.webp",
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Space Invaders — shoot down descending spaceships"
     },
     {
-      "src": "/screenshot/tower_defense.png",
+      "src": "/screenshot/tower_defense.webp",
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Tower Defense — place barriers and fire tiles strategically"
     },
     {
-      "src": "/screenshot/gameplay.png",
+      "src": "/screenshot/gameplay.webp",
       "sizes": "1280x800",
       "type": "image/png",
       "form_factor": "wide",
       "label": "Missile Defender — wave in progress on desktop"
     },
     {
-      "src": "/screenshot/level_designer.png",
+      "src": "/screenshot/level_designer.webp",
       "sizes": "1280x800",
       "type": "image/png",
       "form_factor": "wide",
       "label": "Level Designer — build and share custom levels"
     },
     {
-      "src": "/screenshot/pattern_zoo.png",
+      "src": "/screenshot/pattern_zoo.webp",
       "sizes": "1280x800",
       "type": "image/png",
       "form_factor": "wide",
