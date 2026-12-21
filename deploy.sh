@@ -24,9 +24,24 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
   exit 0
 fi
 
-aws s3 cp --recursive ./ s3://aol.cognotik.com/ \
+aws s3 sync ./ s3://aol.cognotik.com/ \
+  --delete \
   --exclude "node_modules/*" \
+  --exclude "*/node_modules/*" \
+  --exclude "e2e/*" \
+  --exclude "*/e2e/*" \
   --exclude "test/*" \
+  --exclude "*/test/*" \
+  --exclude "tests/*" \
+  --exclude "*/tests/*" \
+  --exclude "test-results/*" \
+  --exclude "*/test-results/*" \
+  --exclude "playwright-report/*" \
+  --exclude "*/playwright-report/*" \
+  --exclude "logs/*" \
+  --exclude "*/logs/*" \
+  --exclude "target/*" \
+  --exclude "*/target/*" \
   --exclude "public/*" \
   --exclude "docs/*" \
   --exclude "scripts/*" \
@@ -35,13 +50,18 @@ aws s3 cp --recursive ./ s3://aol.cognotik.com/ \
   --exclude "tsconfig.json" \
   --exclude "webpack.config.js" \
   --exclude ".git/*" \
+  --exclude "*/.git/*" \
   --exclude "android-twa/*" \
   --exclude "terraform/*" \
   --exclude "demo/*" \
+  --exclude ".*" \
   --exclude ".*/*" \
+  --exclude "*/.*" \
+  --exclude "*/.*/*" \
   --exclude "*.sh" \
   --exclude "LICENSE"
 
 aws cloudfront create-invalidation \
+  --no-cli-pager \
   --distribution-id EDKLKTHBU0FXD \
   --paths "/*"
