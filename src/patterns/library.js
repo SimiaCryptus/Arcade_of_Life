@@ -270,66 +270,70 @@ export async function loadGeneratedLibrary(source) {
   return n;
 }
 
-// Attempt to auto-load the generated library if it's available alongside
-// this module. Uses dynamic import with an import attribute when supported,
-// and falls back gracefully otherwise. Callers can also explicitly invoke
-// loadGeneratedLibrary() with a URL or a pre-parsed object.
-// Note: this is intentionally NOT awaited at module top-level. Awaiting
-// here would block the entire module graph (and therefore the game UI)
-// until the fetch resolves — and on a 404 it can hang the import chain
-// depending on browser behaviour. Fire-and-forget keeps startup snappy
-// and the generated patterns simply appear once they finish loading.
-(async () => {
-  try {
-    const generatedUrl = new URL('./lifewiki.generated.json', import.meta.url).href;
-    // In Node.js, fetch typically can't load file:// URLs. Fall back to
-    // direct filesystem read when the URL is a file:// resource and we
-    // have access to node:fs. In browsers, use fetch normally.
-    const isFileUrl = generatedUrl.startsWith('file://');
-    if (isFileUrl) {
-      try {
-        const fs = await import('node:fs');
-        const { fileURLToPath } = await import('node:url');
-        const filePath = fileURLToPath(generatedUrl);
-        if (!fs.existsSync(filePath)) {
-          console.warn(
-            `Generated pattern library not found at ${filePath}; ` +
+// Lazily load the generated LifeWiki pattern library on demand (e.g. when
+// the user opens the Pattern Zoo). Loading the ~18 MB JSON eagerly at module
+// import time stalled initial page load; keeping built-in patterns synchronous
+// and deferring the generated catalog makes boot fast and still gives the full
+// library whenever PatternZoo or another caller invokes ensureGeneratedLibraryLoaded().
+let _generatedLoadPromise = null;
+
+export function ensureGeneratedLibraryLoaded() {
+  if (_generatedLoadPromise) return _generatedLoadPromise;
+  _generatedLoadPromise = (async () => {
+    try {
+      const generatedUrl = new URL('./lifewiki.generated.json', import.meta.url).href;
+      // In Node.js, fetch typically can't load file:// URLs. Fall back to
+      // direct filesystem read when the URL is a file:// resource and we
+      // have access to node:fs. In browsers, use fetch normally.
+      const isFileUrl = generatedUrl.startsWith('file://');
+      if (isFileUrl) {
+        try {
+          const fs = await import('node:fs');
+          const { fileURLToPath } = await import('node:url');
+          const filePath = fileURLToPath(generatedUrl);
+          if (!fs.existsSync(filePath)) {
+            console.warn(
+              `Generated pattern library not found at ${filePath}; ` +
+                'run lifewikiImporter.js to generate it.'
+            );
+            return 0;
+          }
+          const text = fs.readFileSync(filePath, 'utf8');
+          const doc = JSON.parse(text);
+          const n = await loadGeneratedLibrary(doc);
+          console.log(`Registered ${n} imported patterns (from ${filePath})`);
+          return n;
+        } catch (e) {
+          // Node modules unavailable (e.g. odd runtime) — silently skip.
+          console.warn(`Generated pattern library load skipped: ${e.message}`);
+          return 0;
+        }
+      }
+      if (typeof fetch !== 'function') return 0;
+      const res = await fetch(generatedUrl);
+      if (!res.ok) {
+        // 404 is a common case during dev — only warn at info level.
+        if (res.status === 404) {
+          console.info(
+            `Generated pattern library not found (${res.status}); ` +
               'run lifewikiImporter.js to generate it.'
           );
-          return;
+        } else {
+          console.warn(`Generated pattern library fetch failed: ${res.status} ${res.statusText}`);
         }
-        const text = fs.readFileSync(filePath, 'utf8');
-        const doc = JSON.parse(text);
-        const n = await loadGeneratedLibrary(doc);
-        console.log(`Registered ${n} imported patterns (from ${filePath})`);
-        return;
-      } catch (e) {
-        // Node modules unavailable (e.g. odd runtime) — silently skip.
-        console.warn(`Generated pattern library auto-load skipped: ${e.message}`);
-        return;
+        return 0;
       }
+      const doc = await res.json();
+      const n = await loadGeneratedLibrary(doc);
+      console.log(`Registered ${n} imported patterns`);
+      return n;
+    } catch (e) {
+      console.warn(`Failed to load generated pattern library: ${e.message}`);
+      return 0;
     }
-    if (typeof fetch !== 'function') return;
-    const res = await fetch(generatedUrl);
-    if (!res.ok) {
-      // 404 is a common case during dev — only warn at info level.
-      if (res.status === 404) {
-        console.info(
-          `Generated pattern library not found (${res.status}); ` +
-            'run lifewikiImporter.js to generate it.'
-        );
-      } else {
-        console.warn(`Generated pattern library fetch failed: ${res.status} ${res.statusText}`);
-      }
-      return;
-    }
-    const doc = await res.json();
-    const n = await loadGeneratedLibrary(doc);
-    console.log(`Registered ${n} imported patterns`);
-  } catch (e) {
-    console.warn(`Failed to load generated pattern library: ${e.message}`);
-  }
-})();
+  })();
+  return _generatedLoadPromise;
+}
 
 // ─────────────────────────────────────────────────────────────────────
 // Built-in pattern definitions

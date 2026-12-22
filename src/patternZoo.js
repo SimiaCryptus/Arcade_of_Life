@@ -1,6 +1,11 @@
 import { CONFIG } from './config.js';
 import { Logger } from './logger.js';
-import { listPatterns, clonePatternCells, CATEGORY } from './patterns/index.js';
+import {
+  listPatterns,
+  clonePatternCells,
+  CATEGORY,
+  ensureGeneratedLibraryLoaded,
+} from './patterns/index.js';
 import { listRulesets, getRuleset, CompiledRuleset, CONWAY } from './rules/ruleset.js';
 import './rules/extraRulesets.js';
 import { runExoticStep, resetExoticState } from './rules/exoticEngines.js';
@@ -1300,6 +1305,21 @@ export class PatternZoo {
     if (ruleSel) ruleSel.value = this.filterRuleset;
     this._rebuildGrid();
     this._startLoop();
+    // Lazily load the large LifeWiki generated catalog on first Pattern Zoo open
+    if (!this._generatedLibRequested) {
+      this._generatedLibRequested = true;
+      ensureGeneratedLibraryLoaded()
+        .then((n) => {
+          if (n > 0) {
+            this._invalidateCache();
+            if (this.visible) {
+              if (typeof this._populateTagFilter === 'function') this._populateTagFilter();
+              this._rebuildGrid();
+            }
+          }
+        })
+        .catch(() => {});
+    }
   }
 
   hide() {

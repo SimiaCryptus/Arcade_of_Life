@@ -16,6 +16,7 @@ import {
   searchPatterns,
   transformCells,
   normalizeCells,
+  ensureGeneratedLibraryLoaded,
 } from './library.js';
 
 export {
@@ -27,6 +28,7 @@ export {
   searchPatterns,
   transformCells,
   normalizeCells,
+  ensureGeneratedLibraryLoaded,
 };
 
 /**
