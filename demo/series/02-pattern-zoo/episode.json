@@ -3,7 +3,7 @@
   "slug": "02-pattern-zoo",
   "title": "Episode 2 — Pattern Zoo & Live Previews",
   "projectName": "The Arcade of Life",
-  "generatedAt": "2026-12-17T13:01:31.841Z",
+  "generatedAt": "2026-12-25T02:21:12.462Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 46.04,
+    "durationSec": 47.56,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -45,7 +45,7 @@
           "alt": "Zoo pattern deployed directly onto the Missile Defender battlefield."
         }
       ],
-      "durationMs": 45634
+      "durationMs": 47192
     }
   ]
 }

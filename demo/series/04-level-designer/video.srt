@@ -1,16 +1,16 @@
 1
-00:00:02,998 --> 00:00:09,638
+00:00:02,919 --> 00:00:09,559
 Open the Library tab and launch the Level Designer to craft your own cellular automaton scenarios from scratch.
 
 2
-00:00:10,113 --> 00:00:17,633
+00:00:10,035 --> 00:00:17,555
 Name your scenario, pick a ruleset, and paint static barriers, persistent fire tiles, and cities directly onto the grid.
 
 3
-00:00:27,300 --> 00:00:35,140
+00:00:29,454 --> 00:00:37,294
 Customize allowed tools and patterns, override the visual color theme, or bake full engine settings right into the level file.
 
 4
-00:00:35,622 --> 00:00:41,462
+00:00:37,773 --> 00:00:43,613
 Click Save and Play to launch your custom scenario immediately and watch your creation come alive.
 
