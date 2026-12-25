@@ -1,0 +1,17 @@
+# The Arcade of Life
+
+> Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming missiles. Play classic arcade modes, test 50+ cellular-automata rule variations, or experiment in the open sandbox.
+
+## Main Pages
+
+- [Play The Arcade of Life](https://aol.cognotik.com/): Interactive browser cellular-automata arcade game (WebGL2 & Hashlife, offline-capable PWA).
+- [Game Overview & Guide](https://games.cognotik.com/arcade-of-life/): Standalone overview, controls, gameplay video, and strategy notes.
+- [Demo Series](https://games.cognotik.com/arcade-of-life/demos/): Narrated Playwright walkthrough episodes.
+- [Gameplay Video](https://games.cognotik.com/arcade-of-life/video/): Full showcase video.
+- [Privacy Policy](https://aol.cognotik.com/privacy.html): Local-first privacy statement.
+- [Sitemap](https://aol.cognotik.com/sitemap.xml): XML sitemap for aol.cognotik.com.
+
+## Related
+
+- [Cognotik Games Hub](https://games.cognotik.com/): Directory of all Cognotik open-source browser games.
+- [Source Repository](https://github.com/SimiaCryptus/Arcade_of_Life): Open-source repository for The Arcade of Life.
