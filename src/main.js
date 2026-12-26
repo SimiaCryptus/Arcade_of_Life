@@ -347,6 +347,97 @@ class Game {
   // ---- Hackability: console-friendly globals & cheats --------------------
   _exposeGlobals() {
     window.game = this;
+    const self = this;
+    window.__cognotikPlaytest = Object.freeze({
+      version: 1,
+      gameId: 'aol',
+      getConfig() {
+        const diffId = self.difficultySync ? self.difficultySync.get() : DEFAULT_DIFFICULTY;
+        const cfg = getDifficultyConfig(diffId);
+        const params = new URLSearchParams();
+        if (diffId && diffId !== DEFAULT_DIFFICULTY) params.set('difficulty', diffId);
+        const seed = new URLSearchParams(window.location.search).get('seed');
+        if (seed) params.set('seed', seed);
+        const qs = params.toString();
+        return {
+          difficultyId: diffId,
+          levelOrMode: CONFIG.GAME_MODE || 'missile_defender',
+          seed: seed || undefined,
+          params: {
+            initialInk: cfg.configPatch.INITIAL_INK,
+            maxInk: cfg.configPatch.MAX_INK,
+            inkRegenRate: cfg.configPatch.INK_REGEN_RATE,
+            cityCount: cfg.configPatch.CITY_COUNT,
+            missilesPerWaveBase: cfg.configPatch.MISSILES_PER_WAVE_BASE,
+            missileSpawnInterval: cfg.configPatch.MISSILE_SPAWN_INTERVAL,
+            hardcoreMode: cfg.configPatch.HARDCORE_MODE,
+          },
+          shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+        };
+      },
+      getPhase() {
+        if (!self.gameState) return 'title';
+        if (self.gameState.is(STATE.MENU)) return 'title';
+        if (self.gameState.is(STATE.PAUSED)) return 'paused';
+        if (self.gameState.is(STATE.GAME_OVER)) {
+          return self._customVictoryShown ? 'won' : 'lost';
+        }
+        return 'playing';
+      },
+      getMetrics() {
+        const citiesAlive = self.cities ? self.cities.aliveCount() : 0;
+        const citiesTotal = Math.max(1, CONFIG.CITY_COUNT || 5);
+        const wave = self.hud ? self.hud.wave || 1 : 1;
+        const score = self.hud ? self.hud.score || 0 : 0;
+        const gen = self.simulation ? self.simulation.generation || 0 : 0;
+        return {
+          score,
+          elapsedMs: gen * 50,
+          lives: citiesAlive,
+          moves: self._playtestStrokes || 0,
+          progress: Math.max(0, Math.min(1, (wave - 1) / 5 + (gen % 120) / 600)),
+          mistakes: Math.max(0, citiesTotal - citiesAlive),
+          custom: {
+            wave,
+            generation: gen,
+            ink: self.defenses ? Math.round(self.defenses.ink) : 0,
+            citiesAlive,
+          },
+        };
+      },
+      getVisibleState() {
+        const rect = self.canvas
+          ? self.canvas.getBoundingClientRect()
+          : { x: 0, y: 0, width: 0, height: 0 };
+        const cols = self.grid ? self.grid.cols : 100;
+        const rows = self.grid ? self.grid.rows : 75;
+        const threats = [];
+        if (self.grid && self.grid.cells) {
+          const step = Math.max(1, Math.floor(cols / 32));
+          for (let y = 0; y < rows; y += step) {
+            for (let x = 0; x < cols; x += step) {
+              const v = self.grid.cells[y * cols + x];
+              if (v === CELL_TYPE.ENEMY || v === CELL_TYPE.ENEMY_STRUCTURE) {
+                threats.push({ nx: x / cols, ny: y / rows });
+                if (threats.length >= 24) break;
+              }
+            }
+            if (threats.length >= 24) break;
+          }
+        }
+        return {
+          canvasRect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+          gridCols: cols,
+          gridRows: rows,
+          drawZoneFraction: CONFIG.DRAW_ZONE_FRACTION || 0.5,
+          ink: self.defenses ? Math.round(self.defenses.ink) : 0,
+          maxInk: CONFIG.MAX_INK || 180,
+          citiesAlive: self.cities ? self.cities.aliveCount() : 0,
+          wave: self.hud ? self.hud.wave || 1 : 1,
+          threats,
+        };
+      },
+    });
     window.MD = {
       game: this,
       CONFIG,

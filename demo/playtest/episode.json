@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "slug": "playtest",
+  "title": "The Arcade of Life — Difficulty Playtest & Calibration Report",
+  "projectName": "The Arcade of Life",
+  "generatedAt": "2026-12-26T19:38:23.584Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 3,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "playtestSummary": {
+    "schemaVersion": 1,
+    "gameId": "aol",
+    "gameTitle": "The Arcade of Life",
+    "archetype": "Cellular Automaton Strategy Defense",
+    "scoringMode": "endless-score",
+    "generatedAt": "2026-12-26T19:38:23.449Z",
+    "totalTrials": 14,
+    "tiers": [
+      {
+        "difficultyId": "grade-3",
+        "difficultyLabel": "Grade 3",
+        "difficultyRank": 3,
+        "levelOrMode": "missile_defender",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 6216,
+        "p90ElapsedMs": 6311,
+        "meanMoves": 8.5,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-3&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "initialInk": 320,
+          "maxInk": 450,
+          "inkRegenRate": 1,
+          "cityCount": 6,
+          "missilesPerWaveBase": 3,
+          "missileSpawnInterval": 1800,
+          "hardcoreMode": false
+        }
+      },
+      {
+        "difficultyId": "grade-5",
+        "difficultyLabel": "Grade 5",
+        "difficultyRank": 5,
+        "levelOrMode": "missile_defender",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 6537,
+        "p90ElapsedMs": 6641,
+        "meanMoves": 10,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-5&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "initialInk": 263,
+          "maxInk": 373,
+          "inkRegenRate": 0.8,
+          "cityCount": 5,
+          "missilesPerWaveBase": 4,
+          "missileSpawnInterval": 1514,
+          "hardcoreMode": false
+        }
+      },
+      {
+        "difficultyId": "grade-7",
+        "difficultyLabel": "Grade 7",
+        "difficultyRank": 7,
+        "levelOrMode": "missile_defender",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 6439,
+        "p90ElapsedMs": 6482,
+        "meanMoves": 9.5,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-7&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "initialInk": 206,
+          "maxInk": 296,
+          "inkRegenRate": 0.6,
+          "cityCount": 5,
+          "missilesPerWaveBase": 6,
+          "missileSpawnInterval": 1229,
+          "hardcoreMode": false
+        }
+      },
+      {
+        "difficultyId": "grade-10",
+        "difficultyLabel": "Grade 10 (Normal)",
+        "difficultyRank": 10,
+        "levelOrMode": "missile_defender",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 7154,
+        "p90ElapsedMs": 7247,
+        "meanMoves": 6,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "initialInk": 120,
+          "maxInk": 180,
+          "inkRegenRate": 0.3,
+          "cityCount": 5,
+          "missilesPerWaveBase": 8,
+          "missileSpawnInterval": 800,
+          "hardcoreMode": false
+        }
+      },
+      {
+        "difficultyId": "hard",
+        "difficultyLabel": "Hard",
+        "difficultyRank": 11,
+        "levelOrMode": "missile_defender",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 2250,
+        "p25Score": 2250,
+        "p75Score": 2250,
+        "meanScore": 2250,
+        "medianElapsedMs": 6930,
+        "p90ElapsedMs": 6991,
+        "meanMoves": 6.5,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=hard&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "initialInk": 105,
+          "maxInk": 160,
+          "inkRegenRate": 0.25,
+          "cityCount": 4,
+          "missilesPerWaveBase": 10,
+          "missileSpawnInterval": 683,
+          "hardcoreMode": false
+        }
+      },
+      {
+        "difficultyId": "very-hard",
+        "difficultyLabel": "Very Hard",
+        "difficultyRank": 12,
+        "levelOrMode": "missile_defender",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 2250,
+        "p25Score": 2250,
+        "p75Score": 2250,
+        "meanScore": 2250,
+        "medianElapsedMs": 6427,
+        "p90ElapsedMs": 6521,
+        "meanMoves": 6.5,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=very-hard&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "initialInk": 90,
+          "maxInk": 140,
+          "inkRegenRate": 0.21,
+          "cityCount": 4,
+          "missilesPerWaveBase": 12,
+          "missileSpawnInterval": 567,
+          "hardcoreMode": false
+        }
+      },
+      {
+        "difficultyId": "insane",
+        "difficultyLabel": "Insane",
+        "difficultyRank": 13,
+        "levelOrMode": "missile_defender",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 4950,
+        "p25Score": 4950,
+        "p75Score": 4950,
+        "meanScore": 4950,
+        "medianElapsedMs": 6416,
+        "p90ElapsedMs": 6610,
+        "meanMoves": 5.5,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=insane&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "initialInk": 75,
+          "maxInk": 120,
+          "inkRegenRate": 0.16,
+          "cityCount": 3,
+          "missilesPerWaveBase": 14,
+          "missileSpawnInterval": 450,
+          "hardcoreMode": true
+        }
+      }
+    ],
+    "anomalies": [
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-3",
+        "levelOrMode": "missile_defender",
+        "metric": "2/2 timeouts",
+        "message": "Grade 3 (missile_defender) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-5",
+        "levelOrMode": "missile_defender",
+        "metric": "2/2 timeouts",
+        "message": "Grade 5 (missile_defender) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-7",
+        "levelOrMode": "missile_defender",
+        "metric": "2/2 timeouts",
+        "message": "Grade 7 (missile_defender) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-10",
+        "levelOrMode": "missile_defender",
+        "metric": "2/2 timeouts",
+        "message": "Grade 10 (Normal) (missile_defender) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "hard",
+        "levelOrMode": "missile_defender",
+        "metric": "2/2 timeouts",
+        "message": "Hard (missile_defender) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "very-hard",
+        "levelOrMode": "missile_defender",
+        "metric": "2/2 timeouts",
+        "message": "Very Hard (missile_defender) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "insane",
+        "levelOrMode": "missile_defender",
+        "metric": "2/2 timeouts",
+        "message": "Insane (missile_defender) timed out in 2/2 trials."
+      }
+    ],
+    "verdict": "needs-tuning",
+    "notes": [
+      "Fair pointer-drawing defender (average profile: 220ms reaction latency, 10% aim jitter).",
+      "Tested 2 seeded trials across 7 difficulty tiers."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Empirical Benchmark Sweep",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Welcome to The Arcade of Life difficulty calibration report. A fair Playwright defender watches incoming cellular gliders and draws defensive barricades with real pointer strokes."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live cellular interception at grade-3 (cal-01).",
+          "imageRelPath": "screenshots/01-mid-grade-3.webp",
+          "alt": "Live cellular interception at grade-3 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=cal-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "missile_defender",
+            "seed": "cal-01",
+            "params": {
+              "initialInk": 320,
+              "maxInk": 450,
+              "inkRegenRate": 1,
+              "cityCount": 6,
+              "missilesPerWaveBase": 3,
+              "missileSpawnInterval": 1800,
+              "hardcoreMode": false
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live cellular interception at grade-10 (cal-01).",
+          "imageRelPath": "screenshots/02-mid-grade-10.webp",
+          "alt": "Live cellular interception at grade-10 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?seed=cal-01",
+            "difficultyId": "grade-10",
+            "levelOrMode": "missile_defender",
+            "seed": "cal-01",
+            "params": {
+              "initialInk": 120,
+              "maxInk": 180,
+              "inkRegenRate": 0.3,
+              "cityCount": 5,
+              "missilesPerWaveBase": 8,
+              "missileSpawnInterval": 800,
+              "hardcoreMode": false
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live cellular interception at insane (cal-01).",
+          "imageRelPath": "screenshots/03-mid-insane.webp",
+          "alt": "Live cellular interception at insane (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=cal-01",
+            "difficultyId": "insane",
+            "levelOrMode": "missile_defender",
+            "seed": "cal-01",
+            "params": {
+              "initialInk": 75,
+              "maxInk": 120,
+              "inkRegenRate": 0.16,
+              "cityCount": 3,
+              "missilesPerWaveBase": 14,
+              "missileSpawnInterval": 450,
+              "hardcoreMode": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Difficulty Contrast Showcase",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "At Grade 3, half-speed ticks, single-direction gliders, six cities, and abundant ink let beginners learn cellular interception."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip grid state at Grade 3.",
+          "imageRelPath": "screenshots/04-showcase-grade-3.webp",
+          "alt": "End-of-clip grid state at Grade 3.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=showcase-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "missile_defender",
+            "seed": "showcase-01",
+            "params": {
+              "initialInk": 320,
+              "maxInk": 450,
+              "inkRegenRate": 1,
+              "cityCount": 6,
+              "missilesPerWaveBase": 3,
+              "missileSpawnInterval": 1800,
+              "hardcoreMode": false
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Grade 10 Normal, dual-diagonal gliders, enemy bases, and standard ink regeneration establish the signature arcade pace."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip grid state at Grade 10 (Normal).",
+          "imageRelPath": "screenshots/05-showcase-grade-10.webp",
+          "alt": "End-of-clip grid state at Grade 10 (Normal).",
+          "config": {
+            "configUrl": "../../index.html?seed=showcase-01",
+            "difficultyId": "grade-10",
+            "levelOrMode": "missile_defender",
+            "seed": "showcase-01",
+            "params": {
+              "initialInk": 120,
+              "maxInk": 180,
+              "inkRegenRate": 0.3,
+              "cityCount": 5,
+              "missilesPerWaveBase": 8,
+              "missileSpawnInterval": 800,
+              "hardcoreMode": false
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Insane difficulty, spaceships, friendly-fire hardcore rules, scarce ink, and only three cities create relentless pressure."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip grid state at Insane.",
+          "imageRelPath": "screenshots/06-showcase-insane.webp",
+          "alt": "End-of-clip grid state at Insane.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=showcase-01",
+            "difficultyId": "insane",
+            "levelOrMode": "missile_defender",
+            "seed": "showcase-01",
+            "params": {
+              "initialInk": 75,
+              "maxInk": 120,
+              "inkRegenRate": 0.16,
+              "cityCount": 3,
+              "missilesPerWaveBase": 14,
+              "missileSpawnInterval": 450,
+              "hardcoreMode": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Calibration Summary",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "All trial statistics, difficulty curves, and clickable configuration links are captured in the companion HTML report."
+        }
+      ]
+    }
+  ]
+}
